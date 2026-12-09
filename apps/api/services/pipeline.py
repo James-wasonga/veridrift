@@ -39,5 +39,5 @@ def rebuild_search_index(db: Session, ds_id: str) -> int:
     res = db.execute(text(
         "INSERT INTO passages_fts (passage_id, dataset_id, text) "
         "SELECT p.id, d.dataset_id, p.text FROM passages p JOIN documents d ON d.id = p.document_id "
-        "WHERE d.dataset_id = :d AND d.source_type != 'price_table'"), {"d": ds_id})
+        "WHERE d.dataset_id = :d AND d.source_type != 'price_table' AND d.scenario_id IS NULL"), {"d": ds_id})
     return res.rowcount or 0

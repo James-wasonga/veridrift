@@ -23,6 +23,7 @@ def health(db: Session = Depends(get_db)) -> dict:
         "datasets": datasets,
         "llm": {"provider": s.llm_provider, "model": s.llm_model, "configured": s.llm_configured},
         "auth_required": s.require_auth,
+        "scenario_signing": "configured" if s.scenario_signing_key else ("development key (insecure, local only)" if s.effective_signing_key else "not configured"),
         "paper_trading_only": True,
         "disclosure": "Educational research on anonymised historical data. Paper simulation only. "
         "Not investment advice. No guaranteed returns.",

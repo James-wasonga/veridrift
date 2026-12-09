@@ -25,6 +25,8 @@ log = logging.getLogger("veridrift.runs")
 
 DEFAULT_CONFIG = {"horizon": 20, "council": True, "council_scope": "all", "portfolio": True}
 STAGE_HOOKS: list = []  # (name, weight, fn(db, run, ctx)) registered by later modules
+SCENARIO_HOOKS: list = []  # stages for Shock Lab scenario / hypothetical runs
+SCENARIO_KINDS = ("scenario", "hypothetical")
 
 
 def config_hash(cfg: dict) -> str:
@@ -112,10 +114,11 @@ def execute_run(run_id: str) -> None:
             run.status, run.started_at, run.attempts = "running", utcnow(), (run.attempts or 0) + 1
         ds = db.get(Dataset, run.dataset_id)
         ctx = RunContext(dataset=ds, summary={})
-        total = sum(w for _n, w, _f in STAGE_HOOKS) or 1.0
+        hooks = SCENARIO_HOOKS if run.kind in SCENARIO_KINDS else STAGE_HOOKS
+        total = sum(w for _n, w, _f in hooks) or 1.0
         done = 0.0
         try:
-            for name, weight, fn in STAGE_HOOKS:
+            for name, weight, fn in hooks:
                 set_progress(db, run, name, done / total)
                 fn(db, run, ctx, lambda frac, _d=done, _w=weight, _n=name: set_progress(db, run, _n, (_d + _w * frac) / total))
                 done += weight
@@ -127,5 +130,11 @@ def execute_run(run_id: str) -> None:
             run = db.get(Run, run_id)
             run.status, run.error, run.finished_at = "failed", f"{type(e).__name__}: {e}", utcnow()
             run.summary = {**(run.summary or {}), "traceback_tail": traceback.format_exc()[-1500:]}
+            if run.kind in SCENARIO_KINDS and run.scenario_id:
+                from app.models import Shock
+
+                sh = db.get(Shock, run.scenario_id)
+                if sh:
+                    sh.status, sh.error = "failed", run.error
             db.commit()
             log.exception("run %s failed", run_id)
