@@ -40,3 +40,26 @@ def client(db_url):
 
     with TestClient(create_app()) as c:
         yield c
+
+
+@pytest.fixture(scope="session")
+def fixture_dataset(db_url):
+    """Import the committed synthetic fixture once per test session."""
+    from app.db import session_scope
+    from app.routers.datasets import run_import
+
+    with session_scope() as db:
+        out = run_import(db, "fixture", actor="test")
+    return out["dataset"]["id"]
+
+
+@pytest.fixture()
+def db(db_url):
+    from app.db import session_factory
+
+    s = session_factory()()
+    try:
+        yield s
+    finally:
+        s.rollback()
+        s.close()

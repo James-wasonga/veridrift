@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 
-from app.routers import health, workspace
+from app.routers import companies, datasets, documents, health, workspace
 
 
 def register_routers(app: FastAPI) -> None:
-    for r in (health, workspace):
+    for r in (health, workspace, datasets, companies, documents):
         app.include_router(r.router, prefix="/api/v1")
