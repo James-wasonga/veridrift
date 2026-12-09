@@ -1,15 +1,14 @@
 """initial schema
 
 Revision ID: fe4dc1526dc8
-Revises: 
+Revises:
 Create Date: 2026-12-09 18:52:14.938732
 
 """
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = 'fe4dc1526dc8'

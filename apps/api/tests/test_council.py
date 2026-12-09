@@ -162,7 +162,7 @@ def test_runs_api_flow(client, fixture_dataset, db):
 
 
 def test_stale_running_job_is_requeued(ds, db):
-    from datetime import datetime, timedelta
+    from datetime import datetime
 
     r = create_run(db, ds, None, ["SYN-B04"], None)
     r.status, r.heartbeat_at, r.attempts = "running", datetime(2000, 1, 1), 1
