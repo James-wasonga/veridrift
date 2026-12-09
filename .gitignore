@@ -1,38 +1,65 @@
-# Organizer materials: do not commit without permission
+# ---- Organiser materials: never commit without written permission ----
 PromptWaves Participant Handbook.pdf
 data/raw/*
 !data/raw/.gitkeep
 data/instructions/*
 !data/instructions/.gitkeep
 data/sealed/
+# Artifacts derived from the official dataset: force-add (git add -f) only once publication is permitted.
+outputs/official/
 
-# Python
+# ---- Python ----
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
 *.egg-info/
-apps/api/*.db
-apps/api/*.db-journal
-*.sqlite3
-var/
 
-# Node
+# ---- Databases, runtime state, logs ----
+var/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# ---- Node / Next.js / Playwright ----
 node_modules/
 .next/
 out/
 apps/web/test-results/
 apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/playwright/.cache/
 *.tsbuildinfo
 next-env.d.ts
+*.tmp.mjs
+.vercel/
 
-# Env / secrets
+# ---- Environment and secrets (only the empty template is tracked) ----
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+secrets/
+.claude/settings.local.json
 
-# OS / editors
+# ---- OS / editors ----
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/
+*.swp

@@ -66,6 +66,57 @@ With Docker instead:
 docker compose up --build        # web on :3000, API on :8000; SQLite in a named volume
 ```
 
+### Windows PowerShell
+
+Without Docker (two terminals, run from the repository root):
+
+```powershell
+# Terminal 1: API on http://127.0.0.1:8000 (docs at /docs)
+Copy-Item .env.example .env            # optional; every setting has a safe local default
+cd apps\api
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe ..\..\scripts\ingest.py --source fixture     # or: --source official (data\raw)
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2: web on http://localhost:3000
+cd apps\web
+npm ci
+npm run build
+npx next start -p 3000
+```
+
+With Docker Desktop running:
+
+```powershell
+docker compose up --build -d     # web http://localhost:3000, API http://localhost:8000
+docker compose logs -f api       # follow the API logs
+docker compose down              # stop the stack (the database volume is kept)
+```
+
+In Docker, import the data from the **Dataset & ingestion** page, which uses the synthetic fixture baked into the image, or the official data mounted from `.\data\raw`.
+
+### Environment variables
+
+Every variable is **optional for local use**; defaults are in `apps/api/app/config.py`.
+
+| Variable | Default | Required? |
+|---|---|---|
+| `APP_ENV` | `local` | Set `production` for public hosting |
+| `DATABASE_URL` | SQLite at `apps/api/var/veridrift.db` | Optional (PostgreSQL URL supported) |
+| `OFFICIAL_DATA_DIR` | `data/raw` | Optional |
+| `LLM_PROVIDER` / `LLM_MODEL` / `LLM_EFFORT` | `anthropic` / `claude-opus-5-5` / `low` | Optional |
+| `ANTHROPIC_API_KEY` | unset → labelled deterministic council | Optional; needed only for the **LLM** council |
+| `OPENAI_BASE_URL` / `OPENAI_API_KEY` | unset | Only with `LLM_PROVIDER=openai_compat` |
+| `LLM_TIMEOUT_SECONDS`, `LLM_MAX_CONCURRENCY`, `LLM_PRICE_*_PER_MTOK` | 60, 4, list price | Optional |
+| `REQUIRE_AUTH`, `ADMIN_TOKEN`, `JUDGE_TOKEN` | `false`, unset | **Required for any public deployment** |
+| `SCENARIO_SIGNING_KEY` | published dev key in local/test only | **Required in production** (otherwise organiser signing is disabled) |
+| `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Optional |
+| `MUTATION_RATE_LIMIT_PER_MINUTE` | 30 | Optional |
+| `API_ORIGIN` (web, **build time**) | `http://127.0.0.1:8000` | Set when the API lives elsewhere |
+
+**Is an LLM key required?** No. Without one, everything runs except the language-model council: ingestion, firewall, evidence verification, calibrated forecasts, portfolio, Shock Lab, ledger and exports. In place of the LLM, the Bull, Bear, Quant, Forensic and Judge roles run as a **clearly labelled deterministic baseline** built from verified claims. The UI and exports say so, and nothing is presented as LLM output. For genuine LLM debate (four independent analyst calls plus a judge per company), set `ANTHROPIC_API_KEY`, or point `LLM_PROVIDER=openai_compat` at another endpoint. Forecast probabilities never depend on the LLM either way.
+
 To rebuild every submission artifact from a fresh, isolated database:
 
 ```bash
@@ -185,7 +236,7 @@ Every decision is appended to the ledger. See `docs/DEMO_SCRIPT.md` for a timed 
 
 | Gate | Command | Last result |
 |---|---|---|
-| Backend lint | `apps/api/.venv/Scripts/ruff check app services tests ../../scripts` | clean |
+| Backend lint (run from `apps/api`) | `.venv/Scripts/ruff check app services tests ../../scripts` | clean |
 | Backend unit, integration and security | `cd apps/api && .venv/Scripts/python -m pytest` | **103 passed** |
 | Web lint and types | `cd apps/web && npx eslint src e2e && npx tsc --noEmit` | clean |
 | Web production build | `npm run build` | OK |

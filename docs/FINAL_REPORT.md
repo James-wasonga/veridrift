@@ -19,7 +19,9 @@ Date: 2026-12-09 · Branch history: `feat/01-foundation` … `feat/09-release`. 
 | Playwright e2e (desktop and mobile, against live API and web) | 8 passed |
 | `scripts/build_outputs.py --source fixture` (fresh DB) | OK; ledger valid; four shock paths behave as specified; probabilities match the earlier run to 6 decimal places |
 | `scripts/score_outcomes.py` (evaluator-only, synthetic sealed outcomes) | Brier 0.251 vs 0.250 coin flip, n = 24 (not meaningful) |
-| `docker compose build` | see BUILD_STATUS.md (network-dependent; result recorded there) |
+| `docker compose build` | both images built |
+| `docker compose up` smoke | API healthy (non-root); web 200; import → run → 24 forecasts identical to native; ledger valid |
+| Playwright against the Docker stack | 8 passed |
 
 ## Honest results (synthetic fixture only)
 - **Forecasting**: no statistically reliable skill; walk-forward Brier 0.24985 vs 0.2499 for the base rate. The engine reports this and keeps probabilities near the base rate. A unit test shows it detects real signal when present.

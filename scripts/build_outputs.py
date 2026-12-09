@@ -44,7 +44,14 @@ def main() -> None:
     from app.db import session_scope
     from app.models import Commitment, Dataset, EvaluationRun, FeedItem, Run, Shock
     from app.routers.datasets import run_import
-    from services.export import citations_export, forecasts_csv, forecasts_export, manifest_export, portfolio_csv, portfolio_export
+    from services.export import (
+        citations_export,
+        forecasts_csv,
+        forecasts_export,
+        manifest_export,
+        portfolio_csv,
+        portfolio_export,
+    )
     from services.firewall_eval import evaluate_firewall
     from services.ledger import verify_db
     from services.runs import create_run, execute_run
