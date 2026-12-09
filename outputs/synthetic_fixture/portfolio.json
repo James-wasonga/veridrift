@@ -1,0 +1,206 @@
+{
+  "label": "SYNTHETIC FIXTURE — fictional companies; NOT official market analysis",
+  "portfolio_id": "pf-run-15ca2e2e0d60",
+  "run_id": "run-15ca2e2e0d60",
+  "as_of": "2033-05-20",
+  "cash": 0.7425118378,
+  "method": "rg-1.0:slsqp",
+  "constraints": {
+    "max_position": 0.1,
+    "max_sector": 0.25,
+    "unknown_sector_max": 0.1,
+    "min_cash": 0.1,
+    "drawdown_alert": 0.15,
+    "drawdown_derisk_gross": 0.5,
+    "drawdown_recover": 0.075,
+    "transaction_cost_bps": 15.0,
+    "risk_aversion": 4.0,
+    "uncertainty_penalty": 1.0,
+    "turnover_penalty": 1.0,
+    "cov_lookback": 250,
+    "risk_free_rate_annual": 0.0
+  },
+  "checks": {
+    "no_negative_positions": {
+      "ok": true,
+      "value": 0.0,
+      "limit": 0.0
+    },
+    "max_position": {
+      "ok": true,
+      "value": 0.1,
+      "limit": 0.1
+    },
+    "min_cash": {
+      "ok": true,
+      "value": 0.742511837797275,
+      "limit": 0.1
+    },
+    "gross_exposure": {
+      "ok": true,
+      "value": 0.25748816220272497,
+      "limit": 0.9
+    },
+    "weights_plus_cash_equal_one": {
+      "ok": true,
+      "value": 1.0,
+      "limit": 1.0
+    },
+    "no_leverage": {
+      "ok": true,
+      "value": 0.25748816220272497,
+      "limit": 1.0
+    },
+    "max_sector": {
+      "ok": true,
+      "value": 0.22442056055976012,
+      "limit": 0.25,
+      "by_sector": {
+        "Banking": {
+          "weight": 0.0,
+          "cap": 0.25,
+          "ok": true
+        },
+        "IT Services": {
+          "weight": 0.0,
+          "cap": 0.25,
+          "ok": true
+        },
+        "Energy": {
+          "weight": 0.224421,
+          "cap": 0.25,
+          "ok": true
+        },
+        "Consumer Staples": {
+          "weight": 0.033068,
+          "cap": 0.25,
+          "ok": true
+        },
+        "Pharma": {
+          "weight": 0.0,
+          "cap": 0.25,
+          "ok": true
+        },
+        "Autos": {
+          "weight": 0.0,
+          "cap": 0.25,
+          "ok": true
+        },
+        "UNKNOWN": {
+          "weight": 0.0,
+          "cap": 0.1,
+          "ok": true
+        }
+      }
+    },
+    "all_ok": true
+  },
+  "risk_metrics": {
+    "expected_excess_return_horizon": 0.001538537604791027,
+    "volatility_horizon": 0.013633825081362353,
+    "volatility_annualised": 0.048395278158098576,
+    "gross_exposure": 0.25748816220272497,
+    "holdings": 4,
+    "turnover_vs_previous": 0.25748816220272497,
+    "estimated_transaction_cost": 0.00038623224330408746,
+    "sector_allocation": {
+      "Banking": 0.0,
+      "IT Services": 0.0,
+      "Energy": 0.224421,
+      "Consumer Staples": 0.033068,
+      "Pharma": 0.0,
+      "Autos": 0.0,
+      "UNKNOWN": 0.0
+    },
+    "stress_tests": [
+      {
+        "name": "Broad market decline",
+        "assumption": "benchmark -10%; each holding moves by its 250-session beta x benchmark move",
+        "estimated_portfolio_return": -0.021466,
+        "exposure": 0.257488,
+        "label": "estimated loss under stated assumption; not an actual or expected future return"
+      },
+      {
+        "name": "Sector shock (Energy)",
+        "assumption": "all holdings in largest sector 'Energy' fall 20%, others unchanged",
+        "estimated_portfolio_return": -0.044884,
+        "exposure": 0.224421,
+        "label": "estimated loss under stated assumption; not an actual or expected future return"
+      },
+      {
+        "name": "Volatility doubles",
+        "assumption": "covariance x4 (volatility x2); one-day 99% parametric loss (normal)",
+        "estimated_portfolio_return": -0.014182,
+        "exposure": 0.257488,
+        "label": "estimated loss under stated assumption; not an actual or expected future return"
+      },
+      {
+        "name": "Rate shock +100 bps",
+        "assumption": "estimated from 14 verified policy-rate events (5-session reaction, through-origin regression, 50% shrinkage)",
+        "estimated_portfolio_return": -0.007634,
+        "exposure": 0.257488,
+        "label": "estimated loss under stated assumption; not an actual or expected future return"
+      }
+    ]
+  },
+  "backtest_summary": {
+    "available": true,
+    "start": "2031-09-16",
+    "end": "2033-05-20",
+    "sessions": 439,
+    "rebalances": 21,
+    "execution": "signal at close t, trade at close t+1 (next available price)",
+    "signal_source": "out-of-fold p_cal (walk-forward)",
+    "transaction_cost_bps": 15.0,
+    "risk_free_assumption_annual": 0.0,
+    "portfolio": {
+      "total_return": -0.096976801061187,
+      "annualised_return": -0.056873907543027236,
+      "annualised_volatility": 0.049547747494539114,
+      "sharpe": -1.1569253818781826,
+      "max_drawdown": 0.13293192743540394,
+      "average_cash": 0.7904574070042206,
+      "turnover_total": 3.849151298542134
+    },
+    "benchmark": {
+      "total_return": -0.1886267202478502,
+      "sharpe": -0.6545899706178387,
+      "max_drawdown": 0.3472364447945391,
+      "note": "benchmark held fully invested (no cash), no costs"
+    },
+    "drawdown_events": [],
+    "note": "Historical paper simulation on the dataset only. Not a promise or forecast of future returns.",
+    "equity_curve_points": 440
+  },
+  "weights": [
+    {
+      "company_code": "SYN-A03",
+      "weight": 0.1,
+      "sector": "Energy",
+      "expected_excess": 0.00630996590787402,
+      "risk_contribution": 0.388745218993141
+    },
+    {
+      "company_code": "SYN-B07",
+      "weight": 0.0878449543,
+      "sector": "Energy",
+      "expected_excess": 0.006417687612578449,
+      "risk_contribution": 0.36199942998006307
+    },
+    {
+      "company_code": "SYN-C05",
+      "weight": 0.0365756062,
+      "sector": "Energy",
+      "expected_excess": 0.0049205652356200235,
+      "risk_contribution": 0.13275822063047713
+    },
+    {
+      "company_code": "SYN-C06",
+      "weight": 0.0330676016,
+      "sector": "Consumer Staples",
+      "expected_excess": 0.004953697097804546,
+      "risk_contribution": 0.11649713039631893
+    }
+  ],
+  "disclosure": "Paper portfolio only. No real trades, brokerage, money or promised returns."
+}

@@ -1,0 +1,131 @@
+{
+  "label": "SYNTHETIC FIXTURE — not official market analysis",
+  "run_id": "run-15ca2e2e0d60",
+  "kind": "baseline",
+  "parent_run_id": null,
+  "scenario_id": null,
+  "status": "completed",
+  "as_of": "2033-05-20",
+  "dataset": {
+    "id": "syn-cbaeb6734a64",
+    "name": "Synthetic fixture v1",
+    "namespace": "synthetic",
+    "sha256": "cbaeb6734a64d8fee70e7565fc46ae95a78b692fe14f1b5f39eb22fdeea6fc17",
+    "cutoff": "2033-05-20"
+  },
+  "config": {
+    "horizon": 20,
+    "council": true,
+    "council_scope": "all",
+    "portfolio": true,
+    "llm_provider": "none",
+    "llm_model": null,
+    "llm_effort": "low",
+    "rebuttal_round": false
+  },
+  "config_hash": "595ff99f3615fafb8f8547d56e3feab48dd4be6a6f77dc4e8fafccf4f698bf26",
+  "companies": [
+    "SYN-A01",
+    "SYN-A02",
+    "SYN-A03",
+    "SYN-A04",
+    "SYN-A05",
+    "SYN-A06",
+    "SYN-A07",
+    "SYN-A08",
+    "SYN-B01",
+    "SYN-B02",
+    "SYN-B03",
+    "SYN-B04",
+    "SYN-B05",
+    "SYN-B06",
+    "SYN-B07",
+    "SYN-B08",
+    "SYN-C01",
+    "SYN-C02",
+    "SYN-C03",
+    "SYN-C04",
+    "SYN-C05",
+    "SYN-C06",
+    "SYN-C07",
+    "SYN-C08"
+  ],
+  "created_at": "2026-12-09T17:48:43.197830Z",
+  "finished_at": "2026-12-09T17:48:53.953579Z",
+  "summary": {
+    "forecast": {
+      "committed": 24,
+      "excluded": 0,
+      "evaluation_id": "eval-b3d062733eae",
+      "selected_model": "logistic_calibrated",
+      "brier": 0.24985,
+      "baseline_brier": 0.2499,
+      "brier_skill": 0.0002,
+      "skill_significant": false,
+      "benchmark": {
+        "code": "SYN-INDEX",
+        "official": false,
+        "declared_by": [
+          "fixture_manifest.json"
+        ],
+        "label": "Synthetic fixture index (equal-weighted, generated)",
+        "is_proxy": false
+      }
+    },
+    "evidence": {
+      "companies": 24,
+      "verified_claims": 593
+    },
+    "council": {
+      "mode": "deterministic_baseline",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "failed_calls": 0
+    },
+    "portfolio": {
+      "id": "pf-run-15ca2e2e0d60",
+      "cash": 0.7425118378,
+      "holdings": 4,
+      "method": "rg-1.0:slsqp",
+      "checks_ok": true,
+      "backtest_sharpe": -1.1569253818781826,
+      "backtest_max_drawdown": 0.13293192743540394
+    },
+    "commitment": {
+      "seq": 1,
+      "hash": "bc60beeb63a4819eb22d242eca08f61d276b53f9aee1188f6569bd85e6559097",
+      "record_type": "forecast_set"
+    }
+  },
+  "council": {
+    "mode": "deterministic_baseline",
+    "calls": 120,
+    "valid": 120,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "cache_hits": 0,
+    "latency_ms_total": 0
+  },
+  "evaluation_id": "eval-b3d062733eae",
+  "model_version": "fc-logit-platt-1.0",
+  "commitment": {
+    "seq": 1,
+    "hash": "bc60beeb63a4819eb22d242eca08f61d276b53f9aee1188f6569bd85e6559097",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "created_at": "2026-12-09T17:48:53.948890Z"
+  },
+  "shock": null,
+  "generated_by": "scripts/build_outputs.py",
+  "generated_at": "20261209T174815Z",
+  "timings": {
+    "import_and_evidence_pipeline_s": 23.19,
+    "baseline_run_s": 10.76,
+    "shock_authorised_rate_scenario_s": 10.7,
+    "shock_unverified_fraud_allegation_s": 0.2,
+    "shock_poisoned_document_s": 0.41,
+    "shock_hypothetical_order_win_s": 10.11
+  },
+  "reproduce": "python scripts/build_outputs.py --source fixture"
+}

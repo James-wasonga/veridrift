@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/08-product-experience`
-- **Last successful commit:** 8713d29 (merge feat/07-shock-ledger)
-- **Phase:** 7 complete
+- **Current branch:** main (all nine phases merged)
+- **Last successful commit:** 49c3085 (merge feat/08-product-experience)
+- **Phase:** 9 complete — release
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -13,7 +13,7 @@ _Last updated: 2026-12-09 (session 1)_
 | OS | Windows 11 Pro, Git Bash + PowerShell |
 | Python | 3.13.7 (system); project venv at `apps/api/.venv` |
 | Node / npm / pnpm | 22.19.0 / 11.0.0 / available |
-| Docker | 29.6.1 installed (not required for local run) |
+| Docker | 29.6.1 (Docker Desktop); images built and stack verified in phase 9 |
 | Official dataset | **NOT PROVIDED** — `data/raw/` and `data/instructions/` are empty |
 | Evaluator schema | **NOT PROVIDED** |
 | LLM credentials | **NONE** — `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` unset; no local Ollama/LM Studio |
@@ -23,7 +23,7 @@ _Last updated: 2026-12-09 (session 1)_
 1. Official frozen dataset not present → ingestion is schema-adaptive; all results produced so far use the **clearly labelled synthetic fixture** (`namespace=synthetic`). No synthetic number is official.
 2. No LLM API key → agent council runs real provider code when a key is configured; otherwise a **labelled deterministic baseline** is produced and the run is marked `agents_mode=deterministic_baseline` (never presented as LLM multi-agent completion).
 3. Evaluator output schema unknown → exports follow spec §9; adapter point in `apps/api/services/export.py`.
-4. Deployment / submission require user authorisation — not performed.
+4. Deployment, GitHub push and hackathon submission require user authorisation — **not performed** (owner will publish manually).
 
 ## Implementation plan (branches, in order)
 | # | Branch | Deliverable / gate | Status |
@@ -35,8 +35,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | **done** (a6f2ee4, merge 44e2eea) |
 | 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | **done** (074df40, merge 0826300) |
 | 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | **done** (23fc72f, merge 8713d29) |
-| 8 | feat/08-product-experience | All screens, citation drawer, beginner mode + Hindi, accessibility, browser tests | pending |
-| 9 | feat/09-release | Integration, outputs/, README, demo script, deployment config, build + smoke | pending |
+| 8 | feat/08-product-experience | All screens, citation drawer, beginner mode + Hindi, accessibility, browser tests | **done** (f7f47ef, merge 49c3085) |
+| 9 | feat/09-release | Integration, outputs/, README, demo script, deployment config, build + smoke | **done** (9d1378c + status commit, merged with --no-ff) |
 
 ## Completed features
 ### Phase 1 — foundation (feat/01-foundation, 7112745 → merge b86ad40)
@@ -66,6 +66,15 @@ _Last updated: 2026-12-09 (session 1)_
 - `services/shock.py`, `services/ledger.py`, routers `shocks`, `commitments`, `POST /runs/{id}/replay`.
 - Live fixture check of four paths: authenticated −50 bps rate cut → accepted, scenario probabilities shift by ~0.5pp (model has no reliable skill, so calibrated moves are small; raw sensitivity reported separately), portfolio rebalanced within caps; anonymous fraud rumour → pending verification, baseline unchanged; injection → quarantined/rejected; hypothetical order win → labelled HYPOTHETICAL, raw model score up.
 - Ledger: baseline, scenario, hypothetical and rejected-shock decisions chained; tamper demo is in-memory only.
+### Phase 8 — product experience (feat/08-product-experience, f7f47ef → merge 49c3085)
+- 11 screens wired to the API; citation drawer; validated chart palette; English/Hindi beginner mode built from verified claim fields; `GET /runs/{id}/export`, `GET /audit`.
+- Playwright uses the locally installed Chrome (`PW_CHANNEL`), no browser download needed.
+
+### Phase 9 — release (feat/09-release, 9d1378c)
+- `scripts/build_outputs.py` (fresh isolated DB → import → baseline → 4 shock paths → all exports); `outputs/synthetic_fixture/` labelled in every JSON + `LABEL.txt`; official outputs go to git-ignored `outputs/official/`.
+- README (PowerShell run steps, env reference, 8 requirements → code/tests, AI coding assistant disclosure), `docs/DEMO_SCRIPT.md`, `docs/SCREENSHOT_CHECKLIST.md` + 12 screenshots, `docs/FINAL_REPORT.md`.
+- `docker-compose.yml`, `apps/api/Dockerfile` (non-root uid 10001, health check), `apps/web/Dockerfile`; pip/npm network retries added after a registry timeout.
+- `.gitignore` hardened (`.env.*` except example, keys/certs, all SQLite side files, logs, coverage, `outputs/official/`); full-history audit found no secrets or organiser files.
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -82,7 +91,20 @@ _Last updated: 2026-12-09 (session 1)_
 | 5 | `pytest` | 73 passed (Brier known values, signal recovery, no spurious skill on noise, purge, leakage tamper test, reproducibility) |
 | 6 | `pytest` | 90 passed (cap invariants over random problems, greedy, validator, cash fallback, Sharpe/MDD known values, no-lookahead backtest, de-risking, stress labels, integration) |
 | 7 | `pytest` | 102 passed (authorised/forged/unverified/poisoned/hypothetical/arbitrary shocks, baseline immutability, API validation, ledger tamper + no mutation routes, replay reproducibility) |
+| 8 | `npx eslint src e2e`, `npx tsc --noEmit`, `npm run build` | clean; build OK (12 routes) |
+| 8 | `npx playwright test` (API :8000 + `next start` :3000) | 8 passed: research run, citation drawer, council, poisoned shock rejected, signed shock accepted + comparison, exports + ledger verify/tamper, all screens no client errors, mobile responsive |
+| 8 | `pytest` | 103 passed |
+| 9 | `python scripts/build_outputs.py --source fixture` (fresh DB) | OK; ledger valid; rate scenario accepted, fraud allegation pending_verification, poisoned rejected, hypothetical labelled; probabilities identical to earlier run (6 dp) |
+| 9 | `python scripts/score_outcomes.py` (evaluator-only, synthetic) | Brier 0.25104 vs 0.25 coin flip, n=24 (not meaningful) |
+| 9 | `npm run build` + `npx playwright test` (native) | build OK; 8 passed |
+| 9 | `docker compose build` | **both images built** (exit 0) after adding pip/npm retries (first attempts failed on Docker Hub TLS timeout / PyPI fetch failure — network, not code) |
+| 9 | `docker compose up -d` smoke | API healthy (non-root), web 200, proxy OK; import → run completed, 24 forecasts (SYN-A01 = 0.484129, identical to native), ledger valid |
+| 9 | `npx playwright test` against the Docker stack | 8 passed |
+| 9 | PowerShell: `scripts\ingest.py --source fixture` from `apps\api` (scratch DB) | exit 0 |
+| 9 | final gates (from `apps/api`): `ruff check app services tests ../../scripts` | 1 import-order issue in `scripts/build_outputs.py` (missed earlier because ruff was run from repo root, outside `ruff.toml`) → fixed; now clean |
+| 9 | final `pytest` | **103 passed** (6m59s) |
+| 9 | final `eslint src e2e playwright.config.ts scripts`, `tsc --noEmit` | clean |
 | 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
 ## Next action
-Create `feat/08-product-experience`: all UI screens wired to the API (overview, companies, company workspace + citation drawer, council, evidence, firewall, shock lab, portfolio, evaluation & ledger, learn + Hindi), accessibility, Playwright browser tests.
+Owner: import the official dataset when released (`scripts/ingest.py --source official`, then `scripts/build_outputs.py --source official`), set production secrets, then publish/deploy/submit manually. No further build phases pending.
