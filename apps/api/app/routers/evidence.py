@@ -134,7 +134,8 @@ def list_documents(company: str | None = None, source_type: str | None = None, f
     total = db.scalar(select(func.count()).select_from(query.subquery()))
     rows = db.scalars(query.order_by(Document.available_at.desc()).limit(limit).offset(offset)).all()
     reasons = {f.item_id: f.reason_codes for f in db.scalars(select(FirewallDecision).where(FirewallDecision.item_id.in_([r.id for r in rows])))}
-    types = [t for (t,) in db.execute(select(Document.source_type).where(Document.dataset_id == ds.id, Document.source_type != "price_table").distinct()).all()]
+    types = [t for (t,) in db.execute(select(Document.source_type).where(Document.dataset_id == ds.id, Document.scenario_id.is_(None),
+                                                                         Document.source_type != "price_table").distinct()).all()]
     return {"total": total, "limit": limit, "offset": offset, "source_types": sorted(types),
             "items": [{"id": d.id, "title": d.title, "company_code": code_map.get(d.company_id), "source_type": d.source_type, "source_name": d.source_name,
                        "available_at": d.available_at, "firewall_status": d.firewall_status, "reason_codes": reasons.get(d.id, []),

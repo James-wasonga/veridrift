@@ -161,3 +161,19 @@ def test_replay_reproduces_baseline(baseline_id, client, db):
     a = {f["company_code"]: f["probability"] for f in client.get(f"/api/v1/runs/{baseline_id}/forecasts").json()["items"]}
     b = {f["company_code"]: f["probability"] for f in client.get(f"/api/v1/runs/{rid}/forecasts").json()["items"]}
     assert a == b
+
+
+def test_run_export_formats(baseline_id, client):
+    body = client.get(f"/api/v1/runs/{baseline_id}/export").json()
+    assert body["manifest"]["commitment"] and body["manifest"]["label"].startswith("SYNTHETIC")
+    assert len(body["forecasts"]) == 24 and body["portfolio"]["weights"] is not None
+    ids = {c["claim_id"] for c in body["citations"]}
+    for f in body["forecasts"]:
+        assert set(f["evidence_ids"]) <= ids  # every forecast evidence id resolves to an exported citation
+    by_id = {c["claim_id"]: c for c in body["citations"]}
+    for c in body["citations"]:  # direct passage citation, or a whitelisted formula over exported cited inputs
+        assert c["citations"] or (c["formula"] and c["input_claim_ids"] and all(by_id[i]["citations"] for i in c["input_claim_ids"]))
+    csv = client.get(f"/api/v1/runs/{baseline_id}/export", params={"format": "forecasts_csv"}).text
+    assert csv.splitlines()[0].startswith("company_code,as_of,target,horizon,probability,direction,benchmark,evidence_ids,run_id")
+    assert "CASH" in client.get(f"/api/v1/runs/{baseline_id}/export", params={"format": "portfolio_csv"}).text
+    assert client.get(f"/api/v1/runs/{baseline_id}/export", params={"format": "xml"}).status_code == 422
