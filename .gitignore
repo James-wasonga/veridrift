@@ -63,3 +63,24 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# ---- Additional local development artifacts ----
+.claude/
+.cursor/
+.aider*
+.cache/
+tmp/
+temp/
+.pnpm-store/
+.turbo/
+coverage/
+
+# ---- Additional database runtime files ----
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# ---- Local credentials ----
+credentials.json
+secrets.json
