@@ -254,7 +254,7 @@ def fmt_value(v: float | None, unit: str | None) -> str:
     if unit == "INR_lakh_crore":
         return f"₹{v:,.2f} lakh crore"
     if unit == "pct":
-        return f"{v:.1f}%"
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "%"
     if unit == "bps":
         return f"{v:+.0f} bps"
     if unit == "INR":
@@ -293,7 +293,8 @@ def verify_citation(db: Session, claim: Claim, cit: ClaimCitation, ds: Dataset) 
         row_time = f"{session}T23:59:59"
         checks["available_by_claim_time"] = claim.available_at is None or row_time <= claim.available_at
         checks["entity_aligned"] = (doc.meta or {}).get("company_code", "") in cit.quote
-        checks["value_present"] = claim.value is not None and value_in_text(claim.value, None, cit.quote)
+        # formula claims (e.g. 20-session change) are checked by server recomputation, not by quote
+        checks["value_present"] = bool(claim.formula) or (claim.value is not None and value_in_text(claim.value, None, cit.quote))
         entail = "supported" if all(checks.values()) else "contradicted"
         return {"ok": all(checks.values()), "checks": checks, "entailment": entail}
     checks["available_by_claim_time"] = doc.available_at is not None and (claim.available_at is None or doc.available_at <= claim.available_at)

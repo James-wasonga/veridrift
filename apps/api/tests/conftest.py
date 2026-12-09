@@ -13,6 +13,7 @@ sys.path.insert(0, str(API_ROOT))
 os.environ["APP_ENV"] = "test"
 os.environ.setdefault("LLM_PROVIDER", "none")
 os.environ["REQUIRE_AUTH"] = "false"
+os.environ["WORKER_THREADS"] = "0"  # tests drive execute_run directly
 
 
 @pytest.fixture(scope="session")
