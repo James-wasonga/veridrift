@@ -44,12 +44,6 @@ def business_days(start: date, n: int) -> list[date]:
     return out
 
 
-def fy_quarter(d: date) -> str:
-    # Fiscal year starts in April (Indian convention); labels are synthetic.
-    q = ((d.month - 4) % 12) // 3 + 1
-    fy = d.year + 1 if d.month >= 4 else d.year
-    return f"Q{q} FY{str(fy)[-2:]}"
-
 
 def inr(x: float) -> str:
     return f"₹{x:,.1f} crore"
@@ -148,7 +142,10 @@ def main() -> None:
 
     # ---- quarterly results + earnings-call transcripts ----
     revenue = rng.uniform(800, 9000, N_COMPANIES)
-    for k in range(25, N_SESSIONS, 63):
+    for report_no, k in enumerate(range(25, N_SESSIONS, 63)):
+        # sequential fiscal quarters (Q3 FY31 first) so each report has a unique period label
+        qn = 2 + report_no
+        period = f"Q{qn % 4 + 1} FY{31 + qn // 4}"
         for i, c in enumerate(codes):
             k_pub = k + int(rng.integers(0, 6))
             if k_pub >= N_SESSIONS:
@@ -162,7 +159,6 @@ def main() -> None:
             margin = 14 + 4 * qq + rng.normal(0, 1.2)
             profit = revenue[i] * margin / 100 * 0.62
             de = max(0.05, 0.6 - 0.15 * qq + rng.normal(0, 0.08))
-            period = fy_quarter(dates[k_pub] - timedelta(days=20))
             text = (
                 f"{c} — Statement of unaudited financial results for {period}.\n\n"
                 f"Revenue from operations for {period} was {inr(revenue[i])}, compared with {inr(yago)} in the corresponding quarter of the previous year.\n\n"

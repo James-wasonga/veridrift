@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/02-frozen-market`
-- **Last successful commit:** b86ad40 (merge feat/01-foundation)
-- **Phase:** 1 complete
+- **Current branch:** main → next `feat/03-evidence-firewall`
+- **Last successful commit:** 6c26903 (merge feat/02-frozen-market)
+- **Phase:** 2 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -29,7 +29,7 @@ _Last updated: 2026-12-09 (session 1)_
 | # | Branch | Deliverable / gate | Status |
 |---|---|---|---|
 | 1 | feat/01-foundation | Monorepo scaffold, FastAPI + SQLAlchemy/Alembic, env, health, Next.js UI shell | **done** (7112745, merge b86ad40) |
-| 2 | feat/02-frozen-market | Schema-adaptive ingestion, manifest (SHA-256), as-of guard, synthetic fixture, leakage tests | pending |
+| 2 | feat/02-frozen-market | Schema-adaptive ingestion, manifest (SHA-256), as-of guard, synthetic fixture, leakage tests | **done** (8985caa, merge 6c26903) |
 | 3 | feat/03-evidence-firewall | Passages, claims, citation verification, contradiction, firewall + quarantine, attack tests | pending |
 | 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | pending |
 | 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | pending |
@@ -43,6 +43,11 @@ _Last updated: 2026-12-09 (session 1)_
 - `apps/api`: FastAPI factory (`app/main.py`), settings (`app/config.py`), SQLAlchemy models for all spec §6 tables + audit/cache (`app/models.py`), Alembic (`migrations/`, auto-upgrade on startup), role auth + rate limiting (`app/security.py`), `/api/v1/health`, `/api/v1/workspace`.
 - `apps/web`: Next.js 16.5 / React 19 / Tailwind 4; shell (`src/components/AppShell.tsx`), UI primitives (`src/components/ui`), typed client + `/api/v1` proxy (`next.config.ts`).
 - `.env.example`, `.gitignore` (organizer data and handbook excluded).
+### Phase 2 — frozen market (feat/02-frozen-market, 8985caa → merge 6c26903)
+- `scripts/generate_fixture.py` → `data/fixtures/synthetic_v1/` (SYNTHETIC; 24 cos, 620 visible sessions, cutoff 2033-05-20, 40 sealed sessions in `sealed_evaluator_only/`, labels in `labels_evaluator_only/`).
+- `services/ingest.py` (schema-adaptive mapping, manifest, rejections, benchmark/proxy, passages), `services/sanitize.py`, `services/asof.py` (LeakageError guard).
+- Routers: `datasets` (import, safe zip upload, manifest), `companies`, `documents`. CLI `scripts/ingest.py --source fixture|official`.
+- Web: `/data` ingestion report page.
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -51,6 +56,9 @@ _Last updated: 2026-12-09 (session 1)_
 | 1 | `.venv/Scripts/ruff check app tests services` | clean (after --fix) |
 | 1 | `cd apps/web && npx eslint && npx tsc --noEmit && npm run build` | clean; build OK |
 | 1 | smoke: uvicorn :8000 + next start :3000, `curl :3000/api/v1/workspace` | 200, proxied JSON |
+| 2 | `pytest` | 23 passed (ingest, as-of leakage, upload safety, sanitiser) |
+| 2 | `python scripts/ingest.py --source fixture` | 971 docs, 15,500 price rows, 43 post-cutoff docs rejected, evaluator-only files excluded |
+| 2 | web `eslint`, `tsc --noEmit` | clean |
 
 ## Next action
-Create `feat/02-frozen-market`: synthetic fixture generator, schema-adaptive ingestion, manifest, as-of guard, leakage tests.
+Create `feat/03-evidence-firewall`: claim extraction + citation verification, contradiction detection, firewall scoring/quarantine, attack tests.
