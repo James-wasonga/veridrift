@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Veridrift design tokens — editorial research terminal (spec §7) */
+@theme inline {
+  --color-canvas: #f7f7f3;
+  --color-surface: #ffffff;
+  --color-ink: #172b2b;
+  --color-ink-2: #3d5050;
+  --color-muted: #5f6f6c;
+  --color-line: #dde3de;
+  --color-line-strong: #c5cec8;
+  --color-teal: #176b63;
+  --color-teal-soft: #e3efec;
+  --color-amber: #a36a20;
+  --color-amber-soft: #f5ecdd;
+  --color-risk: #a33e3e;
+  --color-risk-soft: #f5e4e2;
+  --color-subtle: #eef1ec;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+html, body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.num, td.num, th.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+::selection { background: #cfe3de; }
+
+mark.evidence {
+  background: #f3e2bf;
+  color: inherit;
+  border-bottom: 2px solid var(--color-amber);
+  padding: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eceee8 0%, #f4f5f1 50%, #eceee8 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 4px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Compact data tables */
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th { text-align: left; font-weight: 500; color: var(--color-muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--color-line); white-space: nowrap; background: var(--color-surface); }
+table.data td { padding: 8px 10px; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+table.data tr:last-child td { border-bottom: none; }
+table.data th.num, table.data td.num { text-align: right; }
+table.data tbody tr:hover { background: #fafbf8; }
