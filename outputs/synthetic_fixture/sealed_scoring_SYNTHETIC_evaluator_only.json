@@ -1,0 +1,223 @@
+{
+  "run_id": "run-15ca2e2e0d60",
+  "as_of": "2033-05-20",
+  "dataset_id": "syn-cbaeb6734a64",
+  "dataset_kind": "synthetic",
+  "benchmark": "SYN-INDEX",
+  "commitment": {
+    "seq": 1,
+    "hash": "bc60beeb63a4819eb22d242eca08f61d276b53f9aee1188f6569bd85e6559097",
+    "created_at": "2026-12-09T17:48:53.948890Z"
+  },
+  "ledger_valid": true,
+  "label": "SYNTHETIC FIXTURE SCORING \u2014 not official market analysis",
+  "scored": 24,
+  "skipped": [],
+  "brier": 0.25104,
+  "brier_coin_flip_0.5": 0.25,
+  "log_loss": 0.69524,
+  "outperform_rate": 0.5417,
+  "reliability": [
+    {
+      "bin": "0.4-0.6",
+      "mean_predicted": 0.48099574999999994,
+      "observed_rate": 0.5416666666666666,
+      "count": 24
+    }
+  ],
+  "note": "24 forecasts is a small sample; Brier differences of this size are not statistically meaningful.",
+  "results": [
+    {
+      "company": "SYN-A01",
+      "probability": 0.484129,
+      "company_return": -0.112746,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A02",
+      "probability": 0.501723,
+      "company_return": -0.133168,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A03",
+      "probability": 0.486737,
+      "company_return": -0.124146,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A04",
+      "probability": 0.494696,
+      "company_return": -0.083147,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A05",
+      "probability": 0.465772,
+      "company_return": -0.118057,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A06",
+      "probability": 0.50588,
+      "company_return": -0.009253,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A07",
+      "probability": 0.474572,
+      "company_return": 0.08913,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-A08",
+      "probability": 0.469254,
+      "company_return": -0.148329,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B01",
+      "probability": 0.481828,
+      "company_return": -0.164562,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B02",
+      "probability": 0.464091,
+      "company_return": 0.129257,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B03",
+      "probability": 0.504591,
+      "company_return": -0.051156,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B04",
+      "probability": 0.508902,
+      "company_return": 0.021252,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B05",
+      "probability": 0.47498,
+      "company_return": 0.022204,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B06",
+      "probability": 0.512515,
+      "company_return": -0.04372,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B07",
+      "probability": 0.490263,
+      "company_return": -0.02825,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-B08",
+      "probability": 0.47547,
+      "company_return": -0.026951,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C01",
+      "probability": 0.461219,
+      "company_return": 0.017592,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C02",
+      "probability": 0.462285,
+      "company_return": -0.018477,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C03",
+      "probability": 0.467995,
+      "company_return": -0.080921,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C04",
+      "probability": 0.465923,
+      "company_return": 0.059054,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C05",
+      "probability": 0.485437,
+      "company_return": -0.015879,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C06",
+      "probability": 0.485468,
+      "company_return": 0.020567,
+      "benchmark_return": -0.044409,
+      "outcome": 1,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C07",
+      "probability": 0.4601,
+      "company_return": -0.209458,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    },
+    {
+      "company": "SYN-C08",
+      "probability": 0.460068,
+      "company_return": -0.052684,
+      "benchmark_return": -0.044409,
+      "outcome": 0,
+      "horizon_end": "2033-06-17"
+    }
+  ]
+}

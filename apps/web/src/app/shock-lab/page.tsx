@@ -82,11 +82,11 @@ function ComparisonView({ c }: { c: ShockComparison }) {
               <tbody>
                 {changed.map((r) => (
                   <tr key={r.company_code}>
-                    <td className="font-medium">{r.company_code}{r.affected && <Badge tone="muted">affected</Badge>}</td>
+                    <td className="whitespace-nowrap font-medium">{r.company_code}{r.affected && <Badge tone="muted">affected</Badge>}</td>
                     <td className="num">{pct(r.baseline_probability)}</td>
                     <td className="num font-medium">{pct(r.scenario_probability)}</td>
-                    <td className={`num ${(r.delta ?? 0) > 0 ? "text-teal" : (r.delta ?? 0) < 0 ? "text-risk" : "text-muted"}`}>{pp(r.delta, 2)}</td>
-                    <td className="num text-muted" title="Uncalibrated model sensitivity — not a forecast">{pp(r.raw_model_delta, 2)}</td>
+                    <td className={`num whitespace-nowrap ${(r.delta ?? 0) > 0 ? "text-teal" : (r.delta ?? 0) < 0 ? "text-risk" : "text-muted"}`}>{pp(r.delta, 2)}</td>
+                    <td className="num whitespace-nowrap text-muted" title="Uncalibrated model sensitivity — not a forecast">{pp(r.raw_model_delta, 2)}</td>
                     <td className="text-[12px] text-ink-2">
                       {r.adjustments.length ? r.adjustments.map((a, i) => (
                         <div key={i}>{a.input}: {a.change}{a.basis ? ` (${a.basis})` : ""}{String(a.source).startsWith("CL") && <CiteChips ids={[a.source]} />}</div>

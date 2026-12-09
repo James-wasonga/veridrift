@@ -1,0 +1,6 @@
+as_of,company_code,sector,weight,risk_contribution,max_position,max_sector,min_cash,run_id
+2033-05-20,SYN-A03,Energy,0.1,0.388745218993141,0.1,0.25,0.1,run-15ca2e2e0d60
+2033-05-20,SYN-B07,Energy,0.0878449543,0.36199942998006307,0.1,0.25,0.1,run-15ca2e2e0d60
+2033-05-20,SYN-C05,Energy,0.0365756062,0.13275822063047713,0.1,0.25,0.1,run-15ca2e2e0d60
+2033-05-20,SYN-C06,Consumer Staples,0.0330676016,0.11649713039631893,0.1,0.25,0.1,run-15ca2e2e0d60
+2033-05-20,CASH,,0.7425118378,,0.1,0.25,0.1,run-15ca2e2e0d60

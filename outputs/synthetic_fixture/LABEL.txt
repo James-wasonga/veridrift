@@ -1,0 +1,2 @@
+SYNTHETIC FIXTURE — fictional companies; NOT official market analysis
+Generated 20261209T174815Z by scripts/build_outputs.py from run run-15ca2e2e0d60.
