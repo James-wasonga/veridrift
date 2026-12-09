@@ -96,6 +96,20 @@ def run_agents(run_id: str, company: str | None = None, db: Session = Depends(ge
          "cache_hit": a.cache_hit, "attempts": a.attempts, "created_at": iso(a.created_at)} for a in rows]}
 
 
+@router.post("/{run_id}/replay", status_code=202)
+def replay_run(run_id: str, db: Session = Depends(get_db), actor: str = JudgeDep) -> dict:
+    """Re-execute a baseline run with the identical dataset, as-of, companies and configuration (reproducibility check)."""
+    src = get_run_or_404(db, run_id)
+    if src.kind != "baseline":
+        raise HTTPException(status_code=422, detail={"code": "not_replayable", "message": "Replay scenario runs by resubmitting the shock."})
+    ds = db.get(Dataset, src.dataset_id)
+    keep = {k: v for k, v in (src.config or {}).items() if k in ("horizon", "council", "portfolio", "backtest", "constraints", "council_scope")}
+    r = create_run(db, ds, src.as_of, src.companies, keep, parent_run_id=src.id)
+    db.add(AuditEvent(actor=actor, action="run_replayed", target=r.id, details={"source_run": src.id}))
+    db.commit()
+    return run_summary(r)
+
+
 @router.get("/{run_id}/bundle/{code}")
 def run_bundle(run_id: str, code: str, db: Session = Depends(get_db)) -> dict:
     from services.bundle import build_bundle

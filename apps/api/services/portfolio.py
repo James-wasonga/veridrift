@@ -170,7 +170,7 @@ def optimise(mu: np.ndarray, cov_daily: np.ndarray, sectors: list[str], c: dict,
         res = minimize(f, x0, args=(mu, cov_h, w_prev), method="SLSQP", bounds=[(0, c["max_position"])] * n, constraints=cons,
                        options={"maxiter": 300, "ftol": 1e-10})
         w = np.clip(res.x, 0, None)
-        w[w < 1e-5] = 0.0
+        w[w < 5e-4] = 0.0  # drop dust positions (< 0.05%)
         ok = res.success and validate_weights(w, sectors, c, gross_cap)["all_ok"]
         if not ok:
             notes.append(f"SLSQP result rejected by validator ({res.message}); using greedy fallback")

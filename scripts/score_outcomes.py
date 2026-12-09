@@ -44,13 +44,25 @@ def score(run_id: str, outcomes_path: Path) -> dict:
         if bench_comp:
             bp = db.scalars(select(Price).where(Price.company_id == bench_comp.id, Price.session <= run.as_of).order_by(Price.session.desc()).limit(1)).first()
             last_close[bench_code] = bp.close if bp else None
-        rows = [(comps[f.company_id].code, f.status, f.probability, f.horizon, None, f.exclusion_reason) for f in fcs]
-        meta = {"run_id": run_id, "as_of": run.as_of, "dataset_id": ds.id, "dataset_kind": ds.namespace, "benchmark": bench_code}
+        from app.models import Commitment
+        from services.ledger import verify_db
+
+        com = db.scalars(select(Commitment).where(Commitment.ref_id == run_id)).first()
+        committed = {}
+        if com:
+            committed = {f["company_code"]: f["probability"] for f in json.loads(com.payload).get("forecasts", [])}
+        rows = [(comps[f.company_id].code, f.status, f.probability, f.horizon, committed.get(comps[f.company_id].code), f.exclusion_reason) for f in fcs]
+        chain = verify_db(db)
+        meta = {"run_id": run_id, "as_of": run.as_of, "dataset_id": ds.id, "dataset_kind": ds.namespace, "benchmark": bench_code,
+                "commitment": {"seq": com.id, "hash": com.hash, "created_at": com.created_at} if com else None, "ledger_valid": chain["valid"]}
     out = pd.read_csv(outcomes_path)
     out = out[out["date"] > meta["as_of"]].sort_values("date")
     sessions = sorted(out["date"].unique())
     results, skipped = [], []
-    for code, status, prob, horizon, committed_at, reason in rows:
+    for code, status, prob, horizon, committed_prob, reason in rows:
+        if committed_prob is not None and committed_prob != prob:
+            skipped.append({"company": code, "reason": "stored probability differs from ledger commitment (tampering?)"})
+            continue
         if status != "committed":
             skipped.append({"company": code, "reason": reason or status})
             continue
