@@ -1,0 +1,29 @@
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends
+from sqlalchemy import func, select, text
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import get_db
+from app.models import Dataset
+
+router = APIRouter(tags=["health"])
+
+
+@router.get("/health")
+def health(db: Session = Depends(get_db)) -> dict:
+    s = get_settings()
+    db.execute(text("select 1"))
+    datasets = db.scalar(select(func.count()).select_from(Dataset)) or 0
+    return {
+        "status": "ok",
+        "database": "ok",
+        "environment": s.app_env,
+        "datasets": datasets,
+        "llm": {"provider": s.llm_provider, "model": s.llm_model, "configured": s.llm_configured},
+        "auth_required": s.require_auth,
+        "paper_trading_only": True,
+        "disclosure": "Educational research on anonymised historical data. Paper simulation only. "
+        "Not investment advice. No guaranteed returns.",
+    }

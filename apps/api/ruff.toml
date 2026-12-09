@@ -1,0 +1,6 @@
+line-length = 130
+target-version = "py312"
+[lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B008", "E501"]
+exclude = ["migrations/versions"]
