@@ -53,4 +53,11 @@ def stage_council(db, run, ctx, progress):
     ctx["summary"]["council"] = {"mode": mode, "input_tokens": tin, "output_tokens": tout, "cost_usd": round(cost, 4), "failed_calls": fails}
 
 
-runs.STAGE_HOOKS[:] = [("evidence bundles", 1.0, stage_bundles), ("research council", 6.0, stage_council)]
+from services.forecast_stage import stage_forecast, stage_link_evidence  # noqa: E402
+
+runs.STAGE_HOOKS[:] = [
+    ("calibrated forecast", 2.0, stage_forecast),
+    ("evidence bundles", 1.0, stage_bundles),
+    ("linking forecast evidence", 0.2, stage_link_evidence),
+    ("research council", 6.0, stage_council),
+]
