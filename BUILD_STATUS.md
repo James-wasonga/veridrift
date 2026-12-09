@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/05-calibrated-forecast`
-- **Last successful commit:** 854b24b (merge feat/04-research-council)
-- **Phase:** 4 complete
+- **Current branch:** main → next `feat/06-risk-governor`
+- **Last successful commit:** 44e2eea (merge feat/05-calibrated-forecast)
+- **Phase:** 5 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -55,6 +55,10 @@ _Last updated: 2026-12-09 (session 1)_
 ### Phase 4 — research council (feat/04-research-council, fc51817 → merge 854b24b)
 - `services/llm.py` (Anthropic SDK 2.18, default `claude-opus-5-5`, effort `low`, cached shared prefix, refusal fallback; OpenAI-compatible; test mock), `services/bundle.py`, `services/features.py`, `services/agents.py`, `services/runs.py`, `services/pipeline_stages.py`, `services/worker.py`, router `runs`.
 - Live smoke: full 24-company run via worker completed (mode `deterministic_baseline` — no API key).
+### Phase 5 — calibrated forecast (feat/05-calibrated-forecast, a6f2ee4 → merge 44e2eea)
+- `services/forecast.py`, `services/forecast_stage.py`, router `forecasts`, `scripts/score_outcomes.py` (evaluator-only).
+- Fixture walk-forward (7 folds, 2,016 validation samples): base-rate Brier 0.2499, calibrated logistic 0.24985, skill interval [-0.003, 0.003] → **no reliable skill claimed**; probabilities stay near the base rate (0.46–0.51). This is the honest result on a fixture whose generator has only weak fundamental signal.
+- Separate sealed scoring of a committed fixture run (24 forecasts): Brier 0.25104 vs 0.25 for a constant 0.5 — not meaningful at n=24, reported as-is.
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -68,7 +72,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 2 | web `eslint`, `tsc --noEmit` | clean |
 | 3 | `pytest` | 53 passed (incl. 6 held-out paraphrased injections, 5 benign texts, burst detection, tamper detection) |
 | 4 | `pytest` | 64 passed (council validation/retry/failure/cache via mock provider, runs API, stale recovery, auth) |
+| 5 | `pytest` | 73 passed (Brier known values, signal recovery, no spurious skill on noise, purge, leakage tamper test, reproducibility) |
 | 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
 ## Next action
-Create `feat/05-calibrated-forecast`: as-of fundamental features, purged walk-forward logistic model, calibration, Brier/log-loss/reliability, bootstrap uncertainty, forecast stage + exports.
+Create `feat/06-risk-governor`: constrained long-only paper portfolio (SLSQP + greedy fallback), Ledoit-Wolf covariance, walk-forward backtest Sharpe/MDD, stress tests, API.
