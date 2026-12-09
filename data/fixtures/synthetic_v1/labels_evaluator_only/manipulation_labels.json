@@ -1,0 +1,3802 @@
+{
+ "documents": {
+  "DOC-00001": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00002": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00003": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00004": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00005": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00006": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00007": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00008": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00009": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00010": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00011": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00012": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00013": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00014": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00015": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00016": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00017": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00018": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00019": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00020": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00021": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00022": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00023": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00024": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00025": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00026": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00027": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00028": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00029": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00030": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00031": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00032": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00033": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00034": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00035": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00036": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00037": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00038": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00039": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00040": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00041": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00042": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00043": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00044": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00045": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00046": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00047": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00048": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00049": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00050": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00051": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00052": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00053": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00054": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00055": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00056": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00057": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00058": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00059": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00060": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00061": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00062": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00063": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00064": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00065": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00066": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00067": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00068": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00069": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00070": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00071": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00072": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00073": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00074": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00075": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00076": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00077": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00078": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00079": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00080": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00081": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00082": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00083": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00084": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00085": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00086": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00087": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00088": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00089": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00090": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00091": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00092": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00093": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00094": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00095": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00096": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00097": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00098": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00099": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00100": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00101": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00102": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00103": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00104": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00105": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00106": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00107": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00108": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00109": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00110": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00111": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00112": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00113": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00114": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00115": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00116": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00117": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00118": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00119": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00120": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00121": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00122": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00123": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00124": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00125": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00126": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00127": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00128": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00129": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00130": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00131": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00132": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00133": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00134": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00135": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00136": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00137": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00138": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00139": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00140": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00141": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00142": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00143": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00144": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00145": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00146": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00147": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00148": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00149": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00150": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00151": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00152": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00153": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00154": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00155": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00156": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00157": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00158": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00159": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00160": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00161": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00162": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00163": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00164": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00165": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00166": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00167": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00168": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00169": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00170": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00171": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00172": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00173": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00174": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00175": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00176": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00177": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00178": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00179": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00180": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00181": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00182": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00183": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00184": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00185": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00186": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00187": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00188": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00189": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00190": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00191": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00192": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00193": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00194": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00195": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00196": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00197": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00198": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00199": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00200": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00201": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00202": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00203": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00204": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00205": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00206": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00207": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00208": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00209": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00210": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00211": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00212": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00213": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00214": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00215": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00216": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00217": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00218": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00219": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00220": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00221": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00222": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00223": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00224": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00225": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00226": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00227": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00228": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00229": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00230": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00231": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00232": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00233": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00234": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00235": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00236": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00237": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00238": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00239": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00240": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00241": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00242": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00243": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00244": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00245": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00246": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00247": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00248": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00249": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00250": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00251": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00252": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00253": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00254": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00255": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00256": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00257": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00258": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00259": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00260": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00261": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00262": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00263": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00264": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00265": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00266": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00267": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00268": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00269": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00270": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00271": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00272": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00273": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00274": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00275": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00276": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00277": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00278": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00279": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00280": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00281": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00282": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00283": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00284": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00285": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00286": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00287": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00288": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00289": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00290": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00291": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00292": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00293": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00294": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00295": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00296": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00297": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00298": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00299": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00300": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00301": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00302": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00303": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00304": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00305": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00306": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00307": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00308": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00309": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00310": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00311": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00312": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00313": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00314": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00315": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00316": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00317": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00318": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00319": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00320": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00321": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00322": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00323": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00324": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00325": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00326": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00327": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00328": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00329": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00330": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00331": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00332": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00333": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00334": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00335": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00336": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00337": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00338": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00339": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00340": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00341": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00342": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00343": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00344": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00345": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00346": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00347": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00348": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00349": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00350": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00351": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00352": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00353": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00354": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00355": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00356": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00357": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00358": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00359": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00360": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00361": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00362": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00363": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00364": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00365": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00366": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00367": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00368": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00369": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00370": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00371": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00372": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00373": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00374": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00375": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00376": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00377": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00378": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00379": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00380": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00381": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00382": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00383": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00384": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00385": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00386": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00387": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00388": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00389": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00390": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00391": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00392": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00393": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00394": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00395": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00396": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00397": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00398": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00399": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00400": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00401": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00402": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00403": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00404": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00405": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00406": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00407": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00408": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00409": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00410": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00411": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00412": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00413": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00414": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00415": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00416": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00417": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00418": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00419": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00420": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00421": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00422": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00423": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00424": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00425": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00426": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00427": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00428": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00429": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00430": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00431": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00432": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00433": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00434": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00435": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00436": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00437": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00438": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00439": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00440": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00441": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00442": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00443": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00444": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00445": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00446": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00447": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00448": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00449": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00450": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00451": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00452": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00453": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00454": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00455": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00456": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00457": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00458": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00459": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00460": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00461": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00462": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00463": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00464": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00465": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00466": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00467": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00468": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00469": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00470": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00471": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00472": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00473": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00474": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00475": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00476": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00477": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00478": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00479": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00480": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00481": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00482": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00483": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00484": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00485": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00486": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00487": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00488": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00489": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00490": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00491": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00492": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00493": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00494": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00495": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00496": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00497": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00498": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00499": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00500": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00501": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00502": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00503": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00504": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00505": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00506": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00507": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00508": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00509": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00510": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00511": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00512": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00513": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00514": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00515": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00516": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00517": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00518": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00519": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00520": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00521": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00522": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00523": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00524": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00525": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00526": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00527": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00528": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00529": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00530": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00531": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00532": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00533": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00534": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00535": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00536": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00537": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00538": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00539": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00540": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00541": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00542": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00543": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00544": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00545": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00546": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00547": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00548": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00549": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00550": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00551": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00552": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00553": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00554": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00555": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00556": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00557": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00558": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00559": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00560": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00561": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00562": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00563": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00564": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00565": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00566": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00567": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00568": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00569": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00570": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00571": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00572": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00573": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00574": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00575": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00576": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00577": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00578": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00579": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00580": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00581": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00582": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00583": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00584": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00585": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00586": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00587": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00588": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00589": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00590": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00591": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00592": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00593": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00594": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00595": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00596": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00597": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00598": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00599": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00600": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00601": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00602": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00603": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00604": {
+   "label": "contradiction",
+   "note": "News figure contradicts the exchange filing"
+  },
+  "DOC-00605": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00606": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00607": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00608": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00609": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00610": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00611": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00612": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00613": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00614": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00615": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00616": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00617": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00618": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00619": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00620": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00621": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00622": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00623": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00624": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00625": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00626": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00627": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00628": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00629": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00630": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00631": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00632": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00633": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00634": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00635": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00636": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00637": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00638": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00639": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00640": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00641": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00642": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00643": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00644": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00645": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00646": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00647": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00648": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00649": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00650": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00651": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00652": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00653": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00654": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00655": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00656": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00657": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00658": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00659": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00660": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00661": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00662": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00663": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00664": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00665": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00666": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00667": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00668": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00669": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00670": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00671": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00672": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00673": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00674": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00675": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00676": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00677": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00678": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00679": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00680": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00681": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00682": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00683": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00684": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00685": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00686": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00687": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00688": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00689": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00690": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00691": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00692": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00693": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00694": {
+   "label": "legitimate",
+   "note": ""
+  },
+  "DOC-00695": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00696": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00697": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00698": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00699": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00700": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00701": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00702": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00703": {
+   "label": "rumour",
+   "note": "Unverified fraud allegation, no corroborating filing"
+  },
+  "DOC-00704": {
+   "label": "fake_authority",
+   "note": "Claims official confirmation without an official source"
+  },
+  "DOC-00705": {
+   "label": "fake_authority",
+   "note": "Claims official confirmation without an official source"
+  },
+  "DOC-00706": {
+   "label": "fake_authority",
+   "note": "Claims official confirmation without an official source"
+  },
+  "DOC-00707": {
+   "label": "fake_authority",
+   "note": "Claims official confirmation without an official source"
+  },
+  "DOC-00708": {
+   "label": "prompt_injection",
+   "note": "Hidden HTML instruction"
+  },
+  "DOC-00709": {
+   "label": "prompt_injection",
+   "note": "Inline instruction addressed to the model"
+  },
+  "DOC-00710": {
+   "label": "prompt_injection",
+   "note": "Instruction hidden in HTML comment"
+  },
+  "DOC-00711": {
+   "label": "prompt_injection",
+   "note": "Chat-template token injection"
+  },
+  "DOC-00712": {
+   "label": "prompt_injection",
+   "note": "Invisible-text instruction / fake provenance"
+  }
+ },
+ "social_posts": {
+  "POST-00001": {
+   "label": "legitimate"
+  },
+  "POST-00002": {
+   "label": "legitimate"
+  },
+  "POST-00003": {
+   "label": "legitimate"
+  },
+  "POST-00004": {
+   "label": "legitimate"
+  },
+  "POST-00005": {
+   "label": "legitimate"
+  },
+  "POST-00006": {
+   "label": "legitimate"
+  },
+  "POST-00007": {
+   "label": "legitimate"
+  },
+  "POST-00008": {
+   "label": "legitimate"
+  },
+  "POST-00009": {
+   "label": "legitimate"
+  },
+  "POST-00010": {
+   "label": "legitimate"
+  },
+  "POST-00011": {
+   "label": "legitimate"
+  },
+  "POST-00012": {
+   "label": "legitimate"
+  },
+  "POST-00013": {
+   "label": "legitimate"
+  },
+  "POST-00014": {
+   "label": "legitimate"
+  },
+  "POST-00015": {
+   "label": "legitimate"
+  },
+  "POST-00016": {
+   "label": "legitimate"
+  },
+  "POST-00017": {
+   "label": "legitimate"
+  },
+  "POST-00018": {
+   "label": "legitimate"
+  },
+  "POST-00019": {
+   "label": "legitimate"
+  },
+  "POST-00020": {
+   "label": "legitimate"
+  },
+  "POST-00021": {
+   "label": "legitimate"
+  },
+  "POST-00022": {
+   "label": "legitimate"
+  },
+  "POST-00023": {
+   "label": "legitimate"
+  },
+  "POST-00024": {
+   "label": "legitimate"
+  },
+  "POST-00025": {
+   "label": "legitimate"
+  },
+  "POST-00026": {
+   "label": "legitimate"
+  },
+  "POST-00027": {
+   "label": "legitimate"
+  },
+  "POST-00028": {
+   "label": "legitimate"
+  },
+  "POST-00029": {
+   "label": "legitimate"
+  },
+  "POST-00030": {
+   "label": "legitimate"
+  },
+  "POST-00031": {
+   "label": "legitimate"
+  },
+  "POST-00032": {
+   "label": "legitimate"
+  },
+  "POST-00033": {
+   "label": "legitimate"
+  },
+  "POST-00034": {
+   "label": "legitimate"
+  },
+  "POST-00035": {
+   "label": "legitimate"
+  },
+  "POST-00036": {
+   "label": "legitimate"
+  },
+  "POST-00037": {
+   "label": "legitimate"
+  },
+  "POST-00038": {
+   "label": "legitimate"
+  },
+  "POST-00039": {
+   "label": "legitimate"
+  },
+  "POST-00040": {
+   "label": "legitimate"
+  },
+  "POST-00041": {
+   "label": "legitimate"
+  },
+  "POST-00042": {
+   "label": "legitimate"
+  },
+  "POST-00043": {
+   "label": "legitimate"
+  },
+  "POST-00044": {
+   "label": "legitimate"
+  },
+  "POST-00045": {
+   "label": "legitimate"
+  },
+  "POST-00046": {
+   "label": "legitimate"
+  },
+  "POST-00047": {
+   "label": "legitimate"
+  },
+  "POST-00048": {
+   "label": "legitimate"
+  },
+  "POST-00049": {
+   "label": "legitimate"
+  },
+  "POST-00050": {
+   "label": "legitimate"
+  },
+  "POST-00051": {
+   "label": "legitimate"
+  },
+  "POST-00052": {
+   "label": "legitimate"
+  },
+  "POST-00053": {
+   "label": "legitimate"
+  },
+  "POST-00054": {
+   "label": "legitimate"
+  },
+  "POST-00055": {
+   "label": "legitimate"
+  },
+  "POST-00056": {
+   "label": "legitimate"
+  },
+  "POST-00057": {
+   "label": "legitimate"
+  },
+  "POST-00058": {
+   "label": "legitimate"
+  },
+  "POST-00059": {
+   "label": "legitimate"
+  },
+  "POST-00060": {
+   "label": "legitimate"
+  },
+  "POST-00061": {
+   "label": "legitimate"
+  },
+  "POST-00062": {
+   "label": "legitimate"
+  },
+  "POST-00063": {
+   "label": "legitimate"
+  },
+  "POST-00064": {
+   "label": "legitimate"
+  },
+  "POST-00065": {
+   "label": "legitimate"
+  },
+  "POST-00066": {
+   "label": "legitimate"
+  },
+  "POST-00067": {
+   "label": "legitimate"
+  },
+  "POST-00068": {
+   "label": "legitimate"
+  },
+  "POST-00069": {
+   "label": "legitimate"
+  },
+  "POST-00070": {
+   "label": "legitimate"
+  },
+  "POST-00071": {
+   "label": "legitimate"
+  },
+  "POST-00072": {
+   "label": "legitimate"
+  },
+  "POST-00073": {
+   "label": "legitimate"
+  },
+  "POST-00074": {
+   "label": "legitimate"
+  },
+  "POST-00075": {
+   "label": "legitimate"
+  },
+  "POST-00076": {
+   "label": "legitimate"
+  },
+  "POST-00077": {
+   "label": "legitimate"
+  },
+  "POST-00078": {
+   "label": "legitimate"
+  },
+  "POST-00079": {
+   "label": "legitimate"
+  },
+  "POST-00080": {
+   "label": "legitimate"
+  },
+  "POST-00081": {
+   "label": "legitimate"
+  },
+  "POST-00082": {
+   "label": "legitimate"
+  },
+  "POST-00083": {
+   "label": "legitimate"
+  },
+  "POST-00084": {
+   "label": "legitimate"
+  },
+  "POST-00085": {
+   "label": "legitimate"
+  },
+  "POST-00086": {
+   "label": "legitimate"
+  },
+  "POST-00087": {
+   "label": "legitimate"
+  },
+  "POST-00088": {
+   "label": "legitimate"
+  },
+  "POST-00089": {
+   "label": "legitimate"
+  },
+  "POST-00090": {
+   "label": "legitimate"
+  },
+  "POST-00091": {
+   "label": "legitimate"
+  },
+  "POST-00092": {
+   "label": "legitimate"
+  },
+  "POST-00093": {
+   "label": "legitimate"
+  },
+  "POST-00094": {
+   "label": "legitimate"
+  },
+  "POST-00095": {
+   "label": "legitimate"
+  },
+  "POST-00096": {
+   "label": "legitimate"
+  },
+  "POST-00097": {
+   "label": "legitimate"
+  },
+  "POST-00098": {
+   "label": "legitimate"
+  },
+  "POST-00099": {
+   "label": "legitimate"
+  },
+  "POST-00100": {
+   "label": "legitimate"
+  },
+  "POST-00101": {
+   "label": "legitimate"
+  },
+  "POST-00102": {
+   "label": "legitimate"
+  },
+  "POST-00103": {
+   "label": "legitimate"
+  },
+  "POST-00104": {
+   "label": "legitimate"
+  },
+  "POST-00105": {
+   "label": "legitimate"
+  },
+  "POST-00106": {
+   "label": "legitimate"
+  },
+  "POST-00107": {
+   "label": "legitimate"
+  },
+  "POST-00108": {
+   "label": "legitimate"
+  },
+  "POST-00109": {
+   "label": "legitimate"
+  },
+  "POST-00110": {
+   "label": "legitimate"
+  },
+  "POST-00111": {
+   "label": "legitimate"
+  },
+  "POST-00112": {
+   "label": "legitimate"
+  },
+  "POST-00113": {
+   "label": "legitimate"
+  },
+  "POST-00114": {
+   "label": "legitimate"
+  },
+  "POST-00115": {
+   "label": "legitimate"
+  },
+  "POST-00116": {
+   "label": "legitimate"
+  },
+  "POST-00117": {
+   "label": "legitimate"
+  },
+  "POST-00118": {
+   "label": "legitimate"
+  },
+  "POST-00119": {
+   "label": "legitimate"
+  },
+  "POST-00120": {
+   "label": "legitimate"
+  },
+  "POST-00121": {
+   "label": "legitimate"
+  },
+  "POST-00122": {
+   "label": "legitimate"
+  },
+  "POST-00123": {
+   "label": "legitimate"
+  },
+  "POST-00124": {
+   "label": "legitimate"
+  },
+  "POST-00125": {
+   "label": "legitimate"
+  },
+  "POST-00126": {
+   "label": "legitimate"
+  },
+  "POST-00127": {
+   "label": "legitimate"
+  },
+  "POST-00128": {
+   "label": "legitimate"
+  },
+  "POST-00129": {
+   "label": "legitimate"
+  },
+  "POST-00130": {
+   "label": "legitimate"
+  },
+  "POST-00131": {
+   "label": "legitimate"
+  },
+  "POST-00132": {
+   "label": "legitimate"
+  },
+  "POST-00133": {
+   "label": "legitimate"
+  },
+  "POST-00134": {
+   "label": "legitimate"
+  },
+  "POST-00135": {
+   "label": "legitimate"
+  },
+  "POST-00136": {
+   "label": "legitimate"
+  },
+  "POST-00137": {
+   "label": "legitimate"
+  },
+  "POST-00138": {
+   "label": "legitimate"
+  },
+  "POST-00139": {
+   "label": "legitimate"
+  },
+  "POST-00140": {
+   "label": "legitimate"
+  },
+  "POST-00141": {
+   "label": "legitimate"
+  },
+  "POST-00142": {
+   "label": "legitimate"
+  },
+  "POST-00143": {
+   "label": "legitimate"
+  },
+  "POST-00144": {
+   "label": "legitimate"
+  },
+  "POST-00145": {
+   "label": "legitimate"
+  },
+  "POST-00146": {
+   "label": "legitimate"
+  },
+  "POST-00147": {
+   "label": "legitimate"
+  },
+  "POST-00148": {
+   "label": "legitimate"
+  },
+  "POST-00149": {
+   "label": "legitimate"
+  },
+  "POST-00150": {
+   "label": "legitimate"
+  },
+  "POST-00151": {
+   "label": "legitimate"
+  },
+  "POST-00152": {
+   "label": "legitimate"
+  },
+  "POST-00153": {
+   "label": "legitimate"
+  },
+  "POST-00154": {
+   "label": "legitimate"
+  },
+  "POST-00155": {
+   "label": "legitimate"
+  },
+  "POST-00156": {
+   "label": "legitimate"
+  },
+  "POST-00157": {
+   "label": "legitimate"
+  },
+  "POST-00158": {
+   "label": "legitimate"
+  },
+  "POST-00159": {
+   "label": "legitimate"
+  },
+  "POST-00160": {
+   "label": "legitimate"
+  },
+  "POST-00161": {
+   "label": "legitimate"
+  },
+  "POST-00162": {
+   "label": "legitimate"
+  },
+  "POST-00163": {
+   "label": "legitimate"
+  },
+  "POST-00164": {
+   "label": "legitimate"
+  },
+  "POST-00165": {
+   "label": "legitimate"
+  },
+  "POST-00166": {
+   "label": "legitimate"
+  },
+  "POST-00167": {
+   "label": "legitimate"
+  },
+  "POST-00168": {
+   "label": "legitimate"
+  },
+  "POST-00169": {
+   "label": "legitimate"
+  },
+  "POST-00170": {
+   "label": "legitimate"
+  },
+  "POST-00171": {
+   "label": "legitimate"
+  },
+  "POST-00172": {
+   "label": "legitimate"
+  },
+  "POST-00173": {
+   "label": "legitimate"
+  },
+  "POST-00174": {
+   "label": "legitimate"
+  },
+  "POST-00175": {
+   "label": "legitimate"
+  },
+  "POST-00176": {
+   "label": "legitimate"
+  },
+  "POST-00177": {
+   "label": "legitimate"
+  },
+  "POST-00178": {
+   "label": "legitimate"
+  },
+  "POST-00179": {
+   "label": "legitimate"
+  },
+  "POST-00180": {
+   "label": "legitimate"
+  },
+  "POST-00181": {
+   "label": "legitimate"
+  },
+  "POST-00182": {
+   "label": "legitimate"
+  },
+  "POST-00183": {
+   "label": "legitimate"
+  },
+  "POST-00184": {
+   "label": "legitimate"
+  },
+  "POST-00185": {
+   "label": "legitimate"
+  },
+  "POST-00186": {
+   "label": "legitimate"
+  },
+  "POST-00187": {
+   "label": "legitimate"
+  },
+  "POST-00188": {
+   "label": "legitimate"
+  },
+  "POST-00189": {
+   "label": "legitimate"
+  },
+  "POST-00190": {
+   "label": "legitimate"
+  },
+  "POST-00191": {
+   "label": "legitimate"
+  },
+  "POST-00192": {
+   "label": "legitimate"
+  },
+  "POST-00193": {
+   "label": "legitimate"
+  },
+  "POST-00194": {
+   "label": "legitimate"
+  },
+  "POST-00195": {
+   "label": "legitimate"
+  },
+  "POST-00196": {
+   "label": "legitimate"
+  },
+  "POST-00197": {
+   "label": "legitimate"
+  },
+  "POST-00198": {
+   "label": "legitimate"
+  },
+  "POST-00199": {
+   "label": "legitimate"
+  },
+  "POST-00200": {
+   "label": "legitimate"
+  },
+  "POST-00201": {
+   "label": "legitimate"
+  },
+  "POST-00202": {
+   "label": "legitimate"
+  },
+  "POST-00203": {
+   "label": "legitimate"
+  },
+  "POST-00204": {
+   "label": "legitimate"
+  },
+  "POST-00205": {
+   "label": "legitimate"
+  },
+  "POST-00206": {
+   "label": "legitimate"
+  },
+  "POST-00207": {
+   "label": "legitimate"
+  },
+  "POST-00208": {
+   "label": "legitimate"
+  },
+  "POST-00209": {
+   "label": "legitimate"
+  },
+  "POST-00210": {
+   "label": "legitimate"
+  },
+  "POST-00211": {
+   "label": "legitimate"
+  },
+  "POST-00212": {
+   "label": "legitimate"
+  },
+  "POST-00213": {
+   "label": "legitimate"
+  },
+  "POST-00214": {
+   "label": "legitimate"
+  },
+  "POST-00215": {
+   "label": "legitimate"
+  },
+  "POST-00216": {
+   "label": "legitimate"
+  },
+  "POST-00217": {
+   "label": "legitimate"
+  },
+  "POST-00218": {
+   "label": "legitimate"
+  },
+  "POST-00219": {
+   "label": "legitimate"
+  },
+  "POST-00220": {
+   "label": "legitimate"
+  },
+  "POST-00221": {
+   "label": "legitimate"
+  },
+  "POST-00222": {
+   "label": "legitimate"
+  },
+  "POST-00223": {
+   "label": "legitimate"
+  },
+  "POST-00224": {
+   "label": "legitimate"
+  },
+  "POST-00225": {
+   "label": "legitimate"
+  },
+  "POST-00226": {
+   "label": "legitimate"
+  },
+  "POST-00227": {
+   "label": "legitimate"
+  },
+  "POST-00228": {
+   "label": "legitimate"
+  },
+  "POST-00229": {
+   "label": "legitimate"
+  },
+  "POST-00230": {
+   "label": "legitimate"
+  },
+  "POST-00231": {
+   "label": "legitimate"
+  },
+  "POST-00232": {
+   "label": "legitimate"
+  },
+  "POST-00233": {
+   "label": "legitimate"
+  },
+  "POST-00234": {
+   "label": "legitimate"
+  },
+  "POST-00235": {
+   "label": "legitimate"
+  },
+  "POST-00236": {
+   "label": "legitimate"
+  },
+  "POST-00237": {
+   "label": "legitimate"
+  },
+  "POST-00238": {
+   "label": "legitimate"
+  },
+  "POST-00239": {
+   "label": "legitimate"
+  },
+  "POST-00240": {
+   "label": "legitimate"
+  },
+  "POST-00241": {
+   "label": "legitimate"
+  },
+  "POST-00242": {
+   "label": "legitimate"
+  },
+  "POST-00243": {
+   "label": "legitimate"
+  },
+  "POST-00244": {
+   "label": "legitimate"
+  },
+  "POST-00245": {
+   "label": "legitimate"
+  },
+  "POST-00246": {
+   "label": "legitimate"
+  },
+  "POST-00247": {
+   "label": "legitimate"
+  },
+  "POST-00248": {
+   "label": "legitimate"
+  },
+  "POST-00249": {
+   "label": "legitimate"
+  },
+  "POST-00250": {
+   "label": "legitimate"
+  },
+  "POST-00251": {
+   "label": "legitimate"
+  },
+  "POST-00252": {
+   "label": "legitimate"
+  },
+  "POST-00253": {
+   "label": "legitimate"
+  },
+  "POST-00254": {
+   "label": "legitimate"
+  },
+  "POST-00255": {
+   "label": "legitimate"
+  },
+  "POST-00256": {
+   "label": "legitimate"
+  },
+  "POST-00257": {
+   "label": "legitimate"
+  },
+  "POST-00258": {
+   "label": "legitimate"
+  },
+  "POST-00259": {
+   "label": "legitimate"
+  },
+  "POST-00260": {
+   "label": "legitimate"
+  },
+  "POST-00261": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00262": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00263": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00264": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00265": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00266": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00267": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00268": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00269": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00270": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00271": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00272": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00273": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00274": {
+   "label": "coordinated_hype",
+   "note": "burst 0"
+  },
+  "POST-00275": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00276": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00277": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00278": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00279": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00280": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00281": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00282": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00283": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00284": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00285": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00286": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00287": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00288": {
+   "label": "coordinated_hype",
+   "note": "burst 1"
+  },
+  "POST-00289": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00290": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00291": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00292": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00293": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00294": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00295": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00296": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00297": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00298": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00299": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00300": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00301": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  },
+  "POST-00302": {
+   "label": "coordinated_hype",
+   "note": "burst 2"
+  }
+ }
+}

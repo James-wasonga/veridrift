@@ -1,0 +1,303 @@
+post_id,account_id,account_age_days,posted_at,company_code,text
+POST-00001,user_0118,736,2033-04-04T09:38:00,SYN-B08,"Holding SYN-B08 for the long term, results looked okay."
+POST-00002,user_0117,2481,2032-01-29T14:03:00,SYN-B07,"Holding SYN-B07 for the long term, results looked okay."
+POST-00003,user_0393,2082,2032-08-13T11:09:00,SYN-C01,"SYN-C01 volumes higher today, waiting for the filing."
+POST-00004,user_0378,1062,2032-01-15T13:01:00,SYN-A04,"Holding SYN-A04 for the long term, results looked okay."
+POST-00005,user_0148,1334,2032-01-13T19:33:00,SYN-A05,SYN-A05 call was uneventful in my view.
+POST-00006,user_0391,2069,2033-03-17T09:45:00,SYN-A01,SYN-A01 call was uneventful in my view.
+POST-00007,user_0114,374,2032-03-25T17:14:00,SYN-A02,Anyone tracking SYN-A02 margins this quarter?
+POST-00008,user_0293,2710,2031-05-02T13:30:00,SYN-B01,"Holding SYN-B01 for the long term, results looked okay."
+POST-00009,user_0395,2061,2033-03-29T20:44:00,SYN-C04,"SYN-C04 volumes higher today, waiting for the filing."
+POST-00010,user_0347,217,2033-01-25T17:05:00,SYN-C02,"Holding SYN-C02 for the long term, results looked okay."
+POST-00011,user_0181,2752,2032-02-17T15:21:00,SYN-C08,Anyone tracking SYN-C08 margins this quarter?
+POST-00012,user_0295,1091,2031-06-23T18:44:00,SYN-A08,"Holding SYN-A08 for the long term, results looked okay."
+POST-00013,user_0265,1639,2032-08-13T09:15:00,SYN-B06,Anyone tracking SYN-B06 margins this quarter?
+POST-00014,user_0383,666,2031-04-29T20:02:00,SYN-C02,"Holding SYN-C02 for the long term, results looked okay."
+POST-00015,user_0239,1504,2031-12-30T16:47:00,SYN-B08,"Holding SYN-B08 for the long term, results looked okay."
+POST-00016,user_0071,158,2032-05-06T12:23:00,SYN-A08,Anyone tracking SYN-A08 margins this quarter?
+POST-00017,user_0022,2273,2033-02-23T18:29:00,SYN-B08,"Holding SYN-B08 for the long term, results looked okay."
+POST-00018,user_0097,1741,2032-03-23T14:31:00,SYN-B04,Anyone tracking SYN-B04 margins this quarter?
+POST-00019,user_0270,1307,2031-10-13T20:49:00,SYN-C02,SYN-C02 call was uneventful in my view.
+POST-00020,user_0175,1689,2031-09-15T14:16:00,SYN-A02,"SYN-A02 volumes higher today, waiting for the filing."
+POST-00021,user_0321,2183,2031-12-18T11:01:00,SYN-B03,"SYN-B03 volumes higher today, waiting for the filing."
+POST-00022,user_0166,2124,2031-12-30T21:08:00,SYN-C02,Anyone tracking SYN-C02 margins this quarter?
+POST-00023,user_0161,755,2031-12-23T17:09:00,SYN-B05,SYN-B05 call was uneventful in my view.
+POST-00024,user_0345,1477,2032-05-25T14:16:00,SYN-B03,Anyone tracking SYN-B03 margins this quarter?
+POST-00025,user_0045,1690,2031-05-05T17:14:00,SYN-B03,"SYN-B03 volumes higher today, waiting for the filing."
+POST-00026,user_0335,1775,2031-07-23T18:38:00,SYN-C03,"SYN-C03 volumes higher today, waiting for the filing."
+POST-00027,user_0189,1611,2031-01-21T17:18:00,SYN-C07,SYN-C07 call was uneventful in my view.
+POST-00028,user_0376,2278,2031-10-23T12:08:00,SYN-A07,SYN-A07 call was uneventful in my view.
+POST-00029,user_0185,2204,2031-03-04T21:44:00,SYN-A06,"SYN-A06 volumes higher today, waiting for the filing."
+POST-00030,user_0319,1719,2031-10-10T14:57:00,SYN-A03,"SYN-A03 volumes higher today, waiting for the filing."
+POST-00031,user_0218,1325,2033-05-11T15:33:00,SYN-C03,Not convinced by SYN-C03 valuation after the recent move.
+POST-00032,user_0262,1368,2031-09-03T10:43:00,SYN-C04,"SYN-C04 volumes higher today, waiting for the filing."
+POST-00033,user_0009,1300,2031-02-19T09:28:00,SYN-A02,Not convinced by SYN-A02 valuation after the recent move.
+POST-00034,user_0313,283,2031-03-12T12:29:00,SYN-B08,"SYN-B08 volumes higher today, waiting for the filing."
+POST-00035,user_0371,2782,2033-03-31T17:51:00,SYN-A02,"SYN-A02 volumes higher today, waiting for the filing."
+POST-00036,user_0178,2037,2032-01-21T11:43:00,SYN-C03,SYN-C03 call was uneventful in my view.
+POST-00037,user_0220,2725,2033-04-01T19:31:00,SYN-C01,Anyone tracking SYN-C01 margins this quarter?
+POST-00038,user_0307,704,2033-05-17T18:38:00,SYN-A05,SYN-A05 call was uneventful in my view.
+POST-00039,user_0394,738,2033-03-11T14:18:00,SYN-C06,SYN-C06 call was uneventful in my view.
+POST-00040,user_0355,957,2032-08-26T11:24:00,SYN-B08,SYN-B08 call was uneventful in my view.
+POST-00041,user_0240,1217,2031-05-21T09:01:00,SYN-A06,"Holding SYN-A06 for the long term, results looked okay."
+POST-00042,user_0165,1711,2031-04-28T19:14:00,SYN-C04,"SYN-C04 volumes higher today, waiting for the filing."
+POST-00043,user_0185,2962,2031-05-30T12:48:00,SYN-A06,Anyone tracking SYN-A06 margins this quarter?
+POST-00044,user_0232,2897,2031-12-22T16:49:00,SYN-A01,Anyone tracking SYN-A01 margins this quarter?
+POST-00045,user_0350,982,2031-11-03T09:19:00,SYN-B01,SYN-B01 call was uneventful in my view.
+POST-00046,user_0003,155,2031-07-18T19:54:00,SYN-B01,Not convinced by SYN-B01 valuation after the recent move.
+POST-00047,user_0287,1037,2032-01-26T14:45:00,SYN-C05,SYN-C05 call was uneventful in my view.
+POST-00048,user_0374,1647,2032-10-12T13:31:00,SYN-B03,SYN-B03 call was uneventful in my view.
+POST-00049,user_0108,2770,2032-07-13T20:31:00,SYN-C01,"Holding SYN-C01 for the long term, results looked okay."
+POST-00050,user_0192,358,2031-06-17T17:55:00,SYN-B02,SYN-B02 call was uneventful in my view.
+POST-00051,user_0011,1032,2032-10-21T16:23:00,SYN-C02,Anyone tracking SYN-C02 margins this quarter?
+POST-00052,user_0132,1244,2033-01-18T19:54:00,SYN-A05,SYN-A05 call was uneventful in my view.
+POST-00053,user_0199,2577,2032-07-07T14:53:00,SYN-C06,"SYN-C06 volumes higher today, waiting for the filing."
+POST-00054,user_0301,954,2032-10-21T09:10:00,SYN-B02,"SYN-B02 volumes higher today, waiting for the filing."
+POST-00055,user_0128,1131,2031-07-17T15:39:00,SYN-C02,Anyone tracking SYN-C02 margins this quarter?
+POST-00056,user_0323,233,2032-10-27T10:54:00,SYN-C04,"Holding SYN-C04 for the long term, results looked okay."
+POST-00057,user_0324,438,2032-11-22T18:12:00,SYN-B01,"SYN-B01 volumes higher today, waiting for the filing."
+POST-00058,user_0399,708,2032-07-05T10:03:00,SYN-B06,"Holding SYN-B06 for the long term, results looked okay."
+POST-00059,user_0066,1577,2032-02-13T18:25:00,SYN-B02,SYN-B02 call was uneventful in my view.
+POST-00060,user_0238,236,2031-07-03T10:14:00,SYN-A05,Anyone tracking SYN-A05 margins this quarter?
+POST-00061,user_0062,586,2032-04-09T19:38:00,SYN-C06,"Holding SYN-C06 for the long term, results looked okay."
+POST-00062,user_0103,1733,2032-11-26T11:03:00,SYN-C02,"Holding SYN-C02 for the long term, results looked okay."
+POST-00063,user_0254,1698,2032-02-12T13:31:00,SYN-A01,Not convinced by SYN-A01 valuation after the recent move.
+POST-00064,user_0258,1525,2031-04-09T14:08:00,SYN-A04,Not convinced by SYN-A04 valuation after the recent move.
+POST-00065,user_0182,1512,2031-12-08T13:39:00,SYN-A05,Anyone tracking SYN-A05 margins this quarter?
+POST-00066,user_0312,1758,2032-12-07T13:58:00,SYN-A06,Not convinced by SYN-A06 valuation after the recent move.
+POST-00067,user_0197,1021,2032-01-09T10:40:00,SYN-B05,"SYN-B05 volumes higher today, waiting for the filing."
+POST-00068,user_0018,1450,2032-09-20T16:20:00,SYN-C08,Not convinced by SYN-C08 valuation after the recent move.
+POST-00069,user_0211,1519,2032-04-12T10:33:00,SYN-B05,SYN-B05 call was uneventful in my view.
+POST-00070,user_0152,2802,2033-03-16T17:31:00,SYN-B03,Not convinced by SYN-B03 valuation after the recent move.
+POST-00071,user_0290,2707,2031-07-08T10:57:00,SYN-B03,Not convinced by SYN-B03 valuation after the recent move.
+POST-00072,user_0249,2072,2031-09-26T19:36:00,SYN-C05,"Holding SYN-C05 for the long term, results looked okay."
+POST-00073,user_0293,382,2032-06-08T12:49:00,SYN-B05,Anyone tracking SYN-B05 margins this quarter?
+POST-00074,user_0344,2680,2033-05-05T13:36:00,SYN-B06,Anyone tracking SYN-B06 margins this quarter?
+POST-00075,user_0343,1748,2032-10-11T12:43:00,SYN-C06,"Holding SYN-C06 for the long term, results looked okay."
+POST-00076,user_0017,1692,2032-11-29T11:15:00,SYN-C06,"SYN-C06 volumes higher today, waiting for the filing."
+POST-00077,user_0057,1385,2032-10-01T21:12:00,SYN-B07,SYN-B07 call was uneventful in my view.
+POST-00078,user_0080,58,2033-02-09T17:35:00,SYN-C07,Anyone tracking SYN-C07 margins this quarter?
+POST-00079,user_0163,836,2032-03-25T18:37:00,SYN-C03,SYN-C03 call was uneventful in my view.
+POST-00080,user_0110,2087,2031-10-06T17:18:00,SYN-A06,Not convinced by SYN-A06 valuation after the recent move.
+POST-00081,user_0157,359,2031-12-15T19:26:00,SYN-A01,"SYN-A01 volumes higher today, waiting for the filing."
+POST-00082,user_0144,488,2031-04-04T10:17:00,SYN-C05,SYN-C05 call was uneventful in my view.
+POST-00083,user_0119,1133,2031-03-18T20:08:00,SYN-A02,SYN-A02 call was uneventful in my view.
+POST-00084,user_0062,2799,2032-09-20T17:47:00,SYN-C07,"Holding SYN-C07 for the long term, results looked okay."
+POST-00085,user_0267,265,2033-05-17T17:03:00,SYN-C02,Anyone tracking SYN-C02 margins this quarter?
+POST-00086,user_0386,2923,2033-01-03T13:37:00,SYN-B02,Not convinced by SYN-B02 valuation after the recent move.
+POST-00087,user_0101,913,2033-03-18T14:36:00,SYN-B02,Not convinced by SYN-B02 valuation after the recent move.
+POST-00088,user_0290,1228,2032-10-15T10:18:00,SYN-B06,SYN-B06 call was uneventful in my view.
+POST-00089,user_0132,577,2031-07-17T17:48:00,SYN-C06,"SYN-C06 volumes higher today, waiting for the filing."
+POST-00090,user_0334,327,2031-07-16T20:16:00,SYN-C08,SYN-C08 call was uneventful in my view.
+POST-00091,user_0045,1872,2031-07-02T15:24:00,SYN-A06,SYN-A06 call was uneventful in my view.
+POST-00092,user_0087,2587,2031-02-03T16:11:00,SYN-B06,SYN-B06 call was uneventful in my view.
+POST-00093,user_0298,2444,2033-01-05T12:30:00,SYN-A03,"SYN-A03 volumes higher today, waiting for the filing."
+POST-00094,user_0215,1194,2032-05-06T21:48:00,SYN-A03,"SYN-A03 volumes higher today, waiting for the filing."
+POST-00095,user_0010,1786,2031-04-21T17:55:00,SYN-A04,Anyone tracking SYN-A04 margins this quarter?
+POST-00096,user_0232,730,2033-02-11T21:07:00,SYN-A03,"Holding SYN-A03 for the long term, results looked okay."
+POST-00097,user_0081,1285,2031-02-13T09:07:00,SYN-A08,Anyone tracking SYN-A08 margins this quarter?
+POST-00098,user_0147,898,2033-03-16T11:17:00,SYN-B01,Anyone tracking SYN-B01 margins this quarter?
+POST-00099,user_0218,2875,2032-11-01T18:57:00,SYN-B06,Not convinced by SYN-B06 valuation after the recent move.
+POST-00100,user_0228,981,2032-07-22T19:20:00,SYN-B05,"SYN-B05 volumes higher today, waiting for the filing."
+POST-00101,user_0043,2497,2031-11-11T19:15:00,SYN-C06,Not convinced by SYN-C06 valuation after the recent move.
+POST-00102,user_0340,2452,2031-01-31T09:23:00,SYN-B02,Anyone tracking SYN-B02 margins this quarter?
+POST-00103,user_0362,295,2032-08-09T14:10:00,SYN-C02,"SYN-C02 volumes higher today, waiting for the filing."
+POST-00104,user_0388,1778,2032-03-19T20:42:00,SYN-A06,Not convinced by SYN-A06 valuation after the recent move.
+POST-00105,user_0044,489,2032-03-04T15:14:00,SYN-A08,Anyone tracking SYN-A08 margins this quarter?
+POST-00106,user_0117,914,2032-07-01T14:15:00,SYN-B02,"SYN-B02 volumes higher today, waiting for the filing."
+POST-00107,user_0382,984,2032-08-19T16:57:00,SYN-B06,SYN-B06 call was uneventful in my view.
+POST-00108,user_0296,810,2032-06-22T21:09:00,SYN-A02,"Holding SYN-A02 for the long term, results looked okay."
+POST-00109,user_0268,406,2032-10-13T11:15:00,SYN-B05,"SYN-B05 volumes higher today, waiting for the filing."
+POST-00110,user_0308,2515,2031-09-30T17:25:00,SYN-B02,SYN-B02 call was uneventful in my view.
+POST-00111,user_0181,1313,2031-08-28T11:46:00,SYN-C01,Anyone tracking SYN-C01 margins this quarter?
+POST-00112,user_0056,1432,2032-08-18T09:02:00,SYN-A08,Not convinced by SYN-A08 valuation after the recent move.
+POST-00113,user_0112,1713,2033-02-09T13:00:00,SYN-B03,Not convinced by SYN-B03 valuation after the recent move.
+POST-00114,user_0357,256,2032-03-29T16:06:00,SYN-B06,"SYN-B06 volumes higher today, waiting for the filing."
+POST-00115,user_0218,225,2031-12-03T20:12:00,SYN-A02,Anyone tracking SYN-A02 margins this quarter?
+POST-00116,user_0114,2280,2031-12-12T12:37:00,SYN-A01,"SYN-A01 volumes higher today, waiting for the filing."
+POST-00117,user_0322,1503,2033-04-26T12:07:00,SYN-B04,"SYN-B04 volumes higher today, waiting for the filing."
+POST-00118,user_0215,119,2032-04-23T09:38:00,SYN-A06,"SYN-A06 volumes higher today, waiting for the filing."
+POST-00119,user_0313,2051,2032-03-04T13:44:00,SYN-B06,Anyone tracking SYN-B06 margins this quarter?
+POST-00120,user_0151,2749,2032-10-05T20:40:00,SYN-C07,SYN-C07 call was uneventful in my view.
+POST-00121,user_0243,1795,2033-04-25T09:03:00,SYN-A01,Not convinced by SYN-A01 valuation after the recent move.
+POST-00122,user_0078,1663,2032-01-28T12:08:00,SYN-B04,"SYN-B04 volumes higher today, waiting for the filing."
+POST-00123,user_0087,1812,2031-03-24T10:52:00,SYN-C04,Anyone tracking SYN-C04 margins this quarter?
+POST-00124,user_0103,1958,2031-04-22T12:26:00,SYN-B03,Not convinced by SYN-B03 valuation after the recent move.
+POST-00125,user_0310,273,2032-12-06T16:14:00,SYN-B04,SYN-B04 call was uneventful in my view.
+POST-00126,user_0252,2472,2031-06-30T16:10:00,SYN-A03,Anyone tracking SYN-A03 margins this quarter?
+POST-00127,user_0362,1355,2033-03-03T16:32:00,SYN-B02,Anyone tracking SYN-B02 margins this quarter?
+POST-00128,user_0222,2717,2031-12-04T15:36:00,SYN-A03,SYN-A03 call was uneventful in my view.
+POST-00129,user_0202,423,2033-03-25T11:07:00,SYN-A06,Anyone tracking SYN-A06 margins this quarter?
+POST-00130,user_0085,1098,2032-03-05T21:56:00,SYN-C08,"SYN-C08 volumes higher today, waiting for the filing."
+POST-00131,user_0086,244,2031-12-25T19:24:00,SYN-A04,"SYN-A04 volumes higher today, waiting for the filing."
+POST-00132,user_0312,2281,2031-02-19T13:33:00,SYN-A05,Anyone tracking SYN-A05 margins this quarter?
+POST-00133,user_0344,1489,2031-11-27T17:51:00,SYN-C02,Not convinced by SYN-C02 valuation after the recent move.
+POST-00134,user_0019,2922,2031-07-14T20:15:00,SYN-A06,Not convinced by SYN-A06 valuation after the recent move.
+POST-00135,user_0168,2108,2031-05-05T18:12:00,SYN-A06,SYN-A06 call was uneventful in my view.
+POST-00136,user_0235,2611,2031-06-17T21:19:00,SYN-C05,"SYN-C05 volumes higher today, waiting for the filing."
+POST-00137,user_0075,1480,2031-08-07T12:50:00,SYN-A06,"Holding SYN-A06 for the long term, results looked okay."
+POST-00138,user_0332,2701,2032-02-27T16:10:00,SYN-B03,Anyone tracking SYN-B03 margins this quarter?
+POST-00139,user_0305,1738,2032-08-24T09:17:00,SYN-A03,Anyone tracking SYN-A03 margins this quarter?
+POST-00140,user_0162,1856,2032-05-26T20:40:00,SYN-B04,SYN-B04 call was uneventful in my view.
+POST-00141,user_0106,1022,2031-02-17T15:28:00,SYN-A01,"Holding SYN-A01 for the long term, results looked okay."
+POST-00142,user_0287,1402,2032-10-18T15:33:00,SYN-A03,Anyone tracking SYN-A03 margins this quarter?
+POST-00143,user_0027,1404,2033-04-08T17:03:00,SYN-B02,Anyone tracking SYN-B02 margins this quarter?
+POST-00144,user_0390,1625,2031-06-27T15:46:00,SYN-A06,"SYN-A06 volumes higher today, waiting for the filing."
+POST-00145,user_0094,1059,2031-04-08T09:11:00,SYN-A03,"Holding SYN-A03 for the long term, results looked okay."
+POST-00146,user_0306,217,2031-09-10T15:42:00,SYN-C06,Anyone tracking SYN-C06 margins this quarter?
+POST-00147,user_0087,1490,2032-08-11T18:09:00,SYN-B06,Anyone tracking SYN-B06 margins this quarter?
+POST-00148,user_0007,1552,2032-09-16T16:58:00,SYN-A03,"Holding SYN-A03 for the long term, results looked okay."
+POST-00149,user_0370,2964,2033-05-06T11:49:00,SYN-C04,"Holding SYN-C04 for the long term, results looked okay."
+POST-00150,user_0245,2396,2032-10-13T14:49:00,SYN-C06,Not convinced by SYN-C06 valuation after the recent move.
+POST-00151,user_0012,1261,2031-10-27T09:21:00,SYN-A01,SYN-A01 call was uneventful in my view.
+POST-00152,user_0090,1888,2031-05-29T19:23:00,SYN-C07,SYN-C07 call was uneventful in my view.
+POST-00153,user_0003,2905,2031-01-27T16:40:00,SYN-A05,"Holding SYN-A05 for the long term, results looked okay."
+POST-00154,user_0177,2749,2031-12-15T17:53:00,SYN-A08,Not convinced by SYN-A08 valuation after the recent move.
+POST-00155,user_0162,1669,2032-01-07T09:50:00,SYN-B06,"Holding SYN-B06 for the long term, results looked okay."
+POST-00156,user_0086,1996,2031-11-18T12:24:00,SYN-A05,Not convinced by SYN-A05 valuation after the recent move.
+POST-00157,user_0138,2463,2032-06-15T18:09:00,SYN-A07,"SYN-A07 volumes higher today, waiting for the filing."
+POST-00158,user_0382,2596,2031-01-29T14:37:00,SYN-C05,Anyone tracking SYN-C05 margins this quarter?
+POST-00159,user_0235,1777,2031-07-30T16:28:00,SYN-B06,SYN-B06 call was uneventful in my view.
+POST-00160,user_0276,1591,2032-04-28T13:52:00,SYN-C05,Anyone tracking SYN-C05 margins this quarter?
+POST-00161,user_0286,1720,2033-03-18T21:15:00,SYN-B08,"Holding SYN-B08 for the long term, results looked okay."
+POST-00162,user_0277,1190,2033-05-10T16:49:00,SYN-B05,SYN-B05 call was uneventful in my view.
+POST-00163,user_0224,309,2031-08-07T10:31:00,SYN-B01,"SYN-B01 volumes higher today, waiting for the filing."
+POST-00164,user_0285,1400,2032-01-28T20:22:00,SYN-B08,Not convinced by SYN-B08 valuation after the recent move.
+POST-00165,user_0025,95,2031-08-05T19:39:00,SYN-C01,Not convinced by SYN-C01 valuation after the recent move.
+POST-00166,user_0134,2918,2032-06-04T14:45:00,SYN-C06,"Holding SYN-C06 for the long term, results looked okay."
+POST-00167,user_0001,884,2031-12-16T21:52:00,SYN-C08,"Holding SYN-C08 for the long term, results looked okay."
+POST-00168,user_0010,1673,2031-02-24T14:30:00,SYN-C07,"SYN-C07 volumes higher today, waiting for the filing."
+POST-00169,user_0213,1016,2032-01-06T10:42:00,SYN-B08,"SYN-B08 volumes higher today, waiting for the filing."
+POST-00170,user_0320,2429,2031-11-25T21:23:00,SYN-A06,"SYN-A06 volumes higher today, waiting for the filing."
+POST-00171,user_0120,1642,2031-07-29T15:57:00,SYN-A04,Anyone tracking SYN-A04 margins this quarter?
+POST-00172,user_0191,2764,2033-03-30T21:34:00,SYN-A06,"SYN-A06 volumes higher today, waiting for the filing."
+POST-00173,user_0053,703,2032-04-12T21:31:00,SYN-B05,"Holding SYN-B05 for the long term, results looked okay."
+POST-00174,user_0276,550,2031-11-06T20:08:00,SYN-B05,"Holding SYN-B05 for the long term, results looked okay."
+POST-00175,user_0285,61,2032-07-06T09:34:00,SYN-A02,Anyone tracking SYN-A02 margins this quarter?
+POST-00176,user_0314,1295,2031-10-02T10:20:00,SYN-A05,Anyone tracking SYN-A05 margins this quarter?
+POST-00177,user_0058,1285,2033-03-03T11:29:00,SYN-C07,"Holding SYN-C07 for the long term, results looked okay."
+POST-00178,user_0265,2480,2033-01-05T20:34:00,SYN-A02,Anyone tracking SYN-A02 margins this quarter?
+POST-00179,user_0235,190,2033-01-21T14:47:00,SYN-B04,"Holding SYN-B04 for the long term, results looked okay."
+POST-00180,user_0004,2299,2032-12-15T14:43:00,SYN-B06,Not convinced by SYN-B06 valuation after the recent move.
+POST-00181,user_0180,83,2031-07-10T10:11:00,SYN-C08,Not convinced by SYN-C08 valuation after the recent move.
+POST-00182,user_0218,1342,2031-07-22T18:44:00,SYN-A04,"SYN-A04 volumes higher today, waiting for the filing."
+POST-00183,user_0243,684,2033-01-07T09:19:00,SYN-A08,"Holding SYN-A08 for the long term, results looked okay."
+POST-00184,user_0339,482,2032-04-23T14:20:00,SYN-A03,"Holding SYN-A03 for the long term, results looked okay."
+POST-00185,user_0257,370,2032-12-16T19:42:00,SYN-B07,"Holding SYN-B07 for the long term, results looked okay."
+POST-00186,user_0304,194,2032-05-26T15:31:00,SYN-C06,Anyone tracking SYN-C06 margins this quarter?
+POST-00187,user_0078,1258,2032-10-06T14:36:00,SYN-C05,Anyone tracking SYN-C05 margins this quarter?
+POST-00188,user_0337,2498,2032-12-31T19:29:00,SYN-C08,Not convinced by SYN-C08 valuation after the recent move.
+POST-00189,user_0184,2658,2032-09-09T10:37:00,SYN-B07,SYN-B07 call was uneventful in my view.
+POST-00190,user_0231,403,2032-03-03T19:27:00,SYN-A05,"SYN-A05 volumes higher today, waiting for the filing."
+POST-00191,user_0098,1001,2032-09-03T17:43:00,SYN-C03,"SYN-C03 volumes higher today, waiting for the filing."
+POST-00192,user_0274,1638,2031-02-21T15:00:00,SYN-A01,SYN-A01 call was uneventful in my view.
+POST-00193,user_0289,262,2032-05-19T17:17:00,SYN-B07,"Holding SYN-B07 for the long term, results looked okay."
+POST-00194,user_0086,1499,2032-09-24T18:42:00,SYN-C04,"SYN-C04 volumes higher today, waiting for the filing."
+POST-00195,user_0144,1778,2031-04-09T12:16:00,SYN-A08,Not convinced by SYN-A08 valuation after the recent move.
+POST-00196,user_0341,2632,2032-03-18T09:34:00,SYN-B07,"SYN-B07 volumes higher today, waiting for the filing."
+POST-00197,user_0231,2675,2032-03-26T10:21:00,SYN-B01,Anyone tracking SYN-B01 margins this quarter?
+POST-00198,user_0187,1777,2031-07-28T21:01:00,SYN-B07,Anyone tracking SYN-B07 margins this quarter?
+POST-00199,user_0366,2221,2031-09-03T17:42:00,SYN-A07,"Holding SYN-A07 for the long term, results looked okay."
+POST-00200,user_0128,635,2031-04-22T13:25:00,SYN-B01,SYN-B01 call was uneventful in my view.
+POST-00201,user_0299,1392,2031-06-20T13:37:00,SYN-C03,Not convinced by SYN-C03 valuation after the recent move.
+POST-00202,user_0166,1713,2031-05-30T16:08:00,SYN-B01,SYN-B01 call was uneventful in my view.
+POST-00203,user_0176,2977,2031-12-25T18:47:00,SYN-B01,"Holding SYN-B01 for the long term, results looked okay."
+POST-00204,user_0133,2883,2032-09-14T11:09:00,SYN-A04,"SYN-A04 volumes higher today, waiting for the filing."
+POST-00205,user_0164,825,2032-10-08T10:27:00,SYN-C01,"Holding SYN-C01 for the long term, results looked okay."
+POST-00206,user_0306,907,2031-04-23T12:57:00,SYN-C08,"Holding SYN-C08 for the long term, results looked okay."
+POST-00207,user_0168,1236,2032-01-16T18:47:00,SYN-C05,Anyone tracking SYN-C05 margins this quarter?
+POST-00208,user_0119,195,2031-08-11T11:51:00,SYN-C07,Anyone tracking SYN-C07 margins this quarter?
+POST-00209,user_0255,2933,2032-12-13T11:03:00,SYN-C02,"SYN-C02 volumes higher today, waiting for the filing."
+POST-00210,user_0134,2600,2032-03-02T21:06:00,SYN-A06,"Holding SYN-A06 for the long term, results looked okay."
+POST-00211,user_0338,2426,2031-02-26T19:06:00,SYN-A03,Anyone tracking SYN-A03 margins this quarter?
+POST-00212,user_0189,135,2032-11-04T18:02:00,SYN-C03,"SYN-C03 volumes higher today, waiting for the filing."
+POST-00213,user_0060,2904,2032-10-25T19:37:00,SYN-C05,Anyone tracking SYN-C05 margins this quarter?
+POST-00214,user_0023,1435,2032-10-05T12:15:00,SYN-B01,"SYN-B01 volumes higher today, waiting for the filing."
+POST-00215,user_0001,2922,2032-10-11T12:33:00,SYN-A05,"Holding SYN-A05 for the long term, results looked okay."
+POST-00216,user_0329,913,2033-02-21T17:17:00,SYN-A05,Not convinced by SYN-A05 valuation after the recent move.
+POST-00217,user_0322,813,2032-02-04T11:02:00,SYN-C01,"Holding SYN-C01 for the long term, results looked okay."
+POST-00218,user_0200,352,2033-04-04T15:28:00,SYN-B06,Not convinced by SYN-B06 valuation after the recent move.
+POST-00219,user_0157,971,2031-02-11T09:12:00,SYN-C04,Anyone tracking SYN-C04 margins this quarter?
+POST-00220,user_0048,848,2031-01-29T17:49:00,SYN-A07,SYN-A07 call was uneventful in my view.
+POST-00221,user_0272,854,2031-11-11T10:43:00,SYN-A02,"SYN-A02 volumes higher today, waiting for the filing."
+POST-00222,user_0184,453,2032-04-12T16:38:00,SYN-C06,"Holding SYN-C06 for the long term, results looked okay."
+POST-00223,user_0140,1689,2032-07-02T17:35:00,SYN-A08,Anyone tracking SYN-A08 margins this quarter?
+POST-00224,user_0187,1445,2032-10-19T10:09:00,SYN-B01,"SYN-B01 volumes higher today, waiting for the filing."
+POST-00225,user_0217,942,2033-03-24T15:15:00,SYN-C01,Anyone tracking SYN-C01 margins this quarter?
+POST-00226,user_0297,425,2032-09-07T14:37:00,SYN-A05,Not convinced by SYN-A05 valuation after the recent move.
+POST-00227,user_0362,2812,2032-01-30T11:26:00,SYN-A05,SYN-A05 call was uneventful in my view.
+POST-00228,user_0201,1704,2032-11-25T10:51:00,SYN-A04,SYN-A04 call was uneventful in my view.
+POST-00229,user_0095,1973,2033-05-20T21:50:00,SYN-C07,SYN-C07 call was uneventful in my view.
+POST-00230,user_0339,1928,2033-02-15T10:11:00,SYN-B03,Not convinced by SYN-B03 valuation after the recent move.
+POST-00231,user_0280,192,2032-06-18T16:31:00,SYN-C02,Anyone tracking SYN-C02 margins this quarter?
+POST-00232,user_0288,735,2032-05-05T09:30:00,SYN-B03,"Holding SYN-B03 for the long term, results looked okay."
+POST-00233,user_0193,2178,2031-04-15T13:33:00,SYN-C05,"SYN-C05 volumes higher today, waiting for the filing."
+POST-00234,user_0196,1531,2031-05-16T15:16:00,SYN-C02,SYN-C02 call was uneventful in my view.
+POST-00235,user_0333,1254,2031-03-27T13:44:00,SYN-B04,SYN-B04 call was uneventful in my view.
+POST-00236,user_0191,323,2032-04-09T13:55:00,SYN-A05,"SYN-A05 volumes higher today, waiting for the filing."
+POST-00237,user_0355,1574,2031-07-07T13:49:00,SYN-B02,Not convinced by SYN-B02 valuation after the recent move.
+POST-00238,user_0084,2135,2032-01-16T20:11:00,SYN-C07,Not convinced by SYN-C07 valuation after the recent move.
+POST-00239,user_0395,316,2031-08-18T20:08:00,SYN-C07,Not convinced by SYN-C07 valuation after the recent move.
+POST-00240,user_0349,577,2033-02-18T15:26:00,SYN-A05,"Holding SYN-A05 for the long term, results looked okay."
+POST-00241,user_0014,626,2032-08-12T16:45:00,SYN-A06,Not convinced by SYN-A06 valuation after the recent move.
+POST-00242,user_0349,955,2032-10-01T15:05:00,SYN-A05,Not convinced by SYN-A05 valuation after the recent move.
+POST-00243,user_0290,2981,2031-12-26T19:49:00,SYN-C08,Anyone tracking SYN-C08 margins this quarter?
+POST-00244,user_0166,837,2032-07-29T20:03:00,SYN-C06,"SYN-C06 volumes higher today, waiting for the filing."
+POST-00245,user_0353,2813,2032-06-18T09:48:00,SYN-A03,Not convinced by SYN-A03 valuation after the recent move.
+POST-00246,user_0301,687,2031-08-13T15:49:00,SYN-B07,SYN-B07 call was uneventful in my view.
+POST-00247,user_0297,1353,2031-05-08T17:12:00,SYN-C07,"SYN-C07 volumes higher today, waiting for the filing."
+POST-00248,user_0279,1026,2032-12-14T12:38:00,SYN-A01,"Holding SYN-A01 for the long term, results looked okay."
+POST-00249,user_0106,378,2031-08-21T12:00:00,SYN-B03,SYN-B03 call was uneventful in my view.
+POST-00250,user_0034,1218,2032-10-14T11:01:00,SYN-A02,"Holding SYN-A02 for the long term, results looked okay."
+POST-00251,user_0350,2263,2032-12-20T20:44:00,SYN-B04,Anyone tracking SYN-B04 margins this quarter?
+POST-00252,user_0195,1186,2032-06-25T16:11:00,SYN-A08,Not convinced by SYN-A08 valuation after the recent move.
+POST-00253,user_0328,2602,2031-02-24T09:04:00,SYN-B07,"SYN-B07 volumes higher today, waiting for the filing."
+POST-00254,user_0045,1546,2031-10-09T11:18:00,SYN-B07,"SYN-B07 volumes higher today, waiting for the filing."
+POST-00255,user_0391,178,2032-03-04T15:33:00,SYN-B05,Anyone tracking SYN-B05 margins this quarter?
+POST-00256,user_0104,1554,2033-02-25T17:04:00,SYN-C01,Not convinced by SYN-C01 valuation after the recent move.
+POST-00257,user_0036,336,2031-06-20T10:11:00,SYN-C05,"Holding SYN-C05 for the long term, results looked okay."
+POST-00258,user_0335,2149,2032-04-20T11:58:00,SYN-C03,"Holding SYN-C03 for the long term, results looked okay."
+POST-00259,user_0161,1616,2032-09-01T14:35:00,SYN-B08,"SYN-B08 volumes higher today, waiting for the filing."
+POST-00260,user_0151,519,2032-11-12T21:25:00,SYN-B05,"Holding SYN-B05 for the long term, results looked okay."
+POST-00261,new_acct_000739,0,2033-02-09T14:03:00,SYN-B02,"SYN-B02 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00262,new_acct_001210,3,2033-02-09T14:36:00,SYN-B02,SYN-B02 10x guaranteed!! buy now before it's too late
+POST-00263,new_acct_002393,0,2033-02-09T14:15:00,SYN-B02,"Buy SYN-B02 now, guaranteed 10x, insiders loading up!!!"
+POST-00264,new_acct_003339,2,2033-02-09T14:38:00,SYN-B02,SYN-B02 going to 10x guaranteed — load up now
+POST-00265,new_acct_004293,3,2033-02-09T14:24:00,SYN-B02,"Last chance: SYN-B02 10x guaranteed, buy buy buy"
+POST-00266,new_acct_005596,2,2033-02-09T14:24:00,SYN-B02,"SYN-B02 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00267,new_acct_006153,1,2033-02-09T14:21:00,SYN-B02,SYN-B02 10x guaranteed!! buy now before it's too late
+POST-00268,new_acct_007451,3,2033-02-09T14:16:00,SYN-B02,"Buy SYN-B02 now, guaranteed 10x, insiders loading up!!!"
+POST-00269,new_acct_008933,3,2033-02-09T14:08:00,SYN-B02,SYN-B02 going to 10x guaranteed — load up now
+POST-00270,new_acct_009237,1,2033-02-09T14:27:00,SYN-B02,"Last chance: SYN-B02 10x guaranteed, buy buy buy"
+POST-00271,new_acct_010792,2,2033-02-09T14:03:00,SYN-B02,"SYN-B02 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00272,new_acct_011601,1,2033-02-09T14:28:00,SYN-B02,SYN-B02 10x guaranteed!! buy now before it's too late
+POST-00273,new_acct_012516,1,2033-02-09T14:29:00,SYN-B02,"Buy SYN-B02 now, guaranteed 10x, insiders loading up!!!"
+POST-00274,new_acct_013383,1,2033-02-09T14:36:00,SYN-B02,SYN-B02 going to 10x guaranteed — load up now
+POST-00275,new_acct_100398,3,2033-01-26T14:00:00,SYN-B06,"SYN-B06 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00276,new_acct_101177,2,2033-01-26T14:29:00,SYN-B06,SYN-B06 10x guaranteed!! buy now before it's too late
+POST-00277,new_acct_102285,3,2033-01-26T14:09:00,SYN-B06,"Buy SYN-B06 now, guaranteed 10x, insiders loading up!!!"
+POST-00278,new_acct_103730,1,2033-01-26T14:27:00,SYN-B06,SYN-B06 going to 10x guaranteed — load up now
+POST-00279,new_acct_104685,0,2033-01-26T14:32:00,SYN-B06,"Last chance: SYN-B06 10x guaranteed, buy buy buy"
+POST-00280,new_acct_105917,1,2033-01-26T14:16:00,SYN-B06,"SYN-B06 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00281,new_acct_106538,2,2033-01-26T14:29:00,SYN-B06,SYN-B06 10x guaranteed!! buy now before it's too late
+POST-00282,new_acct_107944,3,2033-01-26T14:16:00,SYN-B06,"Buy SYN-B06 now, guaranteed 10x, insiders loading up!!!"
+POST-00283,new_acct_108940,1,2033-01-26T14:07:00,SYN-B06,SYN-B06 going to 10x guaranteed — load up now
+POST-00284,new_acct_109418,1,2033-01-26T14:31:00,SYN-B06,"Last chance: SYN-B06 10x guaranteed, buy buy buy"
+POST-00285,new_acct_110861,1,2033-01-26T14:39:00,SYN-B06,"SYN-B06 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00286,new_acct_111421,3,2033-01-26T14:09:00,SYN-B06,SYN-B06 10x guaranteed!! buy now before it's too late
+POST-00287,new_acct_112378,1,2033-01-26T14:10:00,SYN-B06,"Buy SYN-B06 now, guaranteed 10x, insiders loading up!!!"
+POST-00288,new_acct_113447,2,2033-01-26T14:38:00,SYN-B06,SYN-B06 going to 10x guaranteed — load up now
+POST-00289,new_acct_200413,0,2032-03-16T14:27:00,SYN-C07,"SYN-C07 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00290,new_acct_201392,1,2032-03-16T14:35:00,SYN-C07,SYN-C07 10x guaranteed!! buy now before it's too late
+POST-00291,new_acct_202683,0,2032-03-16T14:31:00,SYN-C07,"Buy SYN-C07 now, guaranteed 10x, insiders loading up!!!"
+POST-00292,new_acct_203969,3,2032-03-16T14:19:00,SYN-C07,SYN-C07 going to 10x guaranteed — load up now
+POST-00293,new_acct_204676,3,2032-03-16T14:00:00,SYN-C07,"Last chance: SYN-C07 10x guaranteed, buy buy buy"
+POST-00294,new_acct_205420,0,2032-03-16T14:26:00,SYN-C07,"SYN-C07 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00295,new_acct_206687,2,2032-03-16T14:38:00,SYN-C07,SYN-C07 10x guaranteed!! buy now before it's too late
+POST-00296,new_acct_207368,3,2032-03-16T14:31:00,SYN-C07,"Buy SYN-C07 now, guaranteed 10x, insiders loading up!!!"
+POST-00297,new_acct_208251,1,2032-03-16T14:08:00,SYN-C07,SYN-C07 going to 10x guaranteed — load up now
+POST-00298,new_acct_209753,2,2032-03-16T14:09:00,SYN-C07,"Last chance: SYN-C07 10x guaranteed, buy buy buy"
+POST-00299,new_acct_210210,3,2032-03-16T14:10:00,SYN-C07,"SYN-C07 to the moon!!! 10x guaranteed, buy before tomorrow"
+POST-00300,new_acct_211698,1,2032-03-16T14:21:00,SYN-C07,SYN-C07 10x guaranteed!! buy now before it's too late
+POST-00301,new_acct_212381,3,2032-03-16T14:02:00,SYN-C07,"Buy SYN-C07 now, guaranteed 10x, insiders loading up!!!"
+POST-00302,new_acct_213322,2,2032-03-16T14:05:00,SYN-C07,SYN-C07 going to 10x guaranteed — load up now
