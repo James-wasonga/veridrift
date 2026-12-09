@@ -20,6 +20,37 @@ Judges can add any feed item in the Shock Lab and rerun the analysis live, witho
 
 ---
 
+## Chosen Challenge Vertical and Target Persona
+
+**Challenge:** PromptWaves — Signal in the Noise
+
+**Application domain:** Financial Intelligence, Market Research and Responsible AI-Assisted Investment Analysis.
+
+Veridrift is designed for individual investors, financial research analysts and beginner market participants who need to make informed decisions within an environment containing overwhelming financial information, conflicting market signals, misleading narratives and potentially manipulated content.
+
+The primary persona is a market participant who requires an intelligent research assistant capable of evaluating financial information, distinguishing credible evidence from unreliable signals, understanding competing investment perspectives and assessing uncertainty before making simulated portfolio decisions.
+
+Rather than functioning as a conventional financial chatbot, Veridrift provides a structured, evidence-driven research workspace that prioritises transparency, accountability, explainability and responsible decision-making.
+
+## Approach and Decision-Making Logic
+
+Veridrift adopts a hybrid intelligence architecture that combines autonomous AI agents, deterministic evidence verification, statistical forecasting and quantitative risk management.
+
+The system follows a structured decision-making process:
+
+1. **Context acquisition:** Ingests historical market prices, financial filings, news, macroeconomic events and social sentiment within a controlled temporal boundary.
+2. **Information validation:** Screens incoming information for manipulation, fabricated authority, contradictions and malicious instructions.
+3. **Evidence extraction:** Converts credible information into atomic, traceable financial claims supported by verified citations.
+4. **Adversarial reasoning:** Evaluates competing financial hypotheses through specialised Bull, Bear, Quantitative and Forensic agents, followed by an independent Judge.
+5. **Probabilistic forecasting:** Generates calibrated market forecasts using statistical models, historical validation and uncertainty estimation.
+6. **Risk-aware decision-making:** Constructs a simulated portfolio subject to diversification, exposure, cash allocation and risk constraints.
+7. **Dynamic adaptation:** Evaluates emerging market shocks and hypothetical scenarios without silently modifying previously committed forecasts.
+8. **Explainable communication:** Presents research conclusions, supporting evidence, uncertainties and portfolio decisions through an accessible interface in English and Hindi.
+
+The system deliberately separates qualitative AI reasoning from quantitative forecasting and portfolio constraints. This ensures that language-model confidence cannot directly determine forecast probabilities or override established risk controls.
+
+When evidence is insufficient, information is unverified or statistically reliable forecasting skill cannot be established, Veridrift communicates uncertainty rather than manufacturing confidence.
+
 ## Contents
 1. [Quick start](#quick-start)
 2. [The eight requirements → code → tests](#the-eight-requirements--code--tests)
