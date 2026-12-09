@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/07-shock-ledger`
-- **Last successful commit:** 0826300 (merge feat/06-risk-governor)
-- **Phase:** 6 complete
+- **Current branch:** main → next `feat/08-product-experience`
+- **Last successful commit:** 8713d29 (merge feat/07-shock-ledger)
+- **Phase:** 7 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -34,7 +34,7 @@ _Last updated: 2026-12-09 (session 1)_
 | 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | **done** (fc51817, merge 854b24b) |
 | 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | **done** (a6f2ee4, merge 44e2eea) |
 | 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | **done** (074df40, merge 0826300) |
-| 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | pending |
+| 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | **done** (23fc72f, merge 8713d29) |
 | 8 | feat/08-product-experience | All screens, citation drawer, beginner mode + Hindi, accessibility, browser tests | pending |
 | 9 | feat/09-release | Integration, outputs/, README, demo script, deployment config, build + smoke | pending |
 
@@ -62,6 +62,10 @@ _Last updated: 2026-12-09 (session 1)_
 ### Phase 6 — risk governor (feat/06-risk-governor, 074df40 → merge 0826300)
 - `services/portfolio.py`, `services/portfolio_stage.py`, `GET /runs/{id}/portfolio`, configurable constraints in run config.
 - Fixture run: SLSQP, 4 holdings, 74% cash (no reliable forecast skill → little conviction), all constraint checks pass. Walk-forward paper backtest 2031-09-16 → 2033-05-20: Sharpe −1.16, max drawdown 13.3% (benchmark Sharpe −0.65, MDD 34.7%). Reported as measured; not a claim of future performance.
+### Phase 7 — shock lab + ledger (feat/07-shock-ledger, 23fc72f → merge 8713d29)
+- `services/shock.py`, `services/ledger.py`, routers `shocks`, `commitments`, `POST /runs/{id}/replay`.
+- Live fixture check of four paths: authenticated −50 bps rate cut → accepted, scenario probabilities shift by ~0.5pp (model has no reliable skill, so calibrated moves are small; raw sensitivity reported separately), portfolio rebalanced within caps; anonymous fraud rumour → pending verification, baseline unchanged; injection → quarantined/rejected; hypothetical order win → labelled HYPOTHETICAL, raw model score up.
+- Ledger: baseline, scenario, hypothetical and rejected-shock decisions chained; tamper demo is in-memory only.
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -77,7 +81,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 4 | `pytest` | 64 passed (council validation/retry/failure/cache via mock provider, runs API, stale recovery, auth) |
 | 5 | `pytest` | 73 passed (Brier known values, signal recovery, no spurious skill on noise, purge, leakage tamper test, reproducibility) |
 | 6 | `pytest` | 90 passed (cap invariants over random problems, greedy, validator, cash fallback, Sharpe/MDD known values, no-lookahead backtest, de-risking, stress labels, integration) |
+| 7 | `pytest` | 102 passed (authorised/forged/unverified/poisoned/hypothetical/arbitrary shocks, baseline immutability, API validation, ledger tamper + no mutation routes, replay reproducibility) |
 | 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
 ## Next action
-Create `feat/07-shock-ledger`: Shock Lab (judge feed items screened by firewall, HMAC-authenticated organiser scenarios, isolated scenario runs, hypothetical mode, before/after comparison) and hash-chain Forecast Commitment Ledger (append-only, verify, tamper demo).
+Create `feat/08-product-experience`: all UI screens wired to the API (overview, companies, company workspace + citation drawer, council, evidence, firewall, shock lab, portfolio, evaluation & ledger, learn + Hindi), accessibility, Playwright browser tests.

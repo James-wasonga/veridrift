@@ -1,0 +1,15 @@
+export const FEATURE_LABELS: Record<string, string> = {
+  mom_5: "Price change, 5 sessions",
+  mom_20: "Price change, 20 sessions",
+  mom_60: "Price change, 60 sessions",
+  rel_20: "vs benchmark, 20 sessions",
+  rel_60: "vs benchmark, 60 sessions",
+  vol_20: "Daily volatility, 20 sessions",
+  dd_60: "Below 60-session high",
+  vol_anom: "Volume vs normal (log)",
+  fund_rev_growth: "Latest revenue growth (%)",
+  fund_margin: "Latest EBITDA margin (%)",
+  fund_de: "Latest debt-to-equity",
+  evt_pos: "Positive verified events (30d)",
+  evt_neg: "Negative verified events (30d)",
+};

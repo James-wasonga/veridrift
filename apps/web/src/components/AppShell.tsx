@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import clsx from "clsx";
 import { useWorkspace } from "./WorkspaceProvider";
 import { shortHash } from "@/lib/format";
@@ -71,6 +71,19 @@ function NavList({ path, onNavigate }: { path: string; onNavigate?: () => void }
   );
 }
 
+function CurrentNav({ onNavigate }: { onNavigate?: () => void }) {
+  const path = usePathname();
+  return <NavList path={path} onNavigate={onNavigate} />;
+}
+
+function Nav({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <Suspense fallback={<NavList path="" onNavigate={onNavigate} />}>
+      <CurrentNav onNavigate={onNavigate} />
+    </Suspense>
+  );
+}
+
 function DatasetBadge() {
   const { ws, error } = useWorkspace();
   if (error) return <span className="text-[12px] text-risk">API unreachable</span>;
@@ -97,7 +110,6 @@ function DatasetBadge() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -119,7 +131,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
         <div className="flex-1 overflow-y-auto px-2 py-4">
-          <NavList path={path} />
+          <Nav />
         </div>
         <div className="border-t border-line px-4 py-3 text-[11px] leading-snug text-muted">
           Paper simulation only. Educational research — not investment advice.
@@ -136,7 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Close
               </button>
             </div>
-            <NavList path={path} onNavigate={() => setOpen(false)} />
+            <Nav onNavigate={() => setOpen(false)} />
           </div>
         </div>
       )}
