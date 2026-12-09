@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/06-risk-governor`
-- **Last successful commit:** 44e2eea (merge feat/05-calibrated-forecast)
-- **Phase:** 5 complete
+- **Current branch:** main → next `feat/07-shock-ledger`
+- **Last successful commit:** 0826300 (merge feat/06-risk-governor)
+- **Phase:** 6 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -32,8 +32,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 2 | feat/02-frozen-market | Schema-adaptive ingestion, manifest (SHA-256), as-of guard, synthetic fixture, leakage tests | **done** (8985caa, merge 6c26903) |
 | 3 | feat/03-evidence-firewall | Passages, claims, citation verification, contradiction, firewall + quarantine, attack tests | **done** (4e94591, merge 67589bd) |
 | 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | **done** (fc51817, merge 854b24b) |
-| 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | pending |
-| 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | pending |
+| 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | **done** (a6f2ee4, merge 44e2eea) |
+| 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | **done** (074df40, merge 0826300) |
 | 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | pending |
 | 8 | feat/08-product-experience | All screens, citation drawer, beginner mode + Hindi, accessibility, browser tests | pending |
 | 9 | feat/09-release | Integration, outputs/, README, demo script, deployment config, build + smoke | pending |
@@ -59,6 +59,9 @@ _Last updated: 2026-12-09 (session 1)_
 - `services/forecast.py`, `services/forecast_stage.py`, router `forecasts`, `scripts/score_outcomes.py` (evaluator-only).
 - Fixture walk-forward (7 folds, 2,016 validation samples): base-rate Brier 0.2499, calibrated logistic 0.24985, skill interval [-0.003, 0.003] → **no reliable skill claimed**; probabilities stay near the base rate (0.46–0.51). This is the honest result on a fixture whose generator has only weak fundamental signal.
 - Separate sealed scoring of a committed fixture run (24 forecasts): Brier 0.25104 vs 0.25 for a constant 0.5 — not meaningful at n=24, reported as-is.
+### Phase 6 — risk governor (feat/06-risk-governor, 074df40 → merge 0826300)
+- `services/portfolio.py`, `services/portfolio_stage.py`, `GET /runs/{id}/portfolio`, configurable constraints in run config.
+- Fixture run: SLSQP, 4 holdings, 74% cash (no reliable forecast skill → little conviction), all constraint checks pass. Walk-forward paper backtest 2031-09-16 → 2033-05-20: Sharpe −1.16, max drawdown 13.3% (benchmark Sharpe −0.65, MDD 34.7%). Reported as measured; not a claim of future performance.
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -73,7 +76,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 3 | `pytest` | 53 passed (incl. 6 held-out paraphrased injections, 5 benign texts, burst detection, tamper detection) |
 | 4 | `pytest` | 64 passed (council validation/retry/failure/cache via mock provider, runs API, stale recovery, auth) |
 | 5 | `pytest` | 73 passed (Brier known values, signal recovery, no spurious skill on noise, purge, leakage tamper test, reproducibility) |
+| 6 | `pytest` | 90 passed (cap invariants over random problems, greedy, validator, cash fallback, Sharpe/MDD known values, no-lookahead backtest, de-risking, stress labels, integration) |
 | 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
 ## Next action
-Create `feat/06-risk-governor`: constrained long-only paper portfolio (SLSQP + greedy fallback), Ledoit-Wolf covariance, walk-forward backtest Sharpe/MDD, stress tests, API.
+Create `feat/07-shock-ledger`: Shock Lab (judge feed items screened by firewall, HMAC-authenticated organiser scenarios, isolated scenario runs, hypothetical mode, before/after comparison) and hash-chain Forecast Commitment Ledger (append-only, verify, tamper demo).
