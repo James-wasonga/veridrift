@@ -1,0 +1,38 @@
+# Organizer materials: do not commit without permission
+PromptWaves Participant Handbook.pdf
+data/raw/*
+!data/raw/.gitkeep
+data/instructions/*
+!data/instructions/.gitkeep
+data/sealed/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+apps/api/*.db
+apps/api/*.db-journal
+*.sqlite3
+var/
+
+# Node
+node_modules/
+.next/
+out/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
