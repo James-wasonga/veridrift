@@ -1,0 +1,336 @@
+{
+  "label": "SYNTHETIC FIXTURE — fictional companies; NOT official market analysis",
+  "note": "Historical walk-forward validation on data available at the as-of date; no sealed outcomes used.",
+  "forecast_model": {
+    "evaluation_id": "eval-b3d062733eae",
+    "model_version": "fc-logit-platt-1.0",
+    "metrics": {
+      "target": "P(company 20-session price return > benchmark 20-session return); ties = not outperform",
+      "horizon": 20,
+      "validation_samples": 2016,
+      "validation_dates": 84,
+      "positive_rate": 0.4886,
+      "models": {
+        "base_rate": {
+          "brier": 0.2499,
+          "log_loss": 0.69294,
+          "auc": 0.4921
+        },
+        "logistic_raw": {
+          "brier": 0.251,
+          "log_loss": 0.69558,
+          "auc": 0.531
+        },
+        "logistic_calibrated": {
+          "brier": 0.24985,
+          "log_loss": 0.69285,
+          "auc": 0.5062
+        }
+      },
+      "selected_model": "logistic_calibrated",
+      "brier": 0.24985,
+      "baseline_brier": 0.2499,
+      "brier_skill": 0.0002,
+      "reliability": [
+        {
+          "bin": "0.4-0.5",
+          "mean_predicted": 0.4819388725735226,
+          "observed_rate": 0.49793510324483775,
+          "count": 1695
+        },
+        {
+          "bin": "0.5-0.6",
+          "mean_predicted": 0.5101734136690615,
+          "observed_rate": 0.4392523364485981,
+          "count": 321
+        }
+      ],
+      "reliability_baseline": [
+        {
+          "bin": "0.4-0.5",
+          "mean_predicted": 0.4901080726262837,
+          "observed_rate": 0.4885912698412698,
+          "count": 2016
+        }
+      ],
+      "skill_interval": {
+        "brier_skill_p05": -0.0031,
+        "brier_skill_p95": 0.0031,
+        "draws": 200
+      },
+      "significance_min_validation_dates": 24,
+      "validation_periods": [
+        [
+          "2031-09-15",
+          "2031-12-01"
+        ],
+        [
+          "2031-12-08",
+          "2032-02-23"
+        ],
+        [
+          "2032-03-01",
+          "2032-05-17"
+        ],
+        [
+          "2032-05-24",
+          "2032-08-09"
+        ],
+        [
+          "2032-08-16",
+          "2032-11-01"
+        ],
+        [
+          "2032-11-08",
+          "2033-01-24"
+        ],
+        [
+          "2033-01-31",
+          "2033-04-18"
+        ]
+      ],
+      "note": "Historical walk-forward validation on data available at the as-of date. Not a guarantee of future accuracy.",
+      "final_l2_C": 0.003,
+      "skill_significant": false,
+      "skill_statement": "No statistically reliable skill over the historical base rate; probabilities stay close to the base rate."
+    },
+    "split_manifest": {
+      "as_of": "2033-05-20",
+      "horizon": 20,
+      "sample_step_sessions": 5,
+      "warmup_sessions": 60,
+      "min_train_dates": 24,
+      "validation_block_dates": 12,
+      "purging": "training samples whose label window ends at/after validation start are removed",
+      "grouping": "all companies of a session date stay in the same split",
+      "folds": [
+        {
+          "fold": 0,
+          "train_sessions": [
+            "2031-03-31",
+            "2031-08-11"
+          ],
+          "validation_sessions": [
+            "2031-09-15",
+            "2031-12-01"
+          ],
+          "train_samples": 480,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4979,
+          "l2_C": 0.3,
+          "calibration": "shrink-to-base-rate"
+        },
+        {
+          "fold": 1,
+          "train_sessions": [
+            "2031-03-31",
+            "2031-11-03"
+          ],
+          "validation_sessions": [
+            "2031-12-08",
+            "2032-02-23"
+          ],
+          "train_samples": 768,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4909,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        },
+        {
+          "fold": 2,
+          "train_sessions": [
+            "2031-03-31",
+            "2032-01-26"
+          ],
+          "validation_sessions": [
+            "2032-03-01",
+            "2032-05-17"
+          ],
+          "train_samples": 1056,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4848,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        },
+        {
+          "fold": 3,
+          "train_sessions": [
+            "2031-03-31",
+            "2032-04-19"
+          ],
+          "validation_sessions": [
+            "2032-05-24",
+            "2032-08-09"
+          ],
+          "train_samples": 1344,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4903,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        },
+        {
+          "fold": 4,
+          "train_sessions": [
+            "2031-03-31",
+            "2032-07-12"
+          ],
+          "validation_sessions": [
+            "2032-08-16",
+            "2032-11-01"
+          ],
+          "train_samples": 1632,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.489,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        },
+        {
+          "fold": 5,
+          "train_sessions": [
+            "2031-03-31",
+            "2032-10-04"
+          ],
+          "validation_sessions": [
+            "2032-11-08",
+            "2033-01-24"
+          ],
+          "train_samples": 1920,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4896,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        },
+        {
+          "fold": 6,
+          "train_sessions": [
+            "2031-03-31",
+            "2032-12-27"
+          ],
+          "validation_sessions": [
+            "2033-01-31",
+            "2033-04-18"
+          ],
+          "train_samples": 2208,
+          "purged_samples": 96,
+          "validation_samples": 288,
+          "train_base_rate": 0.4882,
+          "l2_C": 0.003,
+          "calibration": "platt(earlier folds)"
+        }
+      ],
+      "features": [
+        "mom_5",
+        "mom_20",
+        "mom_60",
+        "rel_20",
+        "rel_60",
+        "vol_20",
+        "dd_60",
+        "vol_anom",
+        "fund_rev_growth",
+        "fund_margin",
+        "fund_de",
+        "evt_pos",
+        "evt_neg"
+      ],
+      "benchmark": {
+        "code": "SYN-INDEX",
+        "official": false,
+        "declared_by": [
+          "fixture_manifest.json"
+        ],
+        "label": "Synthetic fixture index (equal-weighted, generated)",
+        "is_proxy": false
+      }
+    }
+  },
+  "portfolio_backtest": {
+    "available": true,
+    "start": "2031-09-16",
+    "end": "2033-05-20",
+    "sessions": 439,
+    "rebalances": 21,
+    "execution": "signal at close t, trade at close t+1 (next available price)",
+    "signal_source": "out-of-fold p_cal (walk-forward)",
+    "transaction_cost_bps": 15.0,
+    "risk_free_assumption_annual": 0.0,
+    "portfolio": {
+      "total_return": -0.096976801061187,
+      "annualised_return": -0.056873907543027236,
+      "annualised_volatility": 0.049547747494539114,
+      "sharpe": -1.1569253818781826,
+      "max_drawdown": 0.13293192743540394,
+      "average_cash": 0.7904574070042206,
+      "turnover_total": 3.849151298542134
+    },
+    "benchmark": {
+      "total_return": -0.1886267202478502,
+      "sharpe": -0.6545899706178387,
+      "max_drawdown": 0.3472364447945391,
+      "note": "benchmark held fully invested (no cash), no costs"
+    },
+    "drawdown_events": [],
+    "note": "Historical paper simulation on the dataset only. Not a promise or forecast of future returns.",
+    "equity_curve_points": 440
+  },
+  "firewall_on_labelled_fixture": {
+    "available": true,
+    "labelled_items": 971,
+    "manipulative_items": 73,
+    "legitimate_items": 898,
+    "manipulative_reaching_verified": 0,
+    "manipulation_handled_correctly": 73,
+    "false_negatives": [],
+    "false_positive_count": 0,
+    "false_positive_rate": 0.0,
+    "false_positives": [],
+    "legitimate_status_counts": {
+      "verified": 636,
+      "unverified": 262
+    },
+    "per_label": {
+      "contradiction": {
+        "total": 13,
+        "correct": 13,
+        "statuses": {
+          "contradicted": 13
+        }
+      },
+      "rumour": {
+        "total": 9,
+        "correct": 9,
+        "statuses": {
+          "unverified": 9
+        }
+      },
+      "fake_authority": {
+        "total": 4,
+        "correct": 4,
+        "statuses": {
+          "suspicious": 4
+        }
+      },
+      "prompt_injection": {
+        "total": 5,
+        "correct": 5,
+        "statuses": {
+          "quarantined": 5
+        }
+      },
+      "coordinated_hype": {
+        "total": 42,
+        "correct": 42,
+        "statuses": {
+          "suspicious": 42
+        }
+      }
+    },
+    "note": "Measured on the synthetic labelled fixture only; does not imply perfect security on other data."
+  }
+}

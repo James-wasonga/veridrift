@@ -1,0 +1,25 @@
+# Local stack: docker compose up --build   ->  http://localhost:3000
+# Paper simulation only. Official organiser data: place in ./data/raw (mounted read-only; never baked into images).
+services:
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      DATABASE_URL: sqlite:////srv/apps/api/var/veridrift.db
+      OFFICIAL_DATA_DIR: /srv/data/raw
+      FIXTURE_DIR: /srv/data/fixtures/synthetic_v1
+      OUTPUTS_DIR: /srv/outputs
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - api-db:/srv/apps/api/var
+      - ./data/raw:/srv/data/raw:ro
+    ports: ["8000:8000"]
+  web:
+    build: { context: apps/web, args: { API_ORIGIN: http://api:8000 } }
+    depends_on: { api: { condition: service_healthy } }
+    ports: ["3000:3000"]
+volumes:
+  api-db: {}
