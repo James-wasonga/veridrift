@@ -16,10 +16,22 @@ from services.runs import create_run
 router = APIRouter(prefix="/runs", tags=["runs"])
 
 
+class Constraints(BaseModel):
+    max_position: float = Field(0.10, gt=0, le=1)
+    max_sector: float = Field(0.25, gt=0, le=1)
+    unknown_sector_max: float = Field(0.10, ge=0, le=1)
+    min_cash: float = Field(0.10, ge=0, lt=1)
+    drawdown_alert: float = Field(0.15, gt=0, le=1)
+    transaction_cost_bps: float = Field(15.0, ge=0, le=500)
+    risk_aversion: float = Field(4.0, gt=0, le=100)
+
+
 class RunConfig(BaseModel):
     council: bool = True
     portfolio: bool = True
+    backtest: bool = True
     horizon: int = Field(20, ge=5, le=60)
+    constraints: Constraints = Constraints()
 
 
 class RunRequest(BaseModel):
