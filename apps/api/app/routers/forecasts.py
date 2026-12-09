@@ -50,3 +50,23 @@ def get_evaluation(eval_id: str, db: Session = Depends(get_db)) -> dict:
     if not e:
         raise not_found("Evaluation")
     return evaluation_dict(e)
+
+
+def portfolio_dict(pf, codes: dict[int, str]) -> dict:
+    return {"id": pf.id, "run_id": pf.run_id, "as_of": pf.as_of, "cash": pf.cash, "method": pf.method, "constraints": pf.constraints,
+            "checks": pf.checks, "metrics": pf.metrics, "explanation": pf.explanation,
+            "holdings": sorted(({"company_code": codes.get(h.company_id), "weight": h.weight, "sector": h.sector, "expected_excess": h.expected_excess,
+                                 "risk_contribution": h.risk_contribution} for h in pf.holdings), key=lambda x: -x["weight"]),
+            "disclosure": "Paper portfolio only. No real trades, no brokerage, no real money, no promised returns."}
+
+
+@router.get("/runs/{run_id}/portfolio")
+def run_portfolio(run_id: str, db: Session = Depends(get_db)) -> dict:
+    from app.models import Portfolio
+
+    r = get_run_or_404(db, run_id)
+    pf = db.scalars(select(Portfolio).where(Portfolio.run_id == run_id)).first()
+    if not pf:
+        raise not_found("Portfolio")
+    codes = {c.id: c.code for c in db.scalars(select(Company).where(Company.dataset_id == r.dataset_id))}
+    return portfolio_dict(pf, codes)
