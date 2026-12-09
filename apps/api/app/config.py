@@ -26,7 +26,9 @@ class Settings(BaseSettings):
 
     # LLM provider: anthropic | openai_compat | none.  "mock" is only accepted when app_env == "test".
     llm_provider: str = "anthropic"
-    llm_model: str = "claude-sonnet-5-5"
+    llm_model: str = "claude-opus-5-5"
+    llm_effort: str = "low"  # low | medium | high — cost control for the council
+    llm_fallbacks: bool = True  # server-side refusal fallback (Anthropic)
     anthropic_api_key: str | None = None
     openai_api_key: str | None = None
     openai_base_url: str | None = None
@@ -34,9 +36,9 @@ class Settings(BaseSettings):
     llm_max_output_tokens: int = 1800
     llm_max_concurrency: int = 4
     # USD per million tokens (input, output) for cost tracking; leave 0 if unknown.
-    llm_price_input_per_mtok: float = 0.0
-    llm_price_output_per_mtok: float = 0.0
-    llm_rebuttal_round: bool = True
+    llm_price_input_per_mtok: float | None = None  # None = use the known list price for the model, if any
+    llm_price_output_per_mtok: float | None = None
+    llm_rebuttal_round: bool = False  # optional second round; doubles analyst calls
 
     # Security
     require_auth: bool = False
