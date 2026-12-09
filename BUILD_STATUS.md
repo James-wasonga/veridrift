@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/04-research-council`
-- **Last successful commit:** 67589bd (merge feat/03-evidence-firewall)
-- **Phase:** 3 complete
+- **Current branch:** main → next `feat/05-calibrated-forecast`
+- **Last successful commit:** 854b24b (merge feat/04-research-council)
+- **Phase:** 4 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -31,7 +31,7 @@ _Last updated: 2026-12-09 (session 1)_
 | 1 | feat/01-foundation | Monorepo scaffold, FastAPI + SQLAlchemy/Alembic, env, health, Next.js UI shell | **done** (7112745, merge b86ad40) |
 | 2 | feat/02-frozen-market | Schema-adaptive ingestion, manifest (SHA-256), as-of guard, synthetic fixture, leakage tests | **done** (8985caa, merge 6c26903) |
 | 3 | feat/03-evidence-firewall | Passages, claims, citation verification, contradiction, firewall + quarantine, attack tests | **done** (4e94591, merge 67589bd) |
-| 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | pending |
+| 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | **done** (fc51817, merge 854b24b) |
 | 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | pending |
 | 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | pending |
 | 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | pending |
@@ -52,6 +52,9 @@ _Last updated: 2026-12-09 (session 1)_
 - `services/evidence.py` (claims, citation verification, derived claims, contradictions, corroboration, price-row passages), `services/firewall.py` (2-stage firewall), `services/firewall_eval.py` (labelled FP/FN), `services/pipeline.py` (post-import processing + FTS5), migration `a1f3c9e2b7d4` (passages_fts).
 - Routers: `evidence` (claims, claim detail, contradictions, search, documents list), `firewall` (decisions, summary, evaluation, dry-run screen).
 - Fixture run (synthetic): 2,459 claims extracted, 2,445 verified, 240 derived; 26 contradictions; firewall 636 verified / 271 unverified / 46 suspicious / 13 contradicted / 5 quarantined. Labelled evaluation: 73/73 manipulative items handled, 0 reached verified, 0 false positives of 898 legitimate (fixture only — not a security guarantee).
+### Phase 4 — research council (feat/04-research-council, fc51817 → merge 854b24b)
+- `services/llm.py` (Anthropic SDK 2.18, default `claude-opus-5-5`, effort `low`, cached shared prefix, refusal fallback; OpenAI-compatible; test mock), `services/bundle.py`, `services/features.py`, `services/agents.py`, `services/runs.py`, `services/pipeline_stages.py`, `services/worker.py`, router `runs`.
+- Live smoke: full 24-company run via worker completed (mode `deterministic_baseline` — no API key).
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -64,6 +67,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 2 | `python scripts/ingest.py --source fixture` | 971 docs, 15,500 price rows, 43 post-cutoff docs rejected, evaluator-only files excluded |
 | 2 | web `eslint`, `tsc --noEmit` | clean |
 | 3 | `pytest` | 53 passed (incl. 6 held-out paraphrased injections, 5 benign texts, burst detection, tamper detection) |
+| 4 | `pytest` | 64 passed (council validation/retry/failure/cache via mock provider, runs API, stale recovery, auth) |
+| 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
 ## Next action
-Create `feat/04-research-council`: provider adapter (Anthropic / OpenAI-compatible / labelled deterministic baseline), Bull/Bear/Quant/Forensic + Judge, output validation, cache, token/cost tracking, durable job worker, runs API.
+Create `feat/05-calibrated-forecast`: as-of fundamental features, purged walk-forward logistic model, calibration, Brier/log-loss/reliability, bootstrap uncertainty, forecast stage + exports.
