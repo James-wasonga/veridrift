@@ -9,7 +9,7 @@ numpy==2.3.2
 scikit-learn==1.7.2
 scipy==1.16.2
 httpx==0.28.1
-anthropic==0.66.0
+anthropic==2.18.0
 python-multipart==0.0.20
 pypdf==6.1.1
 psycopg[binary]==3.2.10
