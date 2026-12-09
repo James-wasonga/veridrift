@@ -12,6 +12,11 @@ export class ApiError extends Error {
   }
 }
 
+/** Error code used when the API process cannot be reached (proxy failure, network error). */
+export const UNREACHABLE = "api_unreachable";
+const UNREACHABLE_MESSAGE = "The Veridrift API is not reachable. Start the backend service (port 8000), then retry.";
+export const isUnreachable = (e: { code?: string } | null | undefined) => e?.code === UNREACHABLE || e?.code === "timeout";
+
 const KEY_STORAGE = "veridrift.accessKey";
 
 export function getAccessKey(): string | null {
@@ -43,13 +48,16 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = 3000
     }
     if (!res.ok) {
       const err = (body as { error?: { code?: string; message?: string; fields?: ApiError["fields"] } } | null)?.error;
-      throw new ApiError(res.status, err?.code ?? `http_${res.status}`, err?.message ?? (res.status >= 500 ? "The research service is unavailable." : "Request failed."), err?.fields);
+      // The FastAPI service always answers with a JSON error envelope. A 5xx without one comes from the
+      // Next.js proxy itself, which means the API process could not be reached at API_ORIGIN.
+      if (!err && res.status >= 500) throw new ApiError(res.status, UNREACHABLE, UNREACHABLE_MESSAGE);
+      throw new ApiError(res.status, err?.code ?? `http_${res.status}`, err?.message ?? (res.status >= 500 ? "The research service returned an error." : "Request failed."), err?.fields);
     }
     return body as T;
   } catch (e) {
     if (e instanceof ApiError) throw e;
     if (e instanceof DOMException && e.name === "AbortError") throw new ApiError(0, "timeout", "The request timed out.");
-    throw new ApiError(0, "network", "Cannot reach the research service. Is the API running?");
+    throw new ApiError(0, UNREACHABLE, UNREACHABLE_MESSAGE);
   } finally {
     clearTimeout(timer);
   }

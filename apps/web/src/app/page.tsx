@@ -15,7 +15,7 @@ type FwSummary = { by_status: Record<string, number>; quarantined_documents: num
 type SortKey = "company_code" | "probability" | "uncertainty" | "sector";
 
 export default function OverviewPage() {
-  const { ws, error, loading, reload } = useWorkspace();
+  const { ws, error, reload, connection } = useWorkspace();
   const { runId } = useCurrentRunId();
   const fc = useApi<ForecastList>(runId ? `/runs/${runId}/forecasts` : null);
   const fw = useApi<FwSummary>(ws?.dataset ? "/firewall/summary" : null);
@@ -74,9 +74,9 @@ export default function OverviewPage() {
         </Notice>
       )}
       <RunControl />
-      {loading && !ws ? (
+      {connection === "connecting" ? (
         <LoadingBlock rows={3} />
-      ) : !ws?.dataset ? (
+      ) : connection === "offline" || connection === "error" ? null : !ws?.dataset ? (
         <Section>
           <EmptyState title="No dataset imported" action={<Link className="text-teal underline" href="/data">Go to Dataset & ingestion</Link>}>
             Import the official dataset (or the labelled synthetic fixture) to begin.

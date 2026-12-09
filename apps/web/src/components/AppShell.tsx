@@ -85,8 +85,9 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function DatasetBadge() {
-  const { ws, error } = useWorkspace();
-  if (error) return <span className="text-[12px] text-risk">API unreachable</span>;
+  const { ws, connection } = useWorkspace();
+  if (connection === "offline") return <span className="text-[12px] text-risk">API unreachable</span>;
+  if (connection === "error") return <span className="text-[12px] text-risk">API error</span>;
   if (!ws) return <span className="skeleton inline-block h-4 w-48" aria-label="Loading dataset" />;
   if (!ws.dataset) return <span className="text-[12px] text-amber">No dataset imported</span>;
   const d = ws.dataset;
