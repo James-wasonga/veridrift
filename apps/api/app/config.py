@@ -11,6 +11,9 @@ API_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = API_ROOT.parents[1]
 
 
+DEV_SIGNING_KEY = "veridrift-dev-scenario-key-NOT-SECRET"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", API_ROOT / ".env"), extra="ignore")
 
@@ -55,6 +58,13 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def effective_signing_key(self) -> str | None:
+        """Organiser scenario HMAC key. local/test fall back to a published dev key (flagged as insecure in /health)."""
+        if self.scenario_signing_key:
+            return self.scenario_signing_key
+        return DEV_SIGNING_KEY if self.app_env in ("local", "development", "test") else None
 
     @property
     def llm_configured(self) -> bool:

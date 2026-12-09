@@ -310,9 +310,10 @@ def evaluate_and_fit(panel: Panel, horizon: int = 20) -> dict:
             "n_train": int(len(S)), "samples": S, "oof": oof_df}
 
 
-def predict_latest(panel: Panel, fit: dict) -> pd.DataFrame:
-    last = panel.sessions[-1]
-    X = panel.X.xs(last, level="session")
+def predict_latest(panel: Panel, fit: dict, X: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Predict at the as-of session. X (rows = codes) may be a scenario-modified copy of the latest features."""
+    if X is None:
+        X = panel.X.xs(panel.sessions[-1], level="session")
     raw = fit["model"].predict_proba(X[panel.feature_names])[:, 1]
     cal = _platt_apply(fit["calibrator"], raw, fit["base"], len(fit["oof"]))
     sel = fit["selected"]
@@ -320,14 +321,13 @@ def predict_latest(panel: Panel, fit: dict) -> pd.DataFrame:
     return pd.DataFrame({"p": p, "p_raw": raw}, index=X.index)
 
 
-def bootstrap_uncertainty(panel: Panel, fit: dict, B: int = BOOTSTRAP_B, block: int = 4, seed: int = 11) -> pd.DataFrame:
+def bootstrap_uncertainty(panel: Panel, fit: dict, B: int = BOOTSTRAP_B, block: int = 4, seed: int = 11, X: pd.DataFrame | None = None) -> pd.DataFrame:
     """Date-block bootstrap: refit the selected pipeline on resampled blocks of sample dates."""
     S = fit["samples"]
     rng = np.random.default_rng(seed)
     dates = sorted(S["sidx"].unique())
     blocks = [dates[i:i + block] for i in range(0, len(dates), block)]
-    last = panel.sessions[-1]
-    X = panel.X.xs(last, level="session")[panel.feature_names]
+    X = (panel.X.xs(panel.sessions[-1], level="session") if X is None else X)[panel.feature_names]
     draws = []
     for _ in range(B):
         pick = np.concatenate([blocks[i] for i in rng.integers(0, len(blocks), len(blocks))])

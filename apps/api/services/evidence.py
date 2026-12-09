@@ -309,7 +309,8 @@ def verify_citation(db: Session, claim: Claim, cit: ClaimCitation, ds: Dataset) 
         checks["entity_aligned"] = True
     if claim.period and claim.metric != "revenue_growth_yoy":
         hay = cit.quote + " " + (doc.title or "")
-        checks["period_aligned"] = claim.period.replace(" ", "") in re.sub(r"\s+", "", hay.upper().replace("'", ""))
+        checks["period_aligned"] = (claim.period.replace(" ", "") in re.sub(r"\s+", "", hay.upper().replace("'", ""))
+                                    or claim.period == (doc.event_date or "")[:10])  # period taken from the document's own dated metadata
     else:
         checks["period_aligned"] = True
     entail = "uncertain"
