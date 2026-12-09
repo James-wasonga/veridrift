@@ -70,3 +70,27 @@ def run_portfolio(run_id: str, db: Session = Depends(get_db)) -> dict:
         raise not_found("Portfolio")
     codes = {c.id: c.code for c in db.scalars(select(Company).where(Company.dataset_id == r.dataset_id))}
     return portfolio_dict(pf, codes)
+
+
+@router.get("/runs/{run_id}/export")
+def run_export_route(run_id: str, format: str = Query("json", pattern="^(json|forecasts_csv|portfolio_csv)$"), db: Session = Depends(get_db)):
+    from fastapi.responses import PlainTextResponse
+
+    from services.export import forecasts_csv, forecasts_export, portfolio_csv, portfolio_export, run_export
+
+    r = get_run_or_404(db, run_id)
+    if format == "forecasts_csv":
+        return PlainTextResponse(forecasts_csv(forecasts_export(db, r)), media_type="text/csv",
+                                 headers={"Content-Disposition": f'attachment; filename="forecasts_{run_id}.csv"'})
+    if format == "portfolio_csv":
+        return PlainTextResponse(portfolio_csv(portfolio_export(db, r)), media_type="text/csv",
+                                 headers={"Content-Disposition": f'attachment; filename="portfolio_{run_id}.csv"'})
+    return run_export(db, r)
+
+
+@router.get("/audit")
+def audit_log(limit: int = Query(50, ge=1, le=300), db: Session = Depends(get_db)) -> dict:
+    from app.models import AuditEvent
+
+    rows = db.scalars(select(AuditEvent).order_by(AuditEvent.id.desc()).limit(limit)).all()
+    return {"items": [{"id": a.id, "actor": a.actor, "action": a.action, "target": a.target, "details": a.details, "created_at": iso(a.created_at)} for a in rows]}
