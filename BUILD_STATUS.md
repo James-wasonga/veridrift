@@ -3,9 +3,9 @@
 _Last updated: 2026-12-09 (session 1)_
 
 ## Current state
-- **Current branch:** main → next `feat/03-evidence-firewall`
-- **Last successful commit:** 6c26903 (merge feat/02-frozen-market)
-- **Phase:** 2 complete
+- **Current branch:** main → next `feat/04-research-council`
+- **Last successful commit:** 67589bd (merge feat/03-evidence-firewall)
+- **Phase:** 3 complete
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -30,7 +30,7 @@ _Last updated: 2026-12-09 (session 1)_
 |---|---|---|---|
 | 1 | feat/01-foundation | Monorepo scaffold, FastAPI + SQLAlchemy/Alembic, env, health, Next.js UI shell | **done** (7112745, merge b86ad40) |
 | 2 | feat/02-frozen-market | Schema-adaptive ingestion, manifest (SHA-256), as-of guard, synthetic fixture, leakage tests | **done** (8985caa, merge 6c26903) |
-| 3 | feat/03-evidence-firewall | Passages, claims, citation verification, contradiction, firewall + quarantine, attack tests | pending |
+| 3 | feat/03-evidence-firewall | Passages, claims, citation verification, contradiction, firewall + quarantine, attack tests | **done** (4e94591, merge 67589bd) |
 | 4 | feat/04-research-council | Bull/Bear/Quant/Forensic + Judge, provider adapter, validation, retries, cache, job worker | pending |
 | 5 | feat/05-calibrated-forecast | Features, purged walk-forward, calibration, Brier, bootstrap uncertainty, exports | pending |
 | 6 | feat/06-risk-governor | Constrained optimiser, validation, backtest Sharpe/MDD, stress tests | pending |
@@ -48,6 +48,10 @@ _Last updated: 2026-12-09 (session 1)_
 - `services/ingest.py` (schema-adaptive mapping, manifest, rejections, benchmark/proxy, passages), `services/sanitize.py`, `services/asof.py` (LeakageError guard).
 - Routers: `datasets` (import, safe zip upload, manifest), `companies`, `documents`. CLI `scripts/ingest.py --source fixture|official`.
 - Web: `/data` ingestion report page.
+### Phase 3 — evidence + firewall (feat/03-evidence-firewall, 4e94591 → merge 67589bd)
+- `services/evidence.py` (claims, citation verification, derived claims, contradictions, corroboration, price-row passages), `services/firewall.py` (2-stage firewall), `services/firewall_eval.py` (labelled FP/FN), `services/pipeline.py` (post-import processing + FTS5), migration `a1f3c9e2b7d4` (passages_fts).
+- Routers: `evidence` (claims, claim detail, contradictions, search, documents list), `firewall` (decisions, summary, evaluation, dry-run screen).
+- Fixture run (synthetic): 2,459 claims extracted, 2,445 verified, 240 derived; 26 contradictions; firewall 636 verified / 271 unverified / 46 suspicious / 13 contradicted / 5 quarantined. Labelled evaluation: 73/73 manipulative items handled, 0 reached verified, 0 false positives of 898 legitimate (fixture only — not a security guarantee).
 
 ## Test commands and results
 | Phase | Command | Result |
@@ -59,6 +63,7 @@ _Last updated: 2026-12-09 (session 1)_
 | 2 | `pytest` | 23 passed (ingest, as-of leakage, upload safety, sanitiser) |
 | 2 | `python scripts/ingest.py --source fixture` | 971 docs, 15,500 price rows, 43 post-cutoff docs rejected, evaluator-only files excluded |
 | 2 | web `eslint`, `tsc --noEmit` | clean |
+| 3 | `pytest` | 53 passed (incl. 6 held-out paraphrased injections, 5 benign texts, burst detection, tamper detection) |
 
 ## Next action
-Create `feat/03-evidence-firewall`: claim extraction + citation verification, contradiction detection, firewall scoring/quarantine, attack tests.
+Create `feat/04-research-council`: provider adapter (Anthropic / OpenAI-compatible / labelled deterministic baseline), Bull/Bear/Quant/Forensic + Judge, output validation, cache, token/cost tracking, durable job worker, runs API.
