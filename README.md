@@ -78,7 +78,7 @@ cp .env.example .env                       # optional: set ANTHROPIC_API_KEY to 
 # API (FastAPI + durable worker) on :8000
 cd apps/api
 python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt   # Linux/macOS: .venv/bin/pip
-.venv/Scripts/uvicorn app.main:app --port 8000
+.venv/Scripts/uvicorn app.main:app --port 8000 --timeout-keep-alive 75
 
 # Web (Next.js) on :3000, in a second shell
 cd apps/web
@@ -108,7 +108,7 @@ cd apps\api
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe ..\..\scripts\ingest.py --source fixture     # or: --source official (data\raw)
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --timeout-keep-alive 75
 
 ```
 

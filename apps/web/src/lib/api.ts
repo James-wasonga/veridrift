@@ -63,8 +63,22 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = 3000
   }
 }
 
+/**
+ * GET with one retry on a connection-level failure. A reused keep-alive socket can be reset by the server at the
+ * moment the proxy writes to it; GETs are idempotent, so one quick retry distinguishes that race from a real outage.
+ */
+async function getWithRetry<T>(path: string, timeoutMs?: number): Promise<T> {
+  try {
+    return await request<T>(path, {}, timeoutMs);
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.code !== UNREACHABLE) throw e;
+    await new Promise((r) => setTimeout(r, 300));
+    return request<T>(path, {}, timeoutMs);
+  }
+}
+
 export const api = {
-  get: <T,>(path: string, timeoutMs?: number) => request<T>(path, {}, timeoutMs),
+  get: <T,>(path: string, timeoutMs?: number) => getWithRetry<T>(path, timeoutMs),
   post: <T,>(path: string, body?: unknown, timeoutMs?: number) =>
     request<T>(path, { method: "POST", body: body instanceof FormData ? body : JSON.stringify(body ?? {}) }, timeoutMs),
 };

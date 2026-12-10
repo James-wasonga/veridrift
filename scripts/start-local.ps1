@@ -52,7 +52,7 @@ if (Test-Port 8000) {
   Write-Host "Port 8000 already in use - assuming the Veridrift API is running." -ForegroundColor Yellow
 } else {
   Write-Host "==> Starting API on http://127.0.0.1:8000" -ForegroundColor Cyan
-  $apiCmd = "Set-Location '$Api'; `$Host.UI.RawUI.WindowTitle = 'Veridrift API :8000'; & '.\.venv\Scripts\python.exe' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+  $apiCmd = "Set-Location '$Api'; `$Host.UI.RawUI.WindowTitle = 'Veridrift API :8000'; & '.\.venv\Scripts\python.exe' -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --timeout-keep-alive 75"
   Start-Process powershell -ArgumentList "-NoExit", "-Command", $apiCmd | Out-Null
 }
 
