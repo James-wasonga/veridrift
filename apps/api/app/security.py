@@ -66,5 +66,23 @@ def require_admin(request: Request, x_veridrift_key: str | None = Header(default
     raise HTTPException(status_code=403, detail={"code": "forbidden", "message": "Admin key required for this operation."})
 
 
+def resolve_role(request: Request, x_veridrift_key: str | None = Header(default=None)) -> str:
+    """Role for the presented key without requiring one: admin | judge | public (auth on) or local (auth off).
+
+    Lets the web UI confirm an access key before using it. Attempts that present a key are rate limited
+    like mutations so the endpoint cannot be used to guess tokens quickly.
+    """
+    s = get_settings()
+    if not s.require_auth:
+        return "local"
+    if x_veridrift_key:
+        rate_limiter.check(f"role:{_client_key(request)}", s.mutation_rate_limit_per_minute)
+    if _matches(x_veridrift_key, s.admin_token):
+        return "admin"
+    if _matches(x_veridrift_key, s.judge_token):
+        return "judge"
+    return "invalid" if x_veridrift_key else "public"
+
+
 JudgeDep = Depends(require_judge)
 AdminDep = Depends(require_admin)

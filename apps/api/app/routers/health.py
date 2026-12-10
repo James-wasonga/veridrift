@@ -7,8 +7,23 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.models import Dataset
+from app.security import resolve_role
 
 router = APIRouter(tags=["health"])
+
+_PERMISSIONS = {
+    "local": ["read", "run_research", "submit_shock", "screen", "import_dataset", "sign_scenario"],
+    "admin": ["read", "run_research", "submit_shock", "screen", "import_dataset", "sign_scenario"],
+    "judge": ["read", "run_research", "submit_shock", "screen"],
+    "public": ["read"],
+    "invalid": ["read"],
+}
+
+
+@router.get("/auth/session")
+def auth_session(role: str = Depends(resolve_role)) -> dict:
+    """Which role the presented X-Veridrift-Key grants. Never echoes or reveals any token."""
+    return {"auth_required": get_settings().require_auth, "role": role, "permissions": _PERMISSIONS[role]}
 
 
 @router.get("/health")

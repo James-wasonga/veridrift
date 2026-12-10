@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useWorkspace } from "./WorkspaceProvider";
+import { AccessKeyControl } from "./AccessKey";
 import { StatusDot, Tip } from "./ui";
 import { useSidebarCollapsed, useTheme } from "@/lib/prefs";
 
@@ -156,7 +157,7 @@ function ConnectionStatus() {
   const map = {
     connecting: { tone: "warn" as const, label: "Connecting", detail: "Contacting the research API…" },
     online: { tone: "good" as const, label: "API online", detail: "Research API reachable and healthy." },
-    offline: { tone: "risk" as const, label: "API offline", detail: "The research API (port 8000) is not reachable. Start the backend, then retry." },
+    offline: { tone: "risk" as const, label: "API offline", detail: "The research API is not reachable. Locally, start the backend (port 8000); then retry." },
     error: { tone: "risk" as const, label: "API error", detail: "The research API answered with an error." },
   }[connection];
   return (
@@ -318,6 +319,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Paper only
               </span>
             </Tip>
+            <AccessKeyControl />
             <ThemeToggle />
           </header>
 

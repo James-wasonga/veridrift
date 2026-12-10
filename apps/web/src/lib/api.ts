@@ -14,7 +14,7 @@ export class ApiError extends Error {
 
 /** Error code used when the API process cannot be reached (proxy failure, network error). */
 export const UNREACHABLE = "api_unreachable";
-const UNREACHABLE_MESSAGE = "The Veridrift API is not reachable. Start the backend service (port 8000), then retry.";
+const UNREACHABLE_MESSAGE = "The Veridrift API is not reachable right now. Retry in a moment (locally: start the backend on port 8000).";
 export const isUnreachable = (e: { code?: string } | null | undefined) => e?.code === UNREACHABLE || e?.code === "timeout";
 
 const KEY_STORAGE = "veridrift.accessKey";

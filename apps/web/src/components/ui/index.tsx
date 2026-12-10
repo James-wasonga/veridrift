@@ -317,14 +317,21 @@ export function EmptyState({ title, children, action, icon: Icon }: { title: str
 export function ErrorNotice({ error, onRetry }: { error: ApiError | Error | null; onRetry?: () => void }) {
   if (!error) return null;
   const offline = isUnreachable(error as ApiError);
+  const status = (error as ApiError).status;
+  const denied = status === 401 || status === 403;
   const Icon = offline ? WifiOff : CircleAlert;
   return (
     <div role="alert" className="flex items-start gap-3 rounded-lg border border-risk/40 bg-risk-soft px-4 py-3 text-[13.5px]">
       <Icon className="mt-0.5 size-4 shrink-0 text-risk" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <div className="font-medium text-risk">{offline ? "Research service offline" : "Request failed"}</div>
+        <div className="font-medium text-risk">{offline ? "Research service offline" : status === 401 ? "Access key required" : status === 403 ? "Admin access required" : "Request failed"}</div>
         <div className="mt-0.5 text-ink-2">{error.message}</div>
       </div>
+      {denied && (
+        <Button size="sm" variant="secondary" onClick={() => window.dispatchEvent(new Event("veridrift:open-access"))}>
+          Enter access key
+        </Button>
+      )}
       {onRetry && (
         <Button size="sm" variant="secondary" icon={RefreshCw} onClick={onRetry}>
           Retry

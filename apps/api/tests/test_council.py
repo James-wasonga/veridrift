@@ -187,6 +187,15 @@ def test_auth_required_for_mutations(client, fixture_dataset, monkeypatch):
         assert client.post("/api/v1/runs", json={}, headers={"X-Veridrift-Key": "wrong"}).status_code == 401
         assert client.post("/api/v1/datasets/import", json={"source": "fixture"}, headers={"X-Veridrift-Key": "judge-secret"}).status_code == 403
         assert client.get("/api/v1/health").status_code == 200  # reads stay open
+        # Role probe used by the web UI: never reveals a token, distinguishes roles.
+        def role(key=None):
+            return client.get("/api/v1/auth/session", headers={"X-Veridrift-Key": key} if key else {}).json()["role"]
+
+        assert role() == "public"
+        assert role("wrong") == "invalid"
+        assert role("judge-secret") == "judge"
+        assert role("admin-secret") == "admin"
+        assert "secret" not in client.get("/api/v1/auth/session", headers={"X-Veridrift-Key": "admin-secret"}).text
     finally:
         monkeypatch.setenv("REQUIRE_AUTH", "false")
         get_settings.cache_clear()
