@@ -78,7 +78,7 @@ cp .env.example .env                       # optional: set ANTHROPIC_API_KEY to 
 # API (FastAPI + durable worker) on :8000
 cd apps/api
 python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt   # Linux/macOS: .venv/bin/pip
-.venv/Scripts/uvicorn app.main:app --port 8000
+.venv/Scripts/uvicorn app.main:app --port 8000 --timeout-keep-alive 75
 
 # Web (Next.js) on :3000, in a second shell
 cd apps/web
@@ -87,9 +87,11 @@ npm ci && npm run build && npx next start -p 3000
 
 Then open http://localhost:3000:
 
-1. **Dataset & ingestion** → import the synthetic fixture, or the official data in `data/raw/`.
-2. **Overview** → **Start research run**.
-3. **Shock lab** → submit any feed item.
+1. **Dataset & Ingestion** → import the synthetic fixture or the official data in `data/raw/`, or drop a dataset `.zip` on the upload zone.
+2. **Research Overview** → **Run Research** (live stage-by-stage progress).
+3. **Shock Lab** → submit any feed item.
+
+The interface defaults to a dark theme; the sun/moon button in the top bar switches to light, and the choice (and a collapsed sidebar) is remembered per browser. If the API is not reachable the top bar shows **API offline** and the overview shows how to start it, with a Retry button. No cached or simulated data is shown in that state.
 
 With Docker instead:
 
@@ -99,7 +101,18 @@ docker compose up --build        # web on :3000, API on :8000; SQLite in a named
 
 ### Windows PowerShell
 
-Without Docker (two terminals, run from the repository root):
+One command, from the repository root (first run installs dependencies and builds; each service opens in its own window):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1 -Setup   # first time: venv, pip, npm ci, build
+powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1          # afterwards: API :8000 + web :3000
+powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1 -Rebuild # after pulling UI changes
+powershell -ExecutionPolicy Bypass -File scripts\stop-local.ps1           # stop both (only ports 8000 and 3000)
+```
+
+The script waits for `/api/v1/health` before starting the web app and skips any port that is already in use. `-Dev` runs `next dev` instead of the production build.
+
+Or manually, without Docker (two terminals, run from the repository root):
 
 ```powershell
 # Terminal 1: API on http://127.0.0.1:8000 (docs at /docs)
@@ -108,7 +121,7 @@ cd apps\api
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe ..\..\scripts\ingest.py --source fixture     # or: --source official (data\raw)
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --timeout-keep-alive 75
 
 ```
 
@@ -129,7 +142,7 @@ docker compose logs -f api       # follow the API logs
 docker compose down              # stop the stack (the database volume is kept)
 ```
 
-In Docker, import the data from the **Dataset & ingestion** page, which uses the synthetic fixture baked into the image, or the official data mounted from `.\data\raw`.
+In Docker, import the data from the **Dataset & Ingestion** page, which uses the synthetic fixture baked into the image, or the official data mounted from `.\data\raw`.
 
 ### Environment variables
 
@@ -214,7 +227,7 @@ flowchart LR
 - **Baseline stages**: forecast → evidence bundles → link evidence → council → risk governor → commit.
 - **Scenario stages**: screen → forecast → bundles → council → portfolio → compare → commit.
 - **apps/web**: Next.js 16 App Router, React 19, Tailwind 4, Radix (dialog, tabs, tooltip) and Recharts. The browser calls the same-origin `/api/v1/*`, which Next proxies to the API.
-- **Screens**: Overview, Companies, Company workspace, Research council, Evidence explorer, Signal firewall, Shock lab, Paper portfolio, Evaluation & ledger, Dataset & ingestion, Beginner mode.
+- **Screens**: Research Overview, Companies, Company workspace, Research Council, Evidence Explorer, Signal Firewall, Shock Lab, Paper Portfolio, Evaluation & Ledger, Dataset & Ingestion, Beginner Mode. Dark (default) and light themes, collapsible sidebar, responsive from 390 px to 1920 px.
 - **REST API** (OpenAPI at `/docs`): `datasets/import`, `companies`, `documents/{id}/passages`, `claims/{id}`, `runs` (plus `/agents`, `/forecasts`, `/portfolio`, `/export`, `/replay`), `shocks` (plus `/comparison`), `firewall/decisions`, `commitments` (plus `/verify`, `/manifest`, `/tamper-demo`), `evaluations` and `audit`.
 
 ---
@@ -275,7 +288,7 @@ Every decision is appended to the ledger. See `docs/DEMO_SCRIPT.md` for a timed 
 | Backend unit, integration and security | `cd apps/api && .venv/Scripts/python -m pytest` | **103 passed** |
 | Web lint and types | `cd apps/web && npx eslint src e2e && npx tsc --noEmit` | clean |
 | Web production build | `npm run build` | OK |
-| Browser e2e (API :8000 + `next start` :3000) | `npx playwright test` (uses installed Chrome; `PW_CHANNEL=msedge` or `chromium` also work) | **8 passed**: research run, citation drawer, council, poisoned shock, signed shock, exports and ledger, all screens, mobile responsive |
+| Browser e2e (API :8000 + `next start` :3000) | `npx playwright test` (uses installed Chrome; `PW_CHANNEL=msedge` or `chromium` also work) | **12 passed**: research run, citation drawer, council, poisoned shock, signed shock, exports and ledger, all screens, signals sort and filter, offline state and retry, theme persistence, upload validation, mobile layout |
 
 `BUILD_STATUS.md` records every gate, phase by phase, with its commit.
 

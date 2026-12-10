@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { ArrowLeft, FileText, Gavel, LineChart, ListChecks, Scale, Target } from "lucide-react";
 import { CiteChips, PointList } from "@/components/Citations";
 import { IndexedLines } from "@/components/charts";
-import { Badge, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, Section, TableScroll, statusTone } from "@/components/ui";
+import { Badge, EmptyState, ErrorNotice, KpiCard, LoadingBlock, Notice, PageHeader, Section, TableScroll, statusTone } from "@/components/ui";
 import { useApi } from "@/lib/hooks";
 import { pct } from "@/lib/format";
 import { useCurrentRunId } from "@/lib/useRun";
@@ -31,6 +32,13 @@ function CompanyInner() {
   const f = fc.data?.items.find((x) => x.company_code === code);
   const by = (r: string) => agents.data?.items.find((a) => a.role === r && a.round === 1) ?? agents.data?.items.find((a) => a.role === r);
   const judge = by("judge");
+  const [docFilter, setDocFilter] = useState("all");
+  const docCounts = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const d of detail.data?.documents ?? []) m[d.firewall_status] = (m[d.firewall_status] ?? 0) + 1;
+    return m;
+  }, [detail.data]);
+  const shownDocs = (detail.data?.documents ?? []).filter((d) => docFilter === "all" || d.firewall_status === docFilter);
 
   const series = useMemo(() => {
     const d = detail.data;
@@ -43,21 +51,35 @@ function CompanyInner() {
   }, [detail.data]);
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
+      <Link href="/companies" className="inline-flex items-center gap-1.5 text-[12.5px] text-muted hover:text-ink">
+        <ArrowLeft className="size-3.5" aria-hidden="true" /> All companies
+      </Link>
       <PageHeader
+        eyebrow="Company research"
         title={code}
         description={detail.data ? `${detail.data.company.sector}${detail.data.company.sector_declared ? "" : " (sector missing in dataset — conservative unknown bucket)"} · data as of ${detail.data.as_of}` : "Company workspace"}
-        actions={<Link href={`/council?company=${code}`} className="text-[13px] text-teal underline underline-offset-2">Open council debate</Link>}
+        actions={
+          <Link href={`/council?company=${code}`} className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface-2 px-3.5 text-[13.5px] font-medium text-ink hover:bg-subtle">
+            <Gavel className="size-4" aria-hidden="true" /> Open council debate
+          </Link>
+        }
       />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard label="Calibrated probability" icon={Target} tone="accent" value={f?.status === "committed" ? pct(f.probability) : fc.loading ? "…" : null} hint={f?.status === "committed" ? `beats ${f.benchmark} over ${f.horizon} sessions · 90% band ${pct(f.ci_low)}–${pct(f.ci_high)}` : f ? `excluded: ${f.exclusion_reason}` : "no forecast in the latest run"} />
+        <KpiCard label="Judge lean" icon={Scale} tone="info" value={judge?.output?.direction ? ({ leans_outperform: "Outperform", leans_underperform: "Underperform", no_clear_edge: "No clear edge" } as Record<string, string>)[judge.output.direction] ?? judge.output.direction : agents.loading ? "…" : null} hint="qualitative; never sets the probability" />
+        <KpiCard label="Evidence cited" icon={ListChecks} tone="good" value={f ? `${f.evidence_ids.length}` : fc.loading ? "…" : null} hint="claims and indicators feeding the forecast" />
+        <KpiCard label="Source documents" icon={FileText} tone="accent" value={detail.data ? `${detail.data.documents.length}` : detail.loading ? "…" : null} hint={detail.data ? `${docCounts.verified ?? 0} verified · ${(docCounts.suspicious ?? 0) + (docCounts.quarantined ?? 0)} blocked by the firewall` : "available at the as-of date"} />
+      </div>
       <ErrorNotice error={detail.error ?? fc.error} onRetry={detail.reload} />
-      <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
-        <Section title="Price vs benchmark" aside="indexed to 100, last 250 sessions">
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <Section title="Price vs benchmark" icon={LineChart} aside="indexed to 100, last 250 sessions">
           <div className="px-3 pt-3">
             {detail.loading ? <LoadingBlock rows={6} /> : series.length ? <IndexedLines data={series} aLabel={code} bLabel={detail.data?.benchmark.series.length ? detail.data.benchmark.code : undefined} /> : <EmptyState title="No price history" />}
           </div>
           {detail.data && !detail.data.benchmark.series.length && <p className="px-4 pb-3 text-[12px] text-muted">The dataset declares no benchmark series; the model uses an internal equal-weight proxy (labelled as such).</p>}
         </Section>
-        <Section title="Calibrated forecast">
+        <Section title="Calibrated forecast" icon={Target}>
           {fc.loading ? (
             <LoadingBlock rows={4} />
           ) : !f ? (
@@ -83,8 +105,8 @@ function CompanyInner() {
         </Section>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Section title="Judge's evidence-linked thesis" aside={judge ? <Badge tone={judge.mode === "llm" ? "good" : judge.mode === "failed" ? "risk" : "warn"}>{judge.mode.replaceAll("_", " ")}</Badge> : undefined}>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Section title="Judge's evidence-linked thesis" icon={Gavel} aside={judge ? <Badge tone={judge.mode === "llm" ? "good" : judge.mode === "failed" ? "risk" : "warn"}>{judge.mode.replaceAll("_", " ")}</Badge> : undefined}>
           <div className="space-y-3 p-4">
             {agents.loading ? <LoadingBlock rows={4} /> : !judge?.output ? <p className="text-[13px] text-muted">No council output for this run.</p> : (
               <>
@@ -114,8 +136,8 @@ function CompanyInner() {
         </Section>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Section title="Historical indicators used by the model" aside={f ? `as of ${f.as_of}` : undefined}>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Section title="Historical indicators used by the model" icon={ListChecks} aside={f ? `as of ${f.as_of}` : undefined}>
           {f?.features ? (
             <TableScroll label="Model inputs">
               <table className="data">
@@ -131,10 +153,28 @@ function CompanyInner() {
             </TableScroll>
           ) : <EmptyState title="No features yet" />}
         </Section>
-        <Section title="Sources available at the as-of date" aside={detail.data ? `${detail.data.documents.length} documents` : undefined}>
+        <Section
+          title="Sources available at the as-of date"
+          icon={FileText}
+          aside={detail.data ? `${shownDocs.length} of ${detail.data.documents.length}` : undefined}
+        >
+          {!!detail.data?.documents.length && (
+            <div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2.5" role="group" aria-label="Filter sources by firewall status">
+              {["all", ...Object.keys(docCounts).sort()].map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setDocFilter(k)}
+                  aria-pressed={docFilter === k}
+                  className={`rounded-md border px-2 py-0.5 text-[12px] ${docFilter === k ? "border-teal bg-teal-soft text-teal" : "border-line text-ink-2 hover:bg-subtle"}`}
+                >
+                  {k} <span className="num text-muted">{k === "all" ? detail.data!.documents.length : docCounts[k]}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {detail.loading ? <LoadingBlock rows={5} /> : (
             <ul className="max-h-[420px] divide-y divide-line overflow-y-auto">
-              {detail.data?.documents.map((d) => (
+              {shownDocs.map((d) => (
                 <li key={d.id} className="flex items-start justify-between gap-3 px-4 py-2">
                   <div className="min-w-0">
                     <div className="truncate text-[13px] text-ink">{d.title || d.id.split(":").pop()}</div>

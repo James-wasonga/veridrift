@@ -3,21 +3,83 @@
 import * as Tabs from "@radix-ui/react-tabs";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import clsx from "clsx";
+import { ArrowRight, Calculator, Coins, Cpu, Gavel, Microscope, TrendingDown, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { PointList } from "@/components/Citations";
-import { Badge, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, Section, Stat, StatRow } from "@/components/ui";
+import { Badge, EmptyState, ErrorNotice, KpiCard, LoadingBlock, Notice, PageHeader, Section, inputClass } from "@/components/ui";
 import { useWorkspace } from "@/components/WorkspaceProvider";
 import { useApi } from "@/lib/hooks";
 import { num } from "@/lib/format";
 import { useCurrentRunId } from "@/lib/useRun";
 import type { AgentOutput } from "@/lib/types";
 
-const ROLES: { id: AgentOutput["role"]; label: string; brief: string }[] = [
-  { id: "bull", label: "Bull", brief: "Strongest evidence-backed case for outperformance." },
-  { id: "bear", label: "Bear", brief: "Strongest evidence-backed case for underperformance." },
-  { id: "quant", label: "Quant", brief: "Reads only computed indicators from price rows." },
-  { id: "forensic", label: "Forensic", brief: "Audits evidence quality, contradictions and red flags." },
-  { id: "judge", label: "Judge", brief: "Separate agent: weighs the four, resolves disagreements." },
+const ROLES: { id: AgentOutput["role"]; label: string; brief: string; icon: LucideIcon }[] = [
+  { id: "bull", label: "Bull", brief: "Strongest evidence-backed case for outperformance.", icon: TrendingUp },
+  { id: "bear", label: "Bear", brief: "Strongest evidence-backed case for underperformance.", icon: TrendingDown },
+  { id: "quant", label: "Quant", brief: "Reads only computed indicators from price rows.", icon: Calculator },
+  { id: "forensic", label: "Forensic", brief: "Audits evidence quality, contradictions and red flags.", icon: Microscope },
+  { id: "judge", label: "Judge", brief: "Separate agent: weighs the four, resolves disagreements.", icon: Gavel },
 ];
+
+const pointsOf = (a: AgentOutput | undefined) => (a?.output ? (a.output.arguments?.length ?? 0) + (a.output.counterarguments?.length ?? 0) + (a.output.thesis?.length ?? 0) : 0);
+
+/** Debate flow: four analysts feed one judge. Every figure is counted from the stored agent outputs. */
+function DebateFlow({ pick }: { pick: (r: string) => AgentOutput | undefined }) {
+  const judge = pick("judge");
+  const accepted = (role: string) => judge?.output?.accepted?.filter((x) => x.role === role).length ?? 0;
+  const rejected = (role: string) => judge?.output?.rejected?.filter((x) => x.role === role).length ?? 0;
+  return (
+    <Section title="Debate flow" icon={Users} aside="points cited · accepted / rejected by the judge">
+      <div className="grid gap-4 p-5 xl:grid-cols-[1fr_auto_minmax(260px,0.8fr)] xl:items-center">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {ROLES.filter((r) => r.id !== "judge").map((r) => {
+            const a = pick(r.id);
+            return (
+              <li key={r.id} className={clsx("rounded-md border p-3.5", a && !a.valid ? "border-risk/40 bg-risk-soft" : "border-line bg-surface-2")}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
+                    <r.icon className={clsx("size-4", r.id === "bull" ? "text-good" : r.id === "bear" ? "text-risk" : "text-indigo")} aria-hidden="true" />
+                    {r.label}
+                  </span>
+                  {a ? <Badge tone={a.valid ? "good" : "risk"}>{a.valid ? "valid" : "failed validation"}</Badge> : <Badge tone="muted">no output</Badge>}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
+                  <span>
+                    <span className="num text-ink">{pointsOf(a)}</span> points
+                  </span>
+                  <span>
+                    <span className="num text-good">{accepted(r.id)}</span> accepted
+                  </span>
+                  <span>
+                    <span className="num text-risk">{rejected(r.id)}</span> rejected
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <ArrowRight className="mx-auto hidden size-5 text-faint xl:block" aria-hidden="true" />
+        <div className="rounded-md border border-teal/35 bg-teal-soft p-4">
+          <div className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
+            <Gavel className="size-4 text-teal" aria-hidden="true" /> Judge
+          </div>
+          {judge?.output ? (
+            <>
+              <div className="mt-2 text-[18px] font-semibold capitalize text-ink">{judge.output.direction?.replaceAll("_", " ") ?? "—"}</div>
+              <div className="mt-1 text-[12.5px] text-ink-2">
+                <span className="num">{judge.output.thesis?.length ?? 0}</span> thesis points · <span className="num">{judge.output.disagreements?.length ?? 0}</span> disagreements resolved ·{" "}
+                <span className="num">{judge.output.unresolved_uncertainties?.length ?? 0}</span> left open
+              </div>
+              <p className="mt-2 text-[11.5px] text-muted">Qualitative lean only; the calibrated probability is computed separately.</p>
+            </>
+          ) : (
+            <p className="mt-2 text-[12.5px] text-muted">No judge output for this company.</p>
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}
 
 function ModelStatus({ a }: { a: AgentOutput }) {
   return (
@@ -132,16 +194,17 @@ function CouncilInner() {
   const totals = items.reduce((s, a) => ({ tin: s.tin + a.input_tokens, tout: s.tout + a.output_tokens, cost: s.cost + (a.cost_usd ?? 0) }), { tin: 0, tout: 0, cost: 0 });
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
-        title="Research council"
+        eyebrow="Multi-agent research"
+        title="Research Council"
         description="Four independent analysts read the same verified evidence bundle; a separate judge resolves their disagreements. Every point must cite allow-listed evidence and copy numbers exactly — validation happens outside the model."
         actions={
           <>
             <label htmlFor="co" className="text-[12.5px] text-muted">
               Company
             </label>
-            <select id="co" value={company ?? ""} onChange={(e) => router.replace(`/council?company=${e.target.value}`)} className="rounded-md border border-line-strong bg-surface px-2 py-1 text-[13px]">
+            <select id="co" value={company ?? ""} onChange={(e) => router.replace(`/council?company=${e.target.value}`)} className={inputClass}>
               {companies.map((c) => (
                 <option key={c}>{c}</option>
               ))}
@@ -166,12 +229,13 @@ function CouncilInner() {
         </Section>
       ) : (
         <>
-          <StatRow>
-            <Stat label="Council mode" value={(ag.data?.agents_mode ?? "—").replaceAll("_", " ")} />
-            <Stat label="Agent calls" value={items.length} hint={`${items.filter((a) => a.valid).length} valid`} />
-            <Stat label="Tokens" value={num(totals.tin + totals.tout, 0)} hint={`${num(totals.tin, 0)} in · ${num(totals.tout, 0)} out`} />
-            <Stat label="Cost" value={`$${totals.cost.toFixed(4)}`} hint="for this company" />
-          </StatRow>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiCard label="Council mode" icon={Cpu} tone={ag.data?.agents_mode === "llm" ? "info" : "warn"} value={ag.data?.agents_mode === "llm" ? "LLM" : ag.data?.agents_mode === "deterministic_baseline" ? "Baseline" : (ag.data?.agents_mode ?? "—").replaceAll("_", " ")} hint={ag.data?.agents_mode === "llm" ? "language-model agents with external validation" : "labelled deterministic baseline (no LLM key)"} />
+            <KpiCard label="Agent calls" icon={Users} tone="accent" value={`${items.length}`} hint={`${items.filter((a) => a.valid).length} passed schema + evidence validation`} />
+            <KpiCard label="Tokens" icon={Calculator} tone="info" value={num(totals.tin + totals.tout, 0)} hint={`${num(totals.tin, 0)} in · ${num(totals.tout, 0)} out`} />
+            <KpiCard label="Cost" icon={Coins} tone="accent" value={`$${totals.cost.toFixed(4)}`} hint={`for ${company}`} />
+          </div>
+          <DebateFlow pick={pick} />
           <Section>
             <Tabs.Root defaultValue="judge">
               <Tabs.List aria-label="Council roles" className="flex overflow-x-auto border-b border-line px-2">
@@ -179,15 +243,16 @@ function CouncilInner() {
                   <Tabs.Trigger
                     key={r.id}
                     value={r.id}
-                    className="border-b-2 border-transparent px-3 py-2.5 text-[13px] text-ink-2 data-[state=active]:border-teal data-[state=active]:font-medium data-[state=active]:text-teal"
+                    className="inline-flex items-center gap-2 whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-[13.5px] text-ink-2 hover:text-ink data-[state=active]:border-teal data-[state=active]:font-medium data-[state=active]:text-teal"
                   >
+                    <r.icon className="size-4" aria-hidden="true" />
                     {r.label}
                   </Tabs.Trigger>
                 ))}
               </Tabs.List>
               {ROLES.map((r) => (
                 <Tabs.Content key={r.id} value={r.id} className="focus:outline-none">
-                  <p className="border-b border-line px-4 py-2 text-[12px] text-muted">{r.brief}</p>
+                  <p className="border-b border-line px-5 py-2.5 text-[12.5px] text-muted">{r.brief}</p>
                   <RolePanel a={pick(r.id)} />
                 </Tabs.Content>
               ))}

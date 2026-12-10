@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Button, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, Section, Stat, StatRow, TableScroll, statusTone } from "@/components/ui";
+import { Ban, CircleCheck, CircleHelp, FlaskConical, Layers, ScanSearch, ShieldAlert, ShieldCheck, TriangleAlert, Network, type LucideIcon } from "lucide-react";
+import { Badge, Button, EmptyState, ErrorNotice, KpiCard, LoadingBlock, Notice, PageHeader, Section, TableScroll, statusTone } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { pct } from "@/lib/format";
+import { num, pct } from "@/lib/format";
 import type { FirewallDecision } from "@/lib/types";
 
 type Summary = {
@@ -113,6 +114,60 @@ function ScreenTool() {
   );
 }
 
+const STATUS_META: Record<string, { icon: LucideIcon; tone: "risk" | "warn" | "good"; hint: string }> = {
+  quarantined: { icon: Ban, tone: "risk", hint: "instruction-like or hidden content; never reaches a model as evidence" },
+  suspicious: { icon: ShieldAlert, tone: "risk", hint: "fake authority, hype or coordinated bursts" },
+  contradicted: { icon: TriangleAlert, tone: "risk", hint: "conflicts with a higher-provenance source" },
+  unverified: { icon: CircleHelp, tone: "warn", hint: "plausible but uncorroborated; context only" },
+  verified: { icon: CircleCheck, tone: "good", hint: "primary source or corroborated; may drive forecasts" },
+};
+
+/** The two screening stages, with the most frequent reason codes recorded by each decision. */
+function PipelineView({ s }: { s: Summary }) {
+  const reasons = Object.entries(s.by_reason).slice(0, 8);
+  const max = Math.max(1, ...reasons.map(([, v]) => v));
+  return (
+    <Section title="How items are screened" icon={Layers} aside={`firewall ${s.version} · ${num(s.total, 0)} items`}>
+      <div className="grid gap-6 p-5 lg:grid-cols-2">
+        <ol className="space-y-3">
+          {[
+            { icon: ScanSearch, title: "Stage 1 — content safety", body: "Hidden text, zero-width characters, role markers and instructions addressed to a model are detected before any model sees the text. Hits are quarantined." },
+            { icon: Network, title: "Stage 2 — provenance & corroboration", body: "Server-assigned source tier, corroboration by primary sources, contradictions with higher-provenance sources, and near-duplicate bursts across accounts." },
+            { icon: ShieldCheck, title: "Outcome", body: "Only verified evidence can drive official forecasts. Unverified items are context; suspicious, contradicted and quarantined items are held back and shown here." },
+          ].map((st, i) => (
+            <li key={i} className="flex gap-3 rounded-md border border-line bg-surface-2 p-3.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-md bg-teal-soft text-teal">
+                <st.icon className="size-4" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-[13.5px] font-semibold text-ink">{st.title}</span>
+                <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">{st.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div>
+          <div className="mb-2.5 text-[12.5px] font-medium text-ink-2">Most frequent reason codes</div>
+          <ul className="space-y-2">
+            {reasons.map(([k, v]) => (
+              <li key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-[12px]">
+                <span className="num truncate text-ink-2" title={k}>
+                  {k}
+                </span>
+                <span className="num text-muted">{num(v, 0)}</span>
+                <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-subtle">
+                  <span className="block h-full rounded-full bg-chart-a" style={{ width: `${(v / max) * 100}%` }} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[11.5px] text-muted">An item can carry several codes, including positive ones such as PRIMARY_SOURCE.</p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 export default function FirewallPage() {
   const [status, setStatus] = useState("quarantined");
   const [scenario, setScenario] = useState(false);
@@ -121,24 +176,28 @@ export default function FirewallPage() {
   const dec = useApi<{ total: number; items: FirewallDecision[] }>(`/firewall/decisions?limit=100&status=${status}${scenario ? "&scenario=true" : ""}`);
   const s = sum.data;
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
-        title="Signal firewall"
+        eyebrow="Defence"
+        title="Signal Firewall"
         description="Every document, post and judge submission is untrusted data. Stage 1 screens for hidden or instruction-like content; stage 2 scores server-assigned provenance, corroboration, contradictions and coordinated bursts. Only verified evidence can drive official forecasts."
       />
       <ErrorNotice error={sum.error} onRetry={sum.reload} />
       {sum.loading ? <LoadingBlock rows={3} /> : s && (
-        <StatRow>
-          {STATUSES.map((k) => (
-            <Stat key={k} label={k} value={s.by_status[k] ?? 0} tone={k === "verified" ? "good" : k === "unverified" ? "warn" : "risk"} />
-          ))}
-          <Stat label="Coordinated bursts" value={s.clusters.filter((c) => c.coordinated).length} hint={`firewall ${s.version}`} />
-        </StatRow>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+          {STATUSES.map((k) => {
+            const m = STATUS_META[k];
+            return <KpiCard key={k} label={k.charAt(0).toUpperCase() + k.slice(1)} icon={m?.icon} tone={m?.tone ?? "accent"} value={num(s.by_status[k] ?? 0, 0)} hint={m?.hint} />;
+          })}
+          <KpiCard label="Coordinated bursts" icon={Network} tone="warn" value={`${s.clusters.filter((c) => c.coordinated).length}`} hint="same message across accounts at an abnormal rate" />
+        </div>
       )}
+      {s && <PipelineView s={s} />}
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Section
           title="Decisions"
+          icon={ShieldCheck}
           aside={
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={scenario} onChange={(e) => setScenario(e.target.checked)} /> Shock Lab items
@@ -157,8 +216,8 @@ export default function FirewallPage() {
           )}
         </Section>
 
-        <div className="space-y-5">
-          <Section title="Measured on labelled fixture">
+        <div className="space-y-6">
+          <Section title="Measured on labelled fixture" icon={FlaskConical}>
             {ev.loading ? <LoadingBlock rows={3} /> : !ev.data?.available ? (
               <p className="p-4 text-[13px] text-muted">{ev.data?.reason ?? "No manipulation labels available for this dataset."}</p>
             ) : (
@@ -181,10 +240,10 @@ export default function FirewallPage() {
               </div>
             )}
           </Section>
-          <Section title="Try the screen">
+          <Section title="Try the screen" icon={ScanSearch}>
             <ScreenTool />
           </Section>
-          <Section title="Duplicate and burst clusters">
+          <Section title="Duplicate and burst clusters" icon={Network}>
             {!s?.clusters.length ? <EmptyState title="No clusters" /> : (
               <ul className="max-h-72 divide-y divide-line overflow-y-auto">
                 {s.clusters.map((c) => (

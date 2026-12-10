@@ -11,9 +11,9 @@ test("research run from the overview completes and populates forecasts", async (
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Research overview" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Research Overview" })).toBeVisible();
   await waitForIdleRun(page);
-  await page.getByRole("button", { name: "Start research run" }).click();
+  await page.getByRole("button", { name: "Run Research" }).click();
   await expect(page.getByRole("progressbar", { name: "Run progress" })).toBeVisible({ timeout: 15_000 });
   await waitForIdleRun(page);
   const ws = await (await page.request.get("/api/v1/workspace")).json();
@@ -21,7 +21,9 @@ test("research run from the overview completes and populates forecasts", async (
   await page.reload();
   const table = page.getByRole("region", { name: "Company forecasts" });
   await expect(table.getByRole("row")).toHaveCount(25); // header + 24 companies
-  await expect(page.getByText("P(beats benchmark)")).toBeVisible();
+  await expect(table.getByRole("columnheader", { name: /Calibrated probability/ })).toBeVisible();
+  for (const kpi of ["Companies Analysed", "Verified Evidence", "Signal Firewall", "Risk Checks"]) await expect(page.getByText(kpi, { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paper Portfolio Performance" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -90,4 +92,51 @@ test("every screen renders without client errors", async ({ page }) => {
   await page.getByRole("button", { name: "हिंदी" }).click();
   await expect(page.getByRole("heading", { name: "शुरुआती मोड" })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("signals table filters by company code and sorts by probability", async ({ page }) => {
+  await page.goto("/");
+  const table = page.getByRole("region", { name: "Company forecasts" });
+  await expect(table.getByRole("row")).toHaveCount(25);
+  // default sort: calibrated probability, descending
+  const probs = await table.locator("tbody tr td:nth-child(3)").allInnerTexts();
+  const values = probs.map((t) => parseFloat(t)).filter((v) => !Number.isNaN(v));
+  expect(values).toEqual([...values].sort((a, b) => b - a));
+  await page.getByLabel("Search company code").fill("SYN-A0");
+  await expect(table.getByRole("row")).toHaveCount(9); // header + SYN-A01..A08
+  await page.getByLabel("Search company code").fill("no-such-company");
+  await expect(page.getByText("No companies match these filters")).toBeVisible();
+});
+
+test("offline API shows an explicit offline state with retry, never stale or simulated data", async ({ page }) => {
+  // Simulate the Next.js proxy failing to reach the API (plain-text 500, as Next returns).
+  await page.route("**/api/v1/workspace", (r) => r.fulfill({ status: 500, contentType: "text/plain", body: "Internal Server Error" }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "The research service is offline" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Retry connection" })).toBeVisible();
+  await expect(page.getByText("API offline")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Run Research" })).toBeDisabled();
+  await expect(page.getByRole("region", { name: "Company forecasts" })).toHaveCount(0);
+  await page.unroute("**/api/v1/workspace");
+  await page.getByRole("button", { name: "Retry connection" }).click();
+  await expect(page.getByText("API online")).toBeVisible();
+});
+
+test("theme toggle switches and persists across reloads", async ({ page }) => {
+  await page.goto("/portfolio");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("dataset upload rejects a non-zip file before sending it", async ({ page }) => {
+  await page.goto("/data");
+  await expect(page.getByRole("heading", { name: "Dataset & Ingestion" })).toBeVisible();
+  await page.locator('input[type="file"]').setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("not a dataset") });
+  await expect(page.getByText(/is not a \.zip archive/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Upload and import" })).toBeDisabled();
 });

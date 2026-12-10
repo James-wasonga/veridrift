@@ -143,7 +143,7 @@ export function CitationProvider({ children }: { children: React.ReactNode }) {
       {children}
       <Dialog.Root open={!!current} onOpenChange={(o) => !o && setStack([])}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/25" />
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-overlay" />
           <Dialog.Content
             className="fixed right-0 top-0 z-50 flex h-full w-full max-w-[560px] flex-col border-l border-line bg-surface focus:outline-none"
             aria-describedby={undefined}
@@ -179,7 +179,7 @@ export function CiteChips({ ids }: { ids: string[] }) {
           onClick={() => open(id)}
           title={`Open source for ${id}`}
           aria-label={`Open source evidence ${id}`}
-          className="num rounded-sm border border-teal/40 bg-teal-soft px-1 text-[10.5px] leading-[16px] text-teal hover:bg-teal hover:text-white"
+          className="num rounded-sm border border-teal/40 bg-teal-soft px-1 text-[10.5px] leading-[16px] text-teal hover:bg-accent hover:text-on-accent"
         >
           {id.startsWith("CLQ") ? "price" : "src"}·{id.slice(4, 8)}
         </button>
