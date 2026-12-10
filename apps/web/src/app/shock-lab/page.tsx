@@ -236,7 +236,7 @@ export default function ShockLabPage() {
                   const on = form.affected.includes(c);
                   return (
                     <button type="button" key={c} aria-pressed={on} onClick={() => set("affected", on ? form.affected.filter((x) => x !== c) : [...form.affected, c])}
-                      className={`num rounded-sm border px-1.5 py-0.5 text-[11.5px] ${on ? "border-teal bg-teal text-white" : "border-line text-ink-2 hover:bg-subtle"}`}>{c}</button>
+                      className={`num rounded-sm border px-1.5 py-0.5 text-[11.5px] ${on ? "border-accent bg-accent text-on-accent" : "border-line text-ink-2 hover:bg-subtle"}`}>{c}</button>
                   );
                 })}
               </div>

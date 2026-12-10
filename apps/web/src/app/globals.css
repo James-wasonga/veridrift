@@ -1,72 +1,243 @@
 @import "tailwindcss";
 
-/* Veridrift design tokens — editorial research terminal (spec §7) */
+/*
+ * Veridrift design system.
+ * Every colour is a CSS variable switched by <html data-theme="dark|light"> (set before first paint by the
+ * inline script in layout.tsx). Tailwind utilities (bg-surface, text-ink, border-line, ...) resolve to these
+ * variables, so all screens follow the active theme. Default theme: dark navy.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --vd-canvas: #0b1120;
+  --vd-sidebar: #101827;
+  --vd-surface: #111c2e;
+  --vd-surface-2: #111827;
+  --vd-raised: #16243a;
+  --vd-subtle: #17233a;
+  --vd-line: #263247;
+  --vd-line-strong: #34435c;
+  --vd-ink: #f8fafc;
+  --vd-ink-2: #cbd5e1;
+  --vd-muted: #94a3b8; /* secondary text: 6.4:1 on cards */
+  --vd-faint: #64748b; /* tertiary / decorative only */
+  --vd-accent: #14b8a6; /* primary action fill */
+  --vd-accent-hover: #2dd4bf;
+  --vd-on-accent: #042f2e;
+  --vd-teal: #2dd4bf; /* accent text & icons */
+  --vd-teal-soft: rgb(20 184 166 / 0.13);
+  --vd-indigo: #818cf8;
+  --vd-indigo-soft: rgb(129 140 248 / 0.14);
+  --vd-good: #4ade80;
+  --vd-good-soft: rgb(34 197 94 / 0.13);
+  --vd-amber: #fbbf24;
+  --vd-amber-soft: rgb(245 158 11 / 0.14);
+  --vd-risk: #f87171;
+  --vd-risk-soft: rgb(239 68 68 / 0.14);
+  --vd-chart-a: #14b0a0; /* validated pair: dataviz validator, dark surface #111C2E */
+  --vd-chart-b: #818cf8;
+  --vd-chart-grid: #1f2b40;
+  --vd-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --vd-mark: rgb(245 158 11 / 0.22);
+  --vd-overlay: rgb(2 6 23 / 0.66);
+  --vd-skeleton-a: #16233a;
+  --vd-skeleton-b: #1d2c46;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --vd-canvas: #f3f5f9;
+  --vd-sidebar: #101827; /* the navy sidebar is part of the brand in both themes */
+  --vd-surface: #ffffff;
+  --vd-surface-2: #f8fafc;
+  --vd-raised: #ffffff;
+  --vd-subtle: #eef2f7;
+  --vd-line: #e2e8f0;
+  --vd-line-strong: #cbd5e1;
+  --vd-ink: #0b1324;
+  --vd-ink-2: #334155;
+  --vd-muted: #5b6b82; /* 5.4:1 on white */
+  --vd-faint: #94a3b8;
+  --vd-accent: #0f766e;
+  --vd-accent-hover: #115e59;
+  --vd-on-accent: #ffffff;
+  --vd-teal: #0f766e;
+  --vd-teal-soft: #e6f6f3;
+  --vd-indigo: #4f46e5;
+  --vd-indigo-soft: #eef0fe;
+  --vd-good: #15803d;
+  --vd-good-soft: #e7f7ec;
+  --vd-amber: #a15c07;
+  --vd-amber-soft: #fdf3dc;
+  --vd-risk: #b91c1c;
+  --vd-risk-soft: #fdeaea;
+  --vd-chart-a: #0d9488; /* validated pair: dataviz validator, light surface #FFFFFF */
+  --vd-chart-b: #4f46e5;
+  --vd-chart-grid: #e8edf3;
+  --vd-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 6px 20px -12px rgb(15 23 42 / 0.18);
+  --vd-mark: #fdecc8;
+  --vd-overlay: rgb(15 23 42 / 0.4);
+  --vd-skeleton-a: #eef2f7;
+  --vd-skeleton-b: #f6f8fb;
+}
+
 @theme inline {
-  --color-canvas: #f7f7f3;
-  --color-surface: #ffffff;
-  --color-ink: #172b2b;
-  --color-ink-2: #3d5050;
-  --color-muted: #5f6f6c;
-  --color-line: #dde3de;
-  --color-line-strong: #c5cec8;
-  --color-teal: #176b63;
-  --color-teal-soft: #e3efec;
-  --color-amber: #a36a20;
-  --color-amber-soft: #f5ecdd;
-  --color-risk: #a33e3e;
-  --color-risk-soft: #f5e4e2;
-  --color-subtle: #eef1ec;
+  --color-canvas: var(--vd-canvas);
+  --color-sidebar: var(--vd-sidebar);
+  --color-surface: var(--vd-surface);
+  --color-surface-2: var(--vd-surface-2);
+  --color-raised: var(--vd-raised);
+  --color-subtle: var(--vd-subtle);
+  --color-line: var(--vd-line);
+  --color-line-strong: var(--vd-line-strong);
+  --color-ink: var(--vd-ink);
+  --color-ink-2: var(--vd-ink-2);
+  --color-muted: var(--vd-muted);
+  --color-faint: var(--vd-faint);
+  --color-accent: var(--vd-accent);
+  --color-accent-hover: var(--vd-accent-hover);
+  --color-on-accent: var(--vd-on-accent);
+  --color-teal: var(--vd-teal);
+  --color-teal-soft: var(--vd-teal-soft);
+  --color-indigo: var(--vd-indigo);
+  --color-indigo-soft: var(--vd-indigo-soft);
+  --color-good: var(--vd-good);
+  --color-good-soft: var(--vd-good-soft);
+  --color-amber: var(--vd-amber);
+  --color-amber-soft: var(--vd-amber-soft);
+  --color-risk: var(--vd-risk);
+  --color-risk-soft: var(--vd-risk-soft);
+  --color-chart-a: var(--vd-chart-a);
+  --color-chart-b: var(--vd-chart-b);
+  --color-overlay: var(--vd-overlay);
+  /* Sidebar ink is fixed: the sidebar is navy in both themes */
+  --color-side-ink: #e2e8f0;
+  --color-side-muted: #94a3b8;
+  --color-side-faint: #64748b;
+  --color-side-line: #1e293b;
+  --color-side-hover: #172033;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: var(--vd-shadow);
 }
 
-html, body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+html,
+body {
+  background: var(--vd-canvas);
+  color: var(--vd-ink);
   font-family: var(--font-sans);
+  font-size: 14px;
 }
 
-.num, td.num, th.num {
+/* Numbers, probabilities, timestamps and hashes use the monospace face with tabular figures. */
+.num,
+td.num {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid var(--vd-teal);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
-::selection { background: #cfe3de; }
+::selection {
+  background: var(--vd-teal-soft);
+}
 
 mark.evidence {
-  background: #f3e2bf;
+  background: var(--vd-mark);
   color: inherit;
-  border-bottom: 2px solid var(--color-amber);
+  border-bottom: 2px solid var(--vd-amber);
   padding: 0 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #eceee8 0%, #f4f5f1 50%, #eceee8 100%);
+  background: linear-gradient(90deg, var(--vd-skeleton-a) 0%, var(--vd-skeleton-b) 50%, var(--vd-skeleton-a) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
-  border-radius: 4px;
+  border-radius: 6px;
 }
-@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
 
-/* Compact data tables */
-table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.data th { text-align: left; font-weight: 500; color: var(--color-muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--color-line); white-space: nowrap; background: var(--color-surface); }
-table.data td { padding: 8px 10px; border-bottom: 1px solid var(--color-line); vertical-align: top; }
-table.data tr:last-child td { border-bottom: none; }
-table.data th.num, table.data td.num { text-align: right; }
-table.data tbody tr:hover { background: #fafbf8; }
+/* Data tables */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.data th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--vd-muted);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vd-line);
+  white-space: nowrap;
+  background: var(--vd-surface-2);
+}
+table.data td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vd-line);
+  vertical-align: middle;
+}
+table.data tr:last-child td {
+  border-bottom: none;
+}
+table.data th.num,
+table.data td.num {
+  text-align: right;
+}
+table.data tbody tr {
+  transition: background-color 120ms ease;
+}
+table.data tbody tr:hover {
+  background: var(--vd-subtle);
+}
+
+/* Thin scrollbars that follow the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vd-line-strong) transparent;
+}
+
+/* Sidebar collapse state is persisted on <html data-sidebar="collapsed"> before first paint. */
+@media (min-width: 1024px) {
+  html[data-sidebar="collapsed"] .vd-sidebar {
+    width: 72px;
+  }
+  html[data-sidebar="collapsed"] .vd-sidebar .vd-expanded-only {
+    display: none;
+  }
+  html:not([data-sidebar="collapsed"]) .vd-sidebar .vd-collapsed-only {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .vd-sidebar .vd-collapsed-only {
+    display: none;
+  }
+}

@@ -141,7 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {open && (
         <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button className="absolute inset-0 bg-ink/30" aria-label="Close navigation" onClick={() => setOpen(false)} />
+          <button className="absolute inset-0 bg-overlay" aria-label="Close navigation" onClick={() => setOpen(false)} />
           <div className="absolute left-0 top-0 h-full w-[260px] overflow-y-auto border-r border-line bg-surface px-2 py-4">
             <div className="mb-4 flex items-center justify-between px-3">
               <span className="text-[15px] font-semibold">Veridrift</span>

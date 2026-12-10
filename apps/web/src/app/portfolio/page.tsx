@@ -1,6 +1,6 @@
 "use client";
 
-import { IndexedLines, SERIES_A } from "@/components/charts";
+import { IndexedLines } from "@/components/charts";
 import { Badge, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, Section, Stat, StatRow, TableScroll } from "@/components/ui";
 import { useApi } from "@/lib/hooks";
 import { num, pct, signedPct } from "@/lib/format";
@@ -96,7 +96,7 @@ export default function PortfolioPage() {
                     {sectors.map(([s, w]) => (
                       <li key={s} className="text-[12.5px]">
                         <div className="flex justify-between"><span className="text-ink-2">{s}</span><span className="num">{pct(w)} <span className="text-muted">/ cap {pct(s === "UNKNOWN" ? p.constraints.unknown_sector_max : p.constraints.max_sector, 0)}</span></span></div>
-                        <div className="mt-0.5 h-1.5 rounded-full bg-subtle"><div className="h-1.5 rounded-full" style={{ width: `${Math.min(100, (w / p.constraints.max_sector) * 100)}%`, background: SERIES_A }} /></div>
+                        <div className="mt-0.5 h-1.5 rounded-full bg-subtle"><div className="h-1.5 rounded-full bg-chart-a" style={{ width: `${Math.min(100, (w / p.constraints.max_sector) * 100)}%` }} /></div>
                       </li>
                     ))}
                   </ul>
