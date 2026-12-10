@@ -19,11 +19,11 @@ Last updated: 2026-12-10
 | 2 | Code changes for hosting (PORT, volume ownership, proxy headers, access key UI) | done, pushed (`77280f8`, `9a3d0cd`) |
 | 3 | Railway and Vercel CLI login | done |
 | 4 | Railway project, service, volume, variables, domain | done: healthy at https://veridrift-api-production.up.railway.app/api/v1/health |
-| 5 | Vercel project, root dir, `API_ORIGIN`, domain | project created and Git-connected (`main`, root `apps/web`); first build is triggered by the next push |
-| 6 | CORS + seeding the synthetic fixture + first research run | fixture imported (8 s), baseline run `run-81b4c2260f0b` completed (48 s); CORS pending the Vercel domain |
-| 7 | GitHub-triggered deploy verified on both platforms | pending |
-| 8 | LLM council (Anthropic key) | pending: needs the user's key and approval of the cost |
-| 9 | Docs (README, docs/DEPLOYMENT.md, BUILD_STATUS.md) + compliance checks | pending |
+| 5 | Vercel project, root dir, `API_ORIGIN`, domain | done: https://veridrift-gilt.vercel.app (note: `veridrift.vercel.app` is someone else's project) |
+| 6 | CORS + seeding the synthetic fixture + first research run | done: fixture imported (8 s), baseline runs completed, CORS = Vercel domain only |
+| 7 | GitHub-triggered deploy verified on both platforms | done: `eb70841` and `6895eed` deployed by both platforms from the push (Vercel source=git) |
+| 8 | LLM council (Anthropic key) | **pending the user**: key + cost approval (the deterministic council is live and labelled) |
+| 9 | Docs (README, docs/DEPLOYMENT.md, BUILD_STATUS.md) + compliance checks | done (see the commits below) |
 
 ## Decisions (non-sensitive)
 
@@ -49,7 +49,13 @@ Last updated: 2026-12-10
 - 2026-12-10: backend ruff clean, pytest 103 passed; web eslint clean, tsc clean.
 - 2026-12-10: Railway build from `a7292f4` succeeded. Migrations ran on the volume. Health 200 (production, auth required, signing configured). No key -> 401; bad key on admin route -> 403; `/auth/session` anonymous -> public.
 - 2026-12-10: fixture import counts match a fresh local import exactly (24 companies, 15,500 price rows, 971 docs, 3,432 passages, 2,699 claims).
-- Docker image not built locally, because Docker Desktop is not running. The first Railway build is the container test.
+- Docker image not built locally, because Docker Desktop is not running. The first Railway build was the container test, and it passed.
+- 2026-12-10: `eb70841` was pushed. Railway SUCCESS and Vercel READY (source=git) for that commit, triggered by GitHub. The log shows `starting as uid=10001 (veridrift)`. All 12 web routes and the `/api/v1/*` proxy return 200 via Vercel. The dataset and run survived the redeploy.
+- 2026-12-10: Vercel's external rewrite hides the visitor IP (the API sees Vercel egress IPs), so anonymous requests could exhaust the judges' mutation allowance. Fixed in `6895eed`: the key is checked first, and denied attempts use a separate bucket. 104 tests passed.
+- 2026-12-10: `6895eed` was deployed by both platforms from the push. The data survived a second redeploy. CORS allows only the Vercel origin.
+- 2026-12-10: Playwright against production, with the admin key from env: **12/12 passed** (research run, citations, council, poisoned/signed shock, exports + ledger + tamper demo, all screens + Hindi, filters, offline state, theme, upload validation, mobile).
+- 2026-12-10: API checks via Vercel. Judge -> import 403, judge -> sign 403, anonymous shock 401. Judge role probe OK. Re-import `created:false`. Unverified allegation -> pending_verification. Hypothetical -> labelled.
+- 2026-12-10: a 6 MB upload through Vercel reached the API (415 bad_zip). The bundle scan found no tokens, signing key, backend URL or localhost. `.env`, the handbook PDF and `.git` all return 404 on both hosts.
 
 ## Railway resources (IDs are not secret)
 
@@ -70,7 +76,12 @@ Last updated: 2026-12-10
 ## Commits
 
 - Before deployment work: `7db89a7` (main)
+- `77280f8` build(api): Railway-ready image (PORT, volume ownership, proxy headers)
+- `9a3d0cd` feat: access key entry for judges and admins
+- `a7292f4` docs: status log
+- `eb70841` build(api): log runtime uid (first GitHub-triggered deploy on both platforms)
+- `6895eed` fix(security): key checked before rate limit (second GitHub-triggered deploy)
 
 ## Next action
 
-Push to main, then confirm that Railway and Vercel both start GitHub-triggered deployments for that commit. Then set CORS_ORIGINS to the Vercel domain and run the online end-to-end checks.
+Optional, the user's decision: add `ANTHROPIC_API_KEY` in Railway → veridrift-api → Variables (the user does this, not the assistant). Then run a controlled single-company LLM council test (about $0.30), verify the five roles ran on the model, and decide whether to run the full 24 companies (estimated at a few dollars; see DEPLOYMENT.md → Costs).

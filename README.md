@@ -18,6 +18,23 @@ Judges can add any feed item in the Shock Lab and rerun the analysis live, witho
 
 > **Dataset status.** The official organiser dataset was not available when this build was made. Every result in this README and in `outputs/synthetic_fixture/` comes from a **clearly labelled synthetic fixture** (fictional `SYN-*` companies). That fixture tests the pipeline and is **not official market analysis**. Place the organiser data in `data/raw/` and import it to produce official artifacts in `outputs/official/`.
 
+## Live deployment
+
+| | |
+|---|---|
+| **Web app** | **https://veridrift-gilt.vercel.app** (Vercel) |
+| API | https://veridrift-api-production.up.railway.app (Railway) |
+| Health | https://veridrift-api-production.up.railway.app/api/v1/health |
+| API reference | https://veridrift-api-production.up.railway.app/docs |
+
+- **Open to read**: anyone can browse every page, the research results, citations, the firewall, the portfolio and the ledger.
+- **Interactive judging**: click **Access key** in the top bar and paste the judge key provided with the submission. It unlocks *Run Research*, the Shock Lab and firewall screening. Keys stay in the browser tab only and are never part of the site's code.
+- **Data**: the deployed instance runs on the labelled **synthetic fixture** (fictional `SYN-*` companies). It is not official market data.
+- **Research council**: it runs as the labelled deterministic baseline unless an Anthropic API key is configured on the server. The top bar always shows which mode is active.
+- **Persistence and updates**: SQLite (WAL + FTS5) lives on a Railway persistent volume. Every push to `main` redeploys both services automatically from GitHub.
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the architecture, configuration, credential rotation, rollback and costs.
+
 ---
 
 ## Chosen Challenge Vertical and Target Persona
@@ -298,11 +315,11 @@ Every decision is appended to the ledger. See `docs/DEMO_SCRIPT.md` for a timed 
 
 All settings are environment variables; see `.env.example`.
 
-- **Mutations**: set `REQUIRE_AUTH=true` with `ADMIN_TOKEN` and `JUDGE_TOKEN` for any public deployment. Mutations need the `X-Veridrift-Key` header and are rate-limited.
+- **Mutations**: set `REQUIRE_AUTH=true` with `ADMIN_TOKEN` and `JUDGE_TOKEN` for any public deployment. Mutations need the `X-Veridrift-Key` header, which the UI's **Access key** dialog supplies from the tab's session storage. They are rate-limited, and the key is checked first, so rejected attempts are throttled separately and cannot exhaust an authorised judge's allowance.
 - **Shock Lab signing**: set `SCENARIO_SIGNING_KEY` in production. Without it, local and test environments use a **published, insecure** dev key, and the UI says so.
 - **LLM**: `LLM_PROVIDER=anthropic|openai_compat|none`, `LLM_MODEL`, `LLM_EFFORT`. Model calls have bounded timeouts and concurrency, and their outputs are validated outside the model.
 - **Uploads**: zip-slip, type and size checks. HTML is sanitised and never rendered as HTML.
-- **Deployment**: `docker-compose.yml` with `apps/api/Dockerfile` (non-root, health check) and `apps/web/Dockerfile`. Official data is mounted read-only and never baked into images. The web app suits Vercel (set `API_ORIGIN` at build time); the API and its database suit any persistent container host (e.g. Railway) with a volume. **Not deployed yet: deployment waits for the owner's approval.**
+- **Deployment**: `docker-compose.yml` with `apps/api/Dockerfile` (non-root, health check) and `apps/web/Dockerfile`. Official data is mounted read-only and never baked into images. **Production**: the web app runs on Vercel (`API_ORIGIN` set at build time) and the API runs on Railway with SQLite on a persistent volume. The container drops root privileges after taking ownership of the volume. Both platforms deploy automatically from `main`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
 

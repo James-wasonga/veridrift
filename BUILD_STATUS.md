@@ -1,11 +1,11 @@
 # Veridrift — BUILD_STATUS
 
-_Last updated: 2026-12-09 (session 1)_
+_Last updated: 2026-12-10 (production deployment)_
 
 ## Current state
 - **Current branch:** main (all nine phases merged)
 - **Last successful commit:** 49c3085 (merge feat/08-product-experience)
-- **Phase:** 9 complete — release
+- **Phase:** 9 complete (release). 10 merged (UI/UX modernization, PR #11). 11: production deployment on Railway + Vercel, live
 
 ## Environment inspection (actual)
 | Item | Finding |
@@ -23,7 +23,7 @@ _Last updated: 2026-12-09 (session 1)_
 1. Official frozen dataset not present → ingestion is schema-adaptive; all results produced so far use the **clearly labelled synthetic fixture** (`namespace=synthetic`). No synthetic number is official.
 2. No LLM API key → agent council runs real provider code when a key is configured; otherwise a **labelled deterministic baseline** is produced and the run is marked `agents_mode=deterministic_baseline` (never presented as LLM multi-agent completion).
 3. Evaluator output schema unknown → exports follow spec §9; adapter point in `apps/api/services/export.py`.
-4. Deployment, GitHub push and hackathon submission require user authorisation — **not performed** (owner will publish manually).
+4. ~~Deployment~~: **done** with the owner's authorisation on 2026-12-10, at https://veridrift-gilt.vercel.app (see `docs/DEPLOYMENT.md`). The hackathon submission itself remains with the owner.
 
 ## Implementation plan (branches, in order)
 | # | Branch | Deliverable / gate | Status |
@@ -37,6 +37,8 @@ _Last updated: 2026-12-09 (session 1)_
 | 7 | feat/07-shock-ledger | Shock Lab (live judge input), scenario branch, comparisons, hash-chain ledger | **done** (23fc72f, merge 8713d29) |
 | 8 | feat/08-product-experience | All screens, citation drawer, beginner mode + Hindi, accessibility, browser tests | **done** (f7f47ef, merge 49c3085) |
 | 9 | feat/09-release | Integration, outputs/, README, demo script, deployment config, build + smoke | **done** (9d1378c + status commit, merged with --no-ff) |
+| 10 | feat/10-ui-ux-modernization | Modernized interface, guided beginner mode, responsive + accessibility | **done** (merged as PR #11, 7db89a7) |
+| 11 | main (deployment) | Railway API + volume, Vercel web, GitHub continuous deployment, judge access keys, online verification | **done** (commits listed in `docs/DEPLOYMENT_STATUS.md`) |
 
 ## Completed features
 ### Phase 1 — foundation (feat/01-foundation, 7112745 → merge b86ad40)
@@ -106,5 +108,9 @@ _Last updated: 2026-12-09 (session 1)_
 | 9 | final `eslint src e2e playwright.config.ts scripts`, `tsc --noEmit` | clean |
 | 4 | live: uvicorn + `POST /api/v1/runs` + poll | completed, 24 companies, 593 verified bundle claims |
 
+| 11 | production `pytest` (local, before push) | **104 passed** (adds the rate-limit isolation test) |
+| 11 | `npx playwright test` against https://veridrift-gilt.vercel.app (admin key via env) | **12 passed** (desktop + mobile) |
+| 11 | online API checks (auth roles, shock paths, idempotent import, CORS, bundle secret scan) | all as expected; see `docs/DEPLOYMENT_STATUS.md` |
+
 ## Next action
-Owner: import the official dataset when released (`scripts/ingest.py --source official`, then `scripts/build_outputs.py --source official`), set production secrets, then publish/deploy/submit manually. No further build phases pending.
+Owner (optional): set `ANTHROPIC_API_KEY` on Railway to enable the LLM council (cost estimate in `docs/DEPLOYMENT.md`). When the official dataset is released, upload it with the admin key directly to the Railway API (`docs/DEPLOYMENT.md` → Updating the dataset).
