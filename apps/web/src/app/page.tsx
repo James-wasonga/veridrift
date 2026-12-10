@@ -96,7 +96,7 @@ export default function OverviewPage() {
         actions={<RunResearchButton state={runState} />}
       />
 
-      <RunStatusPanel state={runState} />
+      <RunStatusPanel state={runState} quietBlocked={connection !== "online" || !ws?.dataset} />
 
       {connection === "connecting" ? (
         <DashboardSkeleton />
@@ -460,12 +460,12 @@ function SignalsTable({
   return (
     <Section title="Company Research Signals" icon={Search} aside={fc.data ? `${rows.length} of ${items.length} shown · as of ${fc.data.as_of}` : undefined}>
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3">
-        <div className="relative">
+        <div className="relative w-full sm:w-auto">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden="true" />
           <label className="sr-only" htmlFor="sig-q">
             Search company code
           </label>
-          <input id="sig-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search company code" className={clsx(inputClass, "w-52 pl-8")} />
+          <input id="sig-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search company code" className={clsx(inputClass, "w-full pl-8 sm:w-52")} />
         </div>
         <label className="sr-only" htmlFor="sig-sector">
           Sector
@@ -507,6 +507,42 @@ function SignalsTable({
           Clear the search or choose a different sector, direction or signal state.
         </EmptyState>
       ) : (
+        <>
+        {/* Small screens: stacked cards (same rows, same order). */}
+        <ul className="divide-y divide-line md:hidden" aria-label="Company forecasts (compact)">
+          {rows.map((r) => {
+            const fl = flags[r.company_code];
+            return (
+              <li key={r.id}>
+                <Link href={`/companies/${r.company_code}`} className="block px-4 py-3 hover:bg-subtle">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="num font-semibold text-teal">{r.company_code}</span>
+                    {r.status === "excluded" ? (
+                      <Badge tone="muted">excluded</Badge>
+                    ) : (
+                      <Badge tone={r.direction === "outperform" ? "good" : "neutral"}>{r.direction === "outperform" ? "↑ outperform" : "↓ underperform"}</Badge>
+                    )}
+                  </div>
+                  <div className="mt-0.5 text-[12px] text-muted">
+                    {r.sector === "UNKNOWN" ? "no sector data" : r.sector} · {r.evidence_ids.length} cited · as of <span className="num">{r.as_of}</span>
+                  </div>
+                  {r.status === "committed" && (
+                    <div className="mt-2">
+                      <ProbabilityBar value={r.probability} low={r.ci_low} high={r.ci_high} />
+                    </div>
+                  )}
+                  {(fl?.quarantined || fl?.suspicious) && (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {fl.quarantined ? <Badge tone="risk">{fl.quarantined} quarantined</Badge> : null}
+                      {fl.suspicious ? <Badge tone="warn">{fl.suspicious} suspicious</Badge> : null}
+                    </div>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="hidden md:block">
         <TableScroll label="Company forecasts">
           <table className="data">
             <thead>
@@ -536,7 +572,7 @@ function SignalsTable({
                     </td>
                     <td className="text-ink-2">{r.sector === "UNKNOWN" ? <Badge tone="muted">no sector data</Badge> : r.sector}</td>
                     <td>{r.status === "committed" ? <ProbabilityBar value={r.probability} low={r.ci_low} high={r.ci_high} /> : <span className="text-faint">—</span>}</td>
-                    <td className="num text-muted">{r.ci_low !== null ? `${pct(r.ci_low)}–${pct(r.ci_high)}` : "—"}</td>
+                    <td className="num whitespace-nowrap text-muted">{r.ci_low !== null ? `${pct(r.ci_low)}–${pct(r.ci_high)}` : "—"}</td>
                     <td>
                       {r.status === "excluded" ? (
                         <Badge tone="muted" title={r.exclusion_reason ?? ""}>
@@ -574,6 +610,8 @@ function SignalsTable({
             </tbody>
           </table>
         </TableScroll>
+        </div>
+        </>
       )}
     </Section>
   );
@@ -716,7 +754,7 @@ function OfflinePanel({ onRetry }: { onRetry: () => void }) {
             <div className="mb-2 flex items-center gap-2 text-[12.5px] font-medium text-ink-2">
               <Terminal className="size-4" aria-hidden="true" /> Windows PowerShell, from the repository root
             </div>
-            <pre className="num overflow-x-auto text-[12.5px] leading-relaxed text-ink">
+            <pre className="num whitespace-pre-wrap break-all text-[12.5px] leading-relaxed text-ink">
               {`powershell -ExecutionPolicy Bypass -File scripts\\start-local.ps1\n# or only the API:\ncd apps\\api; .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --port 8000 --timeout-keep-alive 75`}
             </pre>
           </div>
@@ -775,7 +813,7 @@ function Onboarding({ hasDataset, claims, runState, onImported }: { hasDataset: 
           source claim is re-checked against its exact passage.
         </>
       ) : (
-        "Runs automatically during import: the Signal Firewall screens every document, and every claim is verified against its exact source passage."
+        "Runs automatically during import: the Signal Firewall screens every document, and each claim drawn from a source is re-checked against its exact passage."
       ),
     },
     {

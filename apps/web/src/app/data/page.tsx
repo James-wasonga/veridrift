@@ -289,7 +289,7 @@ export default function DataPage() {
                       </td>
                       <td className="num">{f.rows.toLocaleString()}</td>
                       <td className="num">{f.accepted.toLocaleString()}</td>
-                      <td className="text-[12px] text-muted">
+                      <td className="min-w-[280px] text-[12px] text-muted">
                         {Object.entries(f.mapping)
                           .map(([k, v]) => `${k}←${v}`)
                           .join(", ") || f.notes.join("; ")}

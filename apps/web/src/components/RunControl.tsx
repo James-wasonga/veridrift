@@ -5,7 +5,6 @@ import Link from "next/link";
 import { CircleCheck, CircleX, LoaderCircle, Play } from "lucide-react";
 import clsx from "clsx";
 import { api, ApiError } from "@/lib/api";
-import { timeAgo } from "@/lib/format";
 import { useWorkspace } from "./WorkspaceProvider";
 import { Button, ErrorNotice, ProgressBar } from "./ui";
 
@@ -70,7 +69,8 @@ export function RunResearchButton({ state, size = "lg" }: { state: ReturnType<ty
 }
 
 /** Live stage-by-stage progress, completion and failure feedback for the latest run. */
-export function RunStatusPanel({ state }: { state: ReturnType<typeof useResearchRun> }) {
+/** `quietBlocked`: the page already explains why research cannot start (offline panel, onboarding), so the reason stays screen-reader only. */
+export function RunStatusPanel({ state, quietBlocked = false }: { state: ReturnType<typeof useResearchRun>; quietBlocked?: boolean }) {
   const { run, active, err, justFinished, dismiss, blocked } = state;
   if (err) return <ErrorNotice error={err} />;
   if (active && run) {
@@ -130,7 +130,7 @@ export function RunStatusPanel({ state }: { state: ReturnType<typeof useResearch
     );
   if (blocked && !active)
     return (
-      <p id="run-research-hint" className="text-[12.5px] text-muted">
+      <p id="run-research-hint" className={quietBlocked ? "sr-only" : "text-[12.5px] text-muted"}>
         {blocked}
         {blocked.startsWith("Import") && (
           <>
@@ -143,28 +143,4 @@ export function RunStatusPanel({ state }: { state: ReturnType<typeof useResearch
       </p>
     );
   return null;
-}
-
-/** Compact run summary used on secondary screens. */
-export function RunControl({ compact = false }: { compact?: boolean }) {
-  const state = useResearchRun();
-  const run = state.run;
-  return (
-    <div className={compact ? "space-y-3" : "space-y-3 rounded-lg border border-line bg-surface p-4 shadow-card"}>
-      <div className="flex flex-wrap items-center gap-3">
-        <RunResearchButton state={state} size="md" />
-        <span className="text-[12.5px] text-muted">
-          {run ? (
-            <>
-              Latest <span className="num text-ink-2">{run.id}</span> · {run.status} · as of <span className="num">{run.as_of}</span>
-              {run.finished_at ? ` · ${timeAgo(run.finished_at)}` : ""}
-            </>
-          ) : (
-            "No research run yet."
-          )}
-        </span>
-      </div>
-      <RunStatusPanel state={state} />
-    </div>
-  );
 }
