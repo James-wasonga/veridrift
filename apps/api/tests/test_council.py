@@ -199,3 +199,26 @@ def test_auth_required_for_mutations(client, fixture_dataset, monkeypatch):
     finally:
         monkeypatch.setenv("REQUIRE_AUTH", "false")
         get_settings.cache_clear()
+
+
+def test_rejected_requests_cannot_exhaust_the_judge_allowance(client, fixture_dataset, monkeypatch):
+    """Behind a shared proxy address, unauthenticated traffic must not lock authorised judges out."""
+    from app.config import get_settings
+    from app.security import rate_limiter
+
+    monkeypatch.setenv("REQUIRE_AUTH", "true")
+    monkeypatch.setenv("JUDGE_TOKEN", "judge-secret")
+    monkeypatch.setenv("ADMIN_TOKEN", "admin-secret")
+    monkeypatch.setenv("MUTATION_RATE_LIMIT_PER_MINUTE", "3")
+    get_settings.cache_clear()
+    rate_limiter._hits.clear()
+    try:
+        codes = [client.post("/api/v1/firewall/screen", json={"text": "x"}).status_code for _ in range(5)]
+        assert codes[:3] == [401, 401, 401] and codes[3:] == [429, 429]  # rejected attempts are throttled
+        ok = client.post("/api/v1/firewall/screen", json={"text": "Quarterly revenue rose 4%."}, headers={"X-Veridrift-Key": "judge-secret"})
+        assert ok.status_code not in (401, 429)  # the judge still has a full allowance
+    finally:
+        monkeypatch.setenv("REQUIRE_AUTH", "false")
+        monkeypatch.delenv("MUTATION_RATE_LIMIT_PER_MINUTE", raising=False)
+        get_settings.cache_clear()
+        rate_limiter._hits.clear()

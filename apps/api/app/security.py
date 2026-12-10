@@ -44,44 +44,61 @@ def _client_key(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-def require_judge(request: Request, x_veridrift_key: str | None = Header(default=None)) -> str:
+def _role_for(key: str | None) -> str | None:
     s = get_settings()
-    rate_limiter.check(f"mut:{_client_key(request)}", s.mutation_rate_limit_per_minute)
-    if not s.require_auth:
-        return "local"
-    if _matches(x_veridrift_key, s.admin_token):
+    if _matches(key, s.admin_token):
         return "admin"
-    if _matches(x_veridrift_key, s.judge_token):
+    if _matches(key, s.judge_token):
         return "judge"
-    raise HTTPException(status_code=401, detail={"code": "unauthorized", "message": "A valid judge or admin key is required."})
+    return None
+
+
+def require_judge(request: Request, x_veridrift_key: str | None = Header(default=None)) -> str:
+    """Judge or admin. The key is checked before the rate limit, and rejected attempts use a separate bucket.
+
+    Behind the Vercel proxy, many visitors share one client address, so anonymous or invalid requests must
+    not be able to use up the allowance of authorised judges.
+    """
+    s = get_settings()
+    ip = _client_key(request)
+    if not s.require_auth:
+        rate_limiter.check(f"mut:{ip}", s.mutation_rate_limit_per_minute)
+        return "local"
+    role = _role_for(x_veridrift_key)
+    if role is None:
+        rate_limiter.check(f"denied:{ip}", s.mutation_rate_limit_per_minute)
+        raise HTTPException(status_code=401, detail={"code": "unauthorized", "message": "A valid judge or admin key is required."})
+    rate_limiter.check(f"mut:{role}:{ip}", s.mutation_rate_limit_per_minute)
+    return role
 
 
 def require_admin(request: Request, x_veridrift_key: str | None = Header(default=None)) -> str:
     s = get_settings()
-    rate_limiter.check(f"admin:{_client_key(request)}", s.mutation_rate_limit_per_minute)
+    ip = _client_key(request)
     if not s.require_auth:
+        rate_limiter.check(f"admin:{ip}", s.mutation_rate_limit_per_minute)
         return "local"
-    if _matches(x_veridrift_key, s.admin_token):
-        return "admin"
-    raise HTTPException(status_code=403, detail={"code": "forbidden", "message": "Admin key required for this operation."})
+    if _role_for(x_veridrift_key) != "admin":
+        rate_limiter.check(f"denied:{ip}", s.mutation_rate_limit_per_minute)
+        raise HTTPException(status_code=403, detail={"code": "forbidden", "message": "Admin key required for this operation."})
+    rate_limiter.check(f"admin:{ip}", s.mutation_rate_limit_per_minute)
+    return "admin"
 
 
 def resolve_role(request: Request, x_veridrift_key: str | None = Header(default=None)) -> str:
     """Role for the presented key without requiring one: admin | judge | public (auth on) or local (auth off).
 
-    Lets the web UI confirm an access key before using it. Attempts that present a key are rate limited
-    like mutations so the endpoint cannot be used to guess tokens quickly.
+    Lets the web UI confirm an access key before using it. Rejected keys count against the per-address
+    'denied' bucket, so the endpoint cannot be used to guess tokens quickly.
     """
     s = get_settings()
     if not s.require_auth:
         return "local"
-    if x_veridrift_key:
-        rate_limiter.check(f"role:{_client_key(request)}", s.mutation_rate_limit_per_minute)
-    if _matches(x_veridrift_key, s.admin_token):
-        return "admin"
-    if _matches(x_veridrift_key, s.judge_token):
-        return "judge"
-    return "invalid" if x_veridrift_key else "public"
+    role = _role_for(x_veridrift_key)
+    if x_veridrift_key and role is None:
+        rate_limiter.check(f"denied:{_client_key(request)}", s.mutation_rate_limit_per_minute)
+        return "invalid"
+    return role or "public"
 
 
 JudgeDep = Depends(require_judge)

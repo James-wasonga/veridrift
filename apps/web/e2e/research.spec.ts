@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Against a deployment with REQUIRE_AUTH=true, set E2E_ACCESS_KEY (an admin key: the organiser-signing test
+// needs it) in the environment of the test run. It is placed in the tab's sessionStorage exactly as the
+// Access key dialog would, and is never written to the repository or the frontend bundle.
+test.beforeEach(async ({ page }) => {
+  const key = process.env.E2E_ACCESS_KEY;
+  if (key) await page.addInitScript((k) => window.sessionStorage.setItem("veridrift.accessKey", k), key);
+});
+
 async function waitForIdleRun(page: Page) {
   // Wait until no run is queued/running (the workspace is polled by the UI too).
   await expect
