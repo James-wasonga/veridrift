@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { CircleCheck, FileText, FlaskConical, History, LoaderCircle, Send, Zap } from "lucide-react";
 import { CiteChips } from "@/components/Citations";
-import { Badge, Button, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, ProgressBar, Section, TableScroll, statusTone } from "@/components/ui";
+import { Badge, Button, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, ProgressBar, Section, TableScroll, inputClass, statusTone } from "@/components/ui";
 import { useWorkspace } from "@/components/WorkspaceProvider";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
@@ -36,7 +38,7 @@ const EXAMPLES: { label: string; form: Partial<Form> }[] = [
 ];
 
 const TERMINAL = new Set(["completed", "rejected", "pending_verification", "failed"]);
-const input = "rounded-md border border-line-strong bg-surface px-2 py-1.5 text-[13px]";
+const input = `${inputClass.replace("h-9", "min-h-9")} py-1.5`;
 
 function buildEvent(f: Form) {
   if (!f.eventType) return null;
@@ -114,7 +116,7 @@ function ComparisonView({ c }: { c: ShockComparison }) {
             </TableScroll>
           )}
         </Section>
-        <Section title="Rationale and evidence">
+        <Section title="Rationale and evidence" icon={FileText}>
           <div className="space-y-2 p-4 text-[13px] text-ink-2">
             <ul className="list-disc space-y-1 pl-5">{c.rationale.map((r, i) => <li key={i}>{r}</li>)}</ul>
             {c.changed_evidence.length > 0 && (
@@ -128,6 +130,31 @@ function ComparisonView({ c }: { c: ShockComparison }) {
         </Section>
       </div>
     </div>
+  );
+}
+
+/** Scenario pipeline stages, exactly as registered in apps/api/services/pipeline_stages.py (SCENARIO_HOOKS). */
+const SHOCK_STAGES: { key: string; label: string }[] = [
+  { key: "firewall screening", label: "Firewall screening" },
+  { key: "scenario forecast", label: "Scenario forecast" },
+  { key: "scenario evidence bundles", label: "Evidence bundles" },
+  { key: "affected-company council", label: "Affected-company council" },
+  { key: "scenario portfolio", label: "Scenario portfolio" },
+  { key: "comparison", label: "Comparison" },
+  { key: "commitment ledger", label: "Commitment ledger" },
+];
+
+function ShockStages({ stage }: { stage: string | null | undefined }) {
+  const idx = stage === "completed" ? SHOCK_STAGES.length : SHOCK_STAGES.findIndex((s) => s.key === stage);
+  return (
+    <ol className="grid grid-cols-1 gap-1.5 text-[12.5px] sm:grid-cols-2">
+      {SHOCK_STAGES.map((s, i) => (
+        <li key={s.key} className={clsx("flex items-center gap-1.5", i < idx ? "text-good" : i === idx ? "font-medium text-teal" : "text-faint")}>
+          {i < idx ? <CircleCheck className="size-3.5" aria-hidden="true" /> : i === idx ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <span className="size-3.5 rounded-full border border-current" aria-hidden="true" />}
+          {s.label}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -186,7 +213,8 @@ export default function ShockLabPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Counterfactual shock lab"
+        eyebrow="Defence · counterfactuals"
+        title="Shock Lab"
         description="Insert any feed item and rerun the analysis live. Items are screened by the same firewall; accepted events are analysed in an isolated scenario branch and compared with the immutable baseline. Rejected or unverified items leave the baseline untouched."
       />
       {ws?.health && (
@@ -194,9 +222,9 @@ export default function ShockLabPage() {
           Organiser scenarios are authenticated with an HMAC signature over the text, affected ids and event (signing: {ws.health.scenario_signing ?? "unknown"}). Anything unsigned is an unauthenticated submission, whatever source type it claims.
         </Notice>
       )}
-      <div className="grid gap-5 lg:grid-cols-[420px_1fr]">
-        <Section title="Submit a feed item">
-          <form className="space-y-3 p-4" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      <div className="grid gap-6 xl:grid-cols-[440px_minmax(0,1fr)]">
+        <Section title="Submit a feed item" icon={Send}>
+          <form className="space-y-4 p-5" onSubmit={(e) => { e.preventDefault(); submit(); }}>
             <div>
               <label htmlFor="baseline" className="text-[12px] text-muted">Baseline run</label>
               <select id="baseline" value={baseId} onChange={(e) => setBaseline(e.target.value)} className={`${input} mt-1 w-full`}>
@@ -279,16 +307,17 @@ export default function ShockLabPage() {
           </form>
         </Section>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {!shockId ? (
-            <Section><EmptyState title="No shock submitted yet">Pick an example or write your own item, then submit. Progress and the before/after comparison appear here.</EmptyState></Section>
+            <Section><EmptyState icon={FlaskConical} title="No shock submitted yet">Pick an example or write your own item, then submit. Progress and the before/after comparison appear here.</EmptyState></Section>
           ) : (
             <>
               {shock.data && !done && (
-                <Section title="Live progress" aside={shock.data.id}>
-                  <div className="space-y-2 p-4">
+                <Section title="Live progress" icon={Zap} aside={shock.data.id}>
+                  <div className="space-y-3 p-5" role="status" aria-live="polite">
                     <ProgressBar value={shock.data.run?.progress ?? 0} label="Shock analysis progress" />
                     <div className="text-[12.5px] text-ink-2">Stage: {shock.data.run?.stage ?? shock.data.status}</div>
+                    <ShockStages stage={shock.data.run?.stage} />
                   </div>
                 </Section>
               )}
@@ -302,7 +331,7 @@ export default function ShockLabPage() {
               )}
             </>
           )}
-          <Section title="Shock history for this baseline">
+          <Section title="Shock history for this baseline" icon={History}>
             {history.loading ? <LoadingBlock rows={3} /> : !history.data?.items.length ? <EmptyState title="No shocks yet" /> : (
               <ul className="divide-y divide-line">
                 {history.data.items.map((s) => (

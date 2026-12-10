@@ -1,7 +1,9 @@
 "use client";
 
-import { IndexedLines } from "@/components/charts";
-import { Badge, EmptyState, ErrorNotice, LoadingBlock, Notice, PageHeader, Section, Stat, StatRow, TableScroll } from "@/components/ui";
+import Link from "next/link";
+import { Activity, Briefcase, ClipboardCheck, Gauge, LineChart, PieChart, ShieldAlert, TrendingDown, TrendingUp, Wallet, BookOpen } from "lucide-react";
+import { PerformanceChart, usePerformanceLegend } from "@/components/charts";
+import { Badge, EmptyState, ErrorNotice, KpiCard, LoadingBlock, Notice, PageHeader, Section, TableScroll } from "@/components/ui";
 import { useApi } from "@/lib/hooks";
 import { num, pct, signedPct } from "@/lib/format";
 import { useCurrentRunId } from "@/lib/useRun";
@@ -21,14 +23,16 @@ export default function PortfolioPage() {
   const { runId } = useCurrentRunId();
   const { data: p, error, loading, reload } = useApi<PortfolioView>(runId ? `/runs/${runId}/portfolio` : null);
   const bt = p?.metrics.backtest;
-  const curve = bt?.equity_curve?.map((e) => ({ session: e.session, a: e.portfolio * 100, b: e.benchmark * 100 })) ?? [];
+  const legend = usePerformanceLegend("Paper portfolio (after costs)", "Benchmark (fully invested)");
+  const maxWeight = p ? Math.max(p.constraints.max_position, ...p.holdings.map((h) => h.weight)) : 1;
   const checks = p ? Object.entries(p.checks).filter(([k]) => k !== "all_ok") as [string, Check][] : [];
   const sectors = p ? Object.entries(p.metrics.sector_allocation).filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]) : [];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Paper portfolio"
+        eyebrow="Outcomes"
+        title="Paper Portfolio"
         description="Long-only paper allocation built by the risk governor from committed probabilities. Expected excess return comes from historical outcomes of similar probabilities — not from the probability itself — with an uncertainty penalty and shrinkage covariance."
       />
       <Notice tone="risk">
@@ -42,17 +46,23 @@ export default function PortfolioPage() {
         <LoadingBlock rows={6} />
       ) : !p ? null : (
         <>
-          <StatRow>
-            <Stat label="Cash" value={pct(p.cash)} hint={`minimum ${pct(p.constraints.min_cash, 0)}`} />
-            <Stat label="Holdings" value={p.metrics.holdings} hint={p.method} />
-            <Stat label="Expected excess (horizon)" value={signedPct(p.metrics.expected_excess_return_horizon, 2)} hint="historical-outcome proxy, shrunk" />
-            <Stat label="Volatility (annualised)" value={pct(p.metrics.volatility_annualised)} />
-            <Stat label="Backtest Sharpe" value={bt?.portfolio.sharpe === null || bt?.portfolio.sharpe === undefined ? "N/A" : num(bt.portfolio.sharpe)} hint={bt ? `risk-free ${pct(bt.risk_free_assumption_annual, 0)} (stated assumption)` : undefined} />
-            <Stat label="Backtest max drawdown" value={bt ? pct(bt.portfolio.max_drawdown) : "N/A"} tone={bt && bt.portfolio.max_drawdown > (p.constraints.drawdown_alert ?? 0.15) ? "risk" : undefined} hint={`alert at ${pct(p.constraints.drawdown_alert, 0)}`} />
-          </StatRow>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+            <KpiCard label="Cash" icon={Wallet} tone="accent" value={pct(p.cash)} hint={`minimum ${pct(p.constraints.min_cash, 0)}`} />
+            <KpiCard label="Holdings" icon={Briefcase} tone="info" value={`${p.metrics.holdings}`} hint={p.method} />
+            <KpiCard label="Expected excess (horizon)" icon={TrendingUp} tone="good" value={signedPct(p.metrics.expected_excess_return_horizon, 2)} hint="historical-outcome proxy, shrunk" />
+            <KpiCard label="Volatility (annualised)" icon={Activity} tone="info" value={pct(p.metrics.volatility_annualised)} hint="shrinkage covariance estimate" />
+            <KpiCard label="Backtest Sharpe" icon={Gauge} tone="accent" value={bt?.portfolio.sharpe === null || bt?.portfolio.sharpe === undefined ? null : num(bt.portfolio.sharpe)} hint={bt ? `risk-free ${pct(bt.risk_free_assumption_annual, 0)} (stated assumption)` : "no backtest"} />
+            <KpiCard
+              label="Backtest max drawdown"
+              icon={TrendingDown}
+              tone={bt && bt.portfolio.max_drawdown > (p.constraints.drawdown_alert ?? 0.15) ? "risk" : "warn"}
+              value={bt ? pct(bt.portfolio.max_drawdown) : null}
+              hint={`alert at ${pct(p.constraints.drawdown_alert, 0)}`}
+            />
+          </div>
 
-          <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
-            <Section title="Holdings" aside={`as of ${p.as_of}`}>
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
+            <Section title="Holdings" icon={Briefcase} aside={`as of ${p.as_of}`}>
               {!p.holdings.length ? (
                 <EmptyState title="Holding 100% cash">{(p.explanation.notes ?? []).join(" ") || "No position had a positive risk-adjusted expected excess return."}</EmptyState>
               ) : (
@@ -62,9 +72,20 @@ export default function PortfolioPage() {
                     <tbody>
                       {p.holdings.map((h) => (
                         <tr key={h.company_code}>
-                          <td className="font-medium">{h.company_code}</td>
+                          <td>
+                            <Link href={`/companies/${h.company_code}`} className="num font-semibold text-teal hover:underline">
+                              {h.company_code}
+                            </Link>
+                          </td>
                           <td className="text-ink-2">{h.sector}</td>
-                          <td className="num">{pct(h.weight, 2)}</td>
+                          <td className="num">
+                            <span className="inline-flex items-center justify-end gap-2">
+                              <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-subtle sm:block" aria-hidden="true">
+                                <span className="block h-full rounded-full bg-chart-a" style={{ width: `${(h.weight / maxWeight) * 100}%` }} />
+                              </span>
+                              {pct(h.weight, 2)}
+                            </span>
+                          </td>
                           <td className="num">{signedPct(h.expected_excess, 2)}</td>
                           <td className="num">{pct(h.risk_contribution)}</td>
                         </tr>
@@ -75,8 +96,8 @@ export default function PortfolioPage() {
                 </TableScroll>
               )}
             </Section>
-            <div className="space-y-5">
-              <Section title="Constraint checks" aside={<Badge tone={(p.checks.all_ok as boolean) ? "good" : "risk"}>{(p.checks.all_ok as boolean) ? "all pass" : "violation"}</Badge>}>
+            <div className="space-y-6">
+              <Section title="Constraint checks" icon={ClipboardCheck} aside={<Badge tone={(p.checks.all_ok as boolean) ? "good" : "risk"}>{(p.checks.all_ok as boolean) ? "all pass" : "violation"}</Badge>}>
                 <ul className="divide-y divide-line">
                   {checks.map(([k, c]) => (
                     <li key={k} className="flex items-center justify-between gap-2 px-4 py-1.5 text-[12.5px]">
@@ -90,7 +111,7 @@ export default function PortfolioPage() {
                 </ul>
                 <p className="border-t border-line px-4 py-2 text-[11.5px] text-muted">Checked by an independent validator after optimisation; on failure the governor holds cash.</p>
               </Section>
-              <Section title="Sector allocation">
+              <Section title="Sector allocation" icon={PieChart}>
                 {!sectors.length ? <EmptyState title="No sector exposure" /> : (
                   <ul className="space-y-1.5 p-4">
                     {sectors.map(([s, w]) => (
@@ -105,10 +126,15 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <Section title="Walk-forward paper backtest" aside={bt ? `${bt.start} → ${bt.end} · ${bt.rebalances} rebalances` : undefined}>
+          <Section title="Walk-forward paper backtest" icon={LineChart} aside={bt ? `${bt.start} → ${bt.end} · ${bt.rebalances} rebalances` : undefined}>
             {!bt?.available ? <EmptyState title="Not enough history for a backtest" /> : (
-              <div className="grid gap-4 p-4 lg:grid-cols-[1fr_300px]">
-                <IndexedLines data={curve} aLabel="Paper portfolio (after costs)" bLabel="Benchmark (fully invested)" />
+              <div className="grid gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+                <div>
+                  {legend}
+                  <div className="mt-3">
+                    <PerformanceChart data={bt.equity_curve} height={320} aLabel="Paper portfolio (after costs)" bLabel="Benchmark (fully invested)" />
+                  </div>
+                </div>
                 <div className="space-y-2 text-[12.5px] text-ink-2">
                   <table className="data">
                     <thead><tr><th /><th className="num">Portfolio</th><th className="num">Benchmark</th></tr></thead>
@@ -126,7 +152,7 @@ export default function PortfolioPage() {
             )}
           </Section>
 
-          <Section title="Stress tests" aside="estimated losses under explicit assumptions">
+          <Section title="Stress tests" icon={ShieldAlert} aside="estimated losses under explicit assumptions">
             <TableScroll label="Stress tests">
               <table className="data">
                 <thead><tr><th>Scenario</th><th>Assumption</th><th className="num">Exposure</th><th className="num">Estimated return</th></tr></thead>
@@ -140,7 +166,7 @@ export default function PortfolioPage() {
             <p className="border-t border-line px-4 py-2 text-[11.5px] text-muted">Stress results are not actual or expected future returns.</p>
           </Section>
 
-          <Section title="Method">
+          <Section title="Method" icon={BookOpen}>
             <ul className="space-y-1 p-4 text-[12.5px] text-ink-2">
               <li>{String(p.explanation.method ?? "")}</li>
               <li>Uncertainty penalty: {String(p.explanation.uncertainty_penalty ?? "")}</li>
