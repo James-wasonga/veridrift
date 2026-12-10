@@ -121,7 +121,7 @@ export default function FirewallPage() {
   const dec = useApi<{ total: number; items: FirewallDecision[] }>(`/firewall/decisions?limit=100&status=${status}${scenario ? "&scenario=true" : ""}`);
   const s = sum.data;
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Signal firewall"
         description="Every document, post and judge submission is untrusted data. Stage 1 screens for hidden or instruction-like content; stage 2 scores server-assigned provenance, corroboration, contradictions and coordinated bursts. Only verified evidence can drive official forecasts."

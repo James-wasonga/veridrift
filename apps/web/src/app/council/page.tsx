@@ -132,7 +132,7 @@ function CouncilInner() {
   const totals = items.reduce((s, a) => ({ tin: s.tin + a.input_tokens, tout: s.tout + a.output_tokens, cost: s.cost + (a.cost_usd ?? 0) }), { tin: 0, tout: 0, cost: 0 });
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Research council"
         description="Four independent analysts read the same verified evidence bundle; a separate judge resolves their disagreements. Every point must cite allow-listed evidence and copy numbers exactly — validation happens outside the model."

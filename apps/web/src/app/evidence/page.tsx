@@ -206,7 +206,7 @@ function DocumentsTab() {
 
 export default function EvidencePage() {
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Evidence explorer"
         description="Atomic claims extracted from dated documents, each verified against an exact passage and offsets. Search, filter and compare contradicting sources; click any claim to open its source."

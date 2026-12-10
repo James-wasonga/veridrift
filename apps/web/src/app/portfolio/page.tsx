@@ -26,7 +26,7 @@ export default function PortfolioPage() {
   const sectors = p ? Object.entries(p.metrics.sector_allocation).filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]) : [];
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Paper portfolio"
         description="Long-only paper allocation built by the risk governor from committed probabilities. Expected excess return comes from historical outcomes of similar probabilities — not from the probability itself — with an uncertainty penalty and shrinkage covariance."

@@ -54,7 +54,7 @@ export default function DataPage() {
 
   const man = m.data?.manifest;
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Dataset & ingestion"
         description="Frozen, anonymised dataset as imported: file hashes, schema mapping, cutoff, coverage and every rejected record. Evaluator-only folders (sealed outcomes, labels) are never read."

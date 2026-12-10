@@ -184,7 +184,7 @@ export default function ShockLabPage() {
 
   const running = shockId && shock.data && !done;
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Counterfactual shock lab"
         description="Insert any feed item and rerun the analysis live. Items are screened by the same firewall; accepted events are analysed in an isolated scenario branch and compared with the immutable baseline. Rejected or unverified items leave the baseline untouched."

@@ -37,7 +37,7 @@ export default function EvaluationPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Evaluation & ledger"
         description="Walk-forward validation of the probability model on data available at the as-of date, and the append-only hash chain that commits every forecast set before any outcome is known."

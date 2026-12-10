@@ -61,7 +61,7 @@ export default function OverviewPage() {
   );
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Research overview"
         description="Calibrated probabilities that each company beats the benchmark over the next 20 sessions, with the evidence, defences and paper portfolio behind them."

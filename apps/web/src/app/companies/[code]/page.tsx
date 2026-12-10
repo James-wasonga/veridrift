@@ -43,7 +43,7 @@ function CompanyInner() {
   }, [detail.data]);
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title={code}
         description={detail.data ? `${detail.data.company.sector}${detail.data.company.sector_declared ? "" : " (sector missing in dataset — conservative unknown bucket)"} · data as of ${detail.data.as_of}` : "Company workspace"}

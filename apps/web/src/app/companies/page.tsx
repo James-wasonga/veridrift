@@ -9,7 +9,7 @@ import type { CompanyRow } from "@/lib/types";
 export default function CompaniesPage() {
   const { data, error, loading, reload } = useApi<{ items: CompanyRow[]; benchmark: { code?: string; label?: string; is_proxy?: boolean } | null }>("/companies");
   return (
-    <div className="mx-auto max-w-[1100px] space-y-5">
+    <div className="space-y-6">
       <PageHeader title="Companies" description="Anonymised companies in the frozen dataset. Identities, dates and prices are used exactly as provided — never de-anonymised." />
       <ErrorNotice error={error} onRetry={reload} />
       <Section title="Universe" aside={data?.benchmark ? `Benchmark: ${data.benchmark.code}${data.benchmark.is_proxy ? " (internal proxy)" : ""}` : undefined}>
