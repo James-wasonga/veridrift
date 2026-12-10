@@ -16,11 +16,11 @@ Last updated: 2026-12-10
 | # | Stage | Status |
 |---|---|---|
 | 1 | Inspect repository and deployment configuration | done |
-| 2 | Code changes for hosting (PORT, volume ownership, proxy headers, access key UI) | done locally, not yet pushed |
-| 3 | Railway and Vercel CLI login | waiting for the user |
-| 4 | Railway project, service, volume, variables, domain | pending |
-| 5 | Vercel project, root dir, `API_ORIGIN`, domain | pending |
-| 6 | CORS + seeding the synthetic fixture + first research run | pending |
+| 2 | Code changes for hosting (PORT, volume ownership, proxy headers, access key UI) | done, pushed (`77280f8`, `9a3d0cd`) |
+| 3 | Railway and Vercel CLI login | done |
+| 4 | Railway project, service, volume, variables, domain | done: healthy at https://veridrift-api-production.up.railway.app/api/v1/health |
+| 5 | Vercel project, root dir, `API_ORIGIN`, domain | project created and Git-connected (`main`, root `apps/web`); first build is triggered by the next push |
+| 6 | CORS + seeding the synthetic fixture + first research run | fixture imported (8 s), baseline run `run-81b4c2260f0b` completed (48 s); CORS pending the Vercel domain |
 | 7 | GitHub-triggered deploy verified on both platforms | pending |
 | 8 | LLM council (Anthropic key) | pending: needs the user's key and approval of the cost |
 | 9 | Docs (README, docs/DEPLOYMENT.md, BUILD_STATUS.md) + compliance checks | pending |
@@ -47,7 +47,25 @@ Last updated: 2026-12-10
 ## Verification log
 
 - 2026-12-10: backend ruff clean, pytest 103 passed; web eslint clean, tsc clean.
+- 2026-12-10: Railway build from `a7292f4` succeeded. Migrations ran on the volume. Health 200 (production, auth required, signing configured). No key -> 401; bad key on admin route -> 403; `/auth/session` anonymous -> public.
+- 2026-12-10: fixture import counts match a fresh local import exactly (24 companies, 15,500 price rows, 971 docs, 3,432 passages, 2,699 claims).
 - Docker image not built locally, because Docker Desktop is not running. The first Railway build is the container test.
+
+## Railway resources (IDs are not secret)
+
+- Project `Veridrift` `d15c01bf-0781-47f0-929b-33047ee6efc2`, environment `production` `4f6605f6-2d24-4aae-a8a0-cc7b3bc4a9ac`
+- Service `veridrift-api` `3fa6e53c-c140-4f2f-837f-977f0b4856af`. Source: GitHub `James-wasonga/veridrift` `main`, Dockerfile `apps/api/Dockerfile`, root directory = repo root
+- Volume `veridrift-api-volume` `e0ea68f5-afbf-4475-af28-5a4f19948cbf` mounted at `/srv/apps/api/var` (5 GB, Hobby)
+- Settings: healthcheck `/api/v1/health` (timeout 300 s), restart ON_FAILURE (10 retries), 1 replica, no sleep, 20 s drain
+- Variables (names only): APP_ENV, PORT=8000, DATABASE_URL, REQUIRE_AUTH=true, ADMIN_TOKEN, JUDGE_TOKEN, SCENARIO_SIGNING_KEY, LLM_PROVIDER, LLM_MODEL, LLM_EFFORT, LLM_TIMEOUT_SECONDS, LLM_MAX_CONCURRENCY, MUTATION_RATE_LIMIT_PER_MINUTE, RAILWAY_DOCKERFILE_PATH
+- An unrelated older project `peaceful-upliftment` exists in the account. It was left untouched.
+
+## Vercel resources (IDs are not secret)
+
+- Project `veridrift` `prj_azew2fqrDYPVSHeRhl1AfPOvDLUj` (team `jameswasongas-projects`, Hobby)
+- Git: GitHub `James-wasonga/veridrift`, production branch `main`, root directory `apps/web`, framework nextjs, Node 22.x, install `npm ci`
+- Env: `API_ORIGIN` (production + preview) = the Railway URL. It is a build-time server value used only in the rewrite table.
+- `.vercel/` is git-ignored. The `.env.local` and `.gitignore` edits that `vercel link` made were reverted or removed (they were already covered).
 
 ## Commits
 
@@ -55,4 +73,4 @@ Last updated: 2026-12-10
 
 ## Next action
 
-The user runs `railway login` and `vercel login`. Then: create the Railway project and service from GitHub.
+Push to main, then confirm that Railway and Vercel both start GitHub-triggered deployments for that commit. Then set CORS_ORIGINS to the Vercel domain and run the online end-to-end checks.
