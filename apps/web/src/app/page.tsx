@@ -771,7 +771,8 @@ function Onboarding({ hasDataset, claims, runState, onImported }: { hasDataset: 
       done: hasDataset && claims > 0,
       body: hasDataset ? (
         <>
-          Import ran the Signal Firewall and extracted <span className="num text-ink">{num(claims, 0)}</span> claims, each checked against its exact source passage.
+          Import ran the Signal Firewall and stored <span className="num text-ink">{num(claims, 0)}</span> claims (source-text claims plus computed price indicators); each
+          source claim is re-checked against its exact passage.
         </>
       ) : (
         "Runs automatically during import: the Signal Firewall screens every document, and every claim is verified against its exact source passage."
